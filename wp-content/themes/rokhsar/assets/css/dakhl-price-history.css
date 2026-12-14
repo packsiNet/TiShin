@@ -1,0 +1,824 @@
+/**
+ * Dakhl Theme - Product Price History Modal & Trigger Styles
+ * RTL First, Modern Clean UI, iOS-inspired Bottom Sheet on Mobile
+ */
+
+/* ==========================================================================
+   1. Buy Box Card (Desktop) & Circular Button (Mobile)
+   ========================================================================== */
+
+/* 1.1 Desktop Buy Box Card (Identical to Size Guide Box) */
+.dakhl-buy-box-price-history-wrap,
+.dakhl-buy-box .dakhl-buy-box-price-history-wrap {
+    margin-bottom: 4px !important;
+    margin-top: 2px !important;
+    width: 100% !important;
+}
+
+.dakhl-buy-box-price-history-btn,
+.dakhl-buy-box .dakhl-buy-box-price-history-btn {
+    display: block !important;
+    width: 100% !important;
+    padding: 7px 12px !important;
+    background: linear-gradient(135deg, var(--dakhl-ph-grad-start, #e0f2fe) 0%, var(--dakhl-ph-grad-mid, #e0e7ff) 50%, var(--dakhl-ph-grad-end, #f0fdf4) 100%) !important;
+    border: 1.5px solid var(--dakhl-ph-border, #7dd3fc) !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    text-align: right !important;
+    text-decoration: none !important;
+    font-family: inherit !important;
+    user-select: none !important;
+    box-shadow: 0 4px 14px -3px rgba(2, 132, 199, 0.14) !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    overflow: hidden !important;
+    outline: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+.dakhl-buy-box-price-history-btn::before,
+.dakhl-buy-box .dakhl-buy-box-price-history-btn::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 4px !important;
+    background: linear-gradient(180deg, var(--dakhl-ph-accent, #0284c7) 0%, var(--dakhl-ph-border, #7dd3fc) 100%) !important;
+    border-radius: 4px 0 0 4px !important;
+    opacity: 1 !important;
+}
+
+.dakhl-buy-box-price-history-btn:hover,
+.dakhl-buy-box .dakhl-buy-box-price-history-btn:hover {
+    filter: brightness(0.97) !important;
+    border-color: var(--dakhl-ph-accent, #0284c7) !important;
+    box-shadow: 0 8px 24px -4px rgba(2, 132, 199, 0.22) !important;
+    transform: translateY(-2px) !important;
+}
+
+.dakhl-buy-box-price-history-btn:active,
+.dakhl-buy-box .dakhl-buy-box-price-history-btn:active {
+    transform: translateY(0) scale(0.99) !important;
+}
+
+.dakhl-buy-box-ph-texts,
+.dakhl-buy-box .dakhl-buy-box-ph-texts {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: right !important;
+    gap: 2px !important;
+    width: 100% !important;
+}
+
+.dakhl-buy-box-ph-title,
+.dakhl-buy-box .dakhl-buy-box-ph-title {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: var(--dakhl-ph-text, #0369a1) !important;
+    letter-spacing: -0.2px !important;
+    line-height: 1.35 !important;
+    transition: color 0.2s ease !important;
+    display: block !important;
+}
+
+.dakhl-buy-box-price-history-btn:hover .dakhl-buy-box-ph-title {
+    color: var(--dakhl-ph-text, #0369a1) !important;
+}
+
+.dakhl-buy-box-ph-sub,
+.dakhl-buy-box .dakhl-buy-box-ph-sub {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: var(--dakhl-ph-subtext, #0284c7) !important;
+    line-height: 1.4 !important;
+    transition: color 0.2s ease !important;
+    display: block !important;
+}
+
+@media (max-width: 768px) {
+    .dakhl-buy-box-price-history-wrap,
+    .dakhl-buy-box .dakhl-buy-box-price-history-wrap {
+        display: none !important;
+    }
+}
+
+/* 1.2 Mobile Circular Button (Next to Like and Share) */
+.dakhl-mobile-ph-circle-btn,
+.dakhl-mobile-card-top-row .dakhl-mobile-ph-circle-btn,
+.dakhl-share-like .dakhl-mobile-ph-circle-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, var(--dakhl-ph-grad-start, #e0f2fe) 0%, var(--dakhl-ph-grad-mid, #e0e7ff) 50%, var(--dakhl-ph-grad-end, #f0fdf4) 100%) !important;
+    border: 1.5px solid var(--dakhl-ph-border, #7dd3fc) !important;
+    color: var(--dakhl-ph-accent, #0284c7) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    outline: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+.dakhl-mobile-ph-circle-btn:hover,
+.dakhl-mobile-card-top-row .dakhl-mobile-ph-circle-btn:hover,
+.dakhl-share-like .dakhl-mobile-ph-circle-btn:hover {
+    filter: brightness(0.95) !important;
+    transform: scale(1.08) !important;
+    border-color: var(--dakhl-ph-accent, #0284c7) !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.2) !important;
+}
+
+.dakhl-mobile-ph-circle-btn:active,
+.dakhl-mobile-card-top-row .dakhl-mobile-ph-circle-btn:active,
+.dakhl-share-like .dakhl-mobile-ph-circle-btn:active {
+    transform: scale(0.96) !important;
+}
+
+.dakhl-mobile-ph-circle-btn svg,
+.dakhl-mobile-card-top-row .dakhl-mobile-ph-circle-btn svg,
+.dakhl-share-like .dakhl-mobile-ph-circle-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: var(--dakhl-ph-accent, #0284c7) !important;
+    stroke-width: 2.2 !important;
+}
+
+.dakhl-mobile-ph-circle-btn svg circle,
+.dakhl-mobile-card-top-row .dakhl-mobile-ph-circle-btn svg circle,
+.dakhl-share-like .dakhl-mobile-ph-circle-btn svg circle {
+    fill: var(--dakhl-ph-accent, #0284c7) !important;
+}
+
+@media (min-width: 769px) {
+    .dakhl-mobile-ph-circle-btn,
+    .dakhl-mobile-card-top-row .dakhl-mobile-ph-circle-btn,
+    .dakhl-share-like .dakhl-mobile-ph-circle-btn {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   2. Modal Overlay & iOS Bottom Sheet Dialog Structure
+   ========================================================================== */
+body.dakhl-ph-modal-open {
+    overflow: hidden !important;
+    touch-action: none;
+}
+
+body.dakhl-ph-modal-open #dakhl-size-guide-floating-btn {
+    display: none !important;
+}
+
+.dakhl-ph-modal,
+.dakhl-ph-modal *,
+.dakhl-ph-modal button,
+.dakhl-ph-range-btn,
+.dakhl-ph-stat-val,
+.dakhl-ph-stat-label,
+.dakhl-ph-stat-date,
+.dakhl-ph-stat-status,
+.dakhl-ph-title,
+.dakhl-ph-product-name,
+.dakhl-ph-filter-title,
+.dakhl-ph-footer-note,
+.dakhl-buy-box-price-history-btn,
+.dakhl-buy-box-price-history-btn * {
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+.dakhl-ph-modal,
+#dakhl-price-history-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 999999999 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.4s ease;
+    direction: rtl;
+    overscroll-behavior: contain;
+    touch-action: none;
+}
+
+.dakhl-ph-modal.is-active,
+#dakhl-price-history-modal.is-active {
+    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.dakhl-ph-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dakhl-ph-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95) translateY(14px);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    z-index: 2;
+    will-change: transform;
+}
+
+.dakhl-ph-modal.is-active .dakhl-ph-dialog {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+/* iOS Handle bar (Desktop hidden, Mobile visible) */
+.dakhl-ph-handle-bar {
+    display: none;
+}
+
+/* ==========================================================================
+   3. Modal Header
+   ========================================================================== */
+.dakhl-ph-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background: #fafbfc;
+}
+
+.dakhl-ph-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dakhl-ph-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50% !important; /* Capsule/Round */
+    background: linear-gradient(135deg, var(--dakhl-ph-grad-start, #e0f2fe) 0%, var(--dakhl-ph-grad-mid, #e0e7ff) 50%, var(--dakhl-ph-grad-end, #f0fdf4) 100%) !important;
+    border: 1.5px solid var(--dakhl-ph-border, #7dd3fc) !important;
+    color: var(--dakhl-ph-text, #0369a1) !important;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dakhl-ph-icon svg {
+    stroke-width: 2.2 !important;
+}
+
+.dakhl-ph-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+}
+
+.dakhl-ph-product-name {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 400px;
+    font-weight: 500;
+}
+
+.dakhl-ph-close {
+    background: #f1f5f9;
+    border: none;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.dakhl-ph-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   4. Modal Body & Capsule Stats Cards
+   ========================================================================== */
+.dakhl-ph-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    max-height: calc(90vh - 76px);
+}
+
+/* 3 Stat Cards Grid (Capsule Style) */
+.dakhl-ph-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dakhl-ph-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px !important;
+    border-radius: 9999px !important; /* Full Capsule Pill */
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    box-sizing: border-box;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.dakhl-ph-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.dakhl-ph-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important; /* Circular Icon inside Capsule */
+    flex-shrink: 0;
+}
+
+/* Lowest Price Card */
+.dakhl-ph-stat-lowest {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+    border-color: #86efac !important;
+}
+.dakhl-ph-stat-lowest .dakhl-ph-stat-icon {
+    background: #ffffff !important;
+    color: #16a34a !important;
+    box-shadow: 0 1px 3px rgba(22, 163, 74, 0.15);
+}
+.dakhl-ph-stat-lowest .dakhl-ph-stat-label {
+    color: #15803d !important;
+}
+.dakhl-ph-stat-lowest .dakhl-ph-stat-val {
+    color: #14532d !important;
+}
+
+/* Highest Price Card */
+.dakhl-ph-stat-highest {
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+    border-color: #fca5a5 !important;
+}
+.dakhl-ph-stat-highest .dakhl-ph-stat-icon {
+    background: #ffffff !important;
+    color: #e11d48 !important;
+    box-shadow: 0 1px 3px rgba(225, 29, 72, 0.15);
+}
+.dakhl-ph-stat-highest .dakhl-ph-stat-label {
+    color: #be123c !important;
+}
+.dakhl-ph-stat-highest .dakhl-ph-stat-val {
+    color: #881337 !important;
+}
+
+/* Current Price Card (Uses Configured Theme Gradient Palette) */
+.dakhl-ph-stat-current {
+    background: linear-gradient(135deg, var(--dakhl-ph-grad-start, #e0f2fe) 0%, var(--dakhl-ph-grad-mid, #e0e7ff) 50%, var(--dakhl-ph-grad-end, #f0fdf4) 100%) !important;
+    border: 1.5px solid var(--dakhl-ph-border, #7dd3fc) !important;
+    box-shadow: 0 3px 12px -2px rgba(2, 132, 199, 0.16) !important;
+}
+.dakhl-ph-stat-current .dakhl-ph-stat-icon {
+    background: #ffffff !important;
+    color: var(--dakhl-ph-accent, #0284c7) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.dakhl-ph-stat-current .dakhl-ph-stat-label {
+    color: var(--dakhl-ph-subtext, #0284c7) !important;
+}
+.dakhl-ph-stat-current .dakhl-ph-stat-val {
+    color: var(--dakhl-ph-text, #0369a1) !important;
+    font-weight: 800 !important;
+}
+.dakhl-ph-stat-current .dakhl-ph-stat-status {
+    color: var(--dakhl-ph-subtext, #0284c7) !important;
+}
+
+.dakhl-ph-stat-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.dakhl-ph-stat-label {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.dakhl-ph-stat-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-top: 1px;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+}
+
+.dakhl-ph-stat-date,
+.dakhl-ph-stat-status {
+    font-size: 9.5px;
+    color: #94a3b8;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   5. Capsule Range Filters Bar
+   ========================================================================== */
+.dakhl-ph-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.dakhl-ph-filter-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.dakhl-ph-ranges {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 9999px !important; /* Capsule Container */
+}
+
+.dakhl-ph-range-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 9999px !important; /* Capsule Button */
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.dakhl-ph-range-btn:hover {
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.dakhl-ph-range-btn.active {
+    background: linear-gradient(135deg, var(--dakhl-ph-grad-start, #e0f2fe) 0%, var(--dakhl-ph-grad-end, #f0fdf4) 100%) !important;
+    border: 1px solid var(--dakhl-ph-border, #7dd3fc) !important;
+    color: var(--dakhl-ph-text, #0369a1) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ==========================================================================
+   6. Chart Canvas & Loading States
+   ========================================================================== */
+.dakhl-ph-chart-container {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    background: #fafbfc;
+    border: 1px solid #f1f5f9;
+    border-radius: 20px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.dakhl-ph-chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    transition: opacity 0.2s ease;
+}
+
+.dakhl-ph-loading,
+.dakhl-ph-empty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(3px);
+    border-radius: 20px;
+    z-index: 5;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.dakhl-ph-spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid #e0f2fe;
+    border-top-color: var(--dakhl-ph-accent, #0284c7);
+    border-radius: 50%;
+    animation: dakhlPhSpin 0.8s linear infinite;
+}
+
+@keyframes dakhlPhSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   7. Capsule Footer Reassurance Note
+   ========================================================================== */
+.dakhl-ph-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 9px 16px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 9999px !important; /* Capsule */
+    font-size: 11px;
+    color: #64748b;
+}
+
+.dakhl-ph-footer-note svg {
+    color: var(--dakhl-ph-accent, #0284c7);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   8. Mobile iOS Bottom Sheet (Unified Smooth Bottom Sheet & 1:1 Drag-to-Dismiss)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .dakhl-ph-modal {
+        padding: 0 !important;
+        align-items: flex-end !important;
+        justify-content: flex-end !important;
+    }
+
+    .dakhl-ph-backdrop {
+        transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        touch-action: none !important;
+    }
+
+    .dakhl-ph-dialog {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 88vh !important;
+        max-height: 88vh !important;
+        max-height: 88dvh !important;
+        border-radius: 26px 26px 0 0 !important;
+        box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.22) !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        /* Closed state */
+        transform: translateY(105%) !important;
+        opacity: 1 !important;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease !important;
+        will-change: transform;
+        overflow: hidden !important;
+    }
+
+    /* Active: Slides up smoothly to half-screen peek (~56vh visible peek) */
+    .dakhl-ph-modal.is-active .dakhl-ph-dialog {
+        transform: translateY(32vh) !important;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* Expanded: Pulled up higher by user to full sheet (0 translateY) */
+    .dakhl-ph-modal.is-active .dakhl-ph-dialog.is-expanded {
+        transform: translateY(0) !important;
+        transition: transform 0.45s cubic-bezier(0.25, 1, 0.35, 1) !important;
+    }
+
+    /* While dragging with touch: instant 1:1 finger tracking, no transition delay */
+    .dakhl-ph-dialog.is-dragging {
+        transition: none !important;
+        cursor: grabbing !important;
+    }
+
+    /* iOS Grab Handle Bar */
+    .dakhl-ph-handle-bar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 10px 0 6px !important;
+        cursor: grab !important;
+        touch-action: none !important;
+        background: #fafbfc !important;
+        border-radius: 26px 26px 0 0 !important;
+        width: 100% !important;
+        user-select: none !important;
+    }
+
+    .dakhl-ph-handle {
+        width: 44px !important;
+        height: 5px !important;
+        background: #cbd5e1 !important;
+        border-radius: 9999px !important;
+        transition: background 0.2s ease, width 0.2s ease !important;
+    }
+
+    .dakhl-ph-dialog.is-dragging .dakhl-ph-handle {
+        background: #94a3b8 !important;
+        width: 54px !important;
+    }
+
+    .dakhl-ph-header {
+        padding: 10px 16px 12px !important;
+        cursor: grab !important;
+        touch-action: none !important;
+    }
+
+    /* Half State Body: lock inner scroll so user drag moves the entire card together with content */
+    .dakhl-ph-dialog:not(.is-expanded) .dakhl-ph-body {
+        padding: 10px 14px 24px !important;
+        overflow-y: hidden !important;
+        touch-action: none !important;
+        user-select: none !important;
+        flex: 1 1 auto !important;
+    }
+
+    /* Expanded State Body: unlock smooth native scrolling */
+    .dakhl-ph-dialog.is-expanded .dakhl-ph-body {
+        padding: 10px 14px 24px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-y !important;
+        overscroll-behavior: contain !important;
+        flex: 1 1 auto !important;
+    }
+
+    /* Mobile Stat Cards: 2 on top (lowest & highest), 1 on bottom (current), compact boxy design */
+    .dakhl-ph-stats {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .dakhl-ph-stat-lowest {
+        grid-column: 1 / 2 !important;
+    }
+
+    .dakhl-ph-stat-highest {
+        grid-column: 2 / 3 !important;
+    }
+
+    .dakhl-ph-stat-current {
+        grid-column: 1 / -1 !important;
+    }
+
+    .dakhl-ph-stat-card {
+        border-radius: 14px !important; /* Boxy instead of capsule pill */
+        padding: 8px 10px !important;
+        gap: 8px !important;
+        display: flex !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .dakhl-ph-stat-icon {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 9px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .dakhl-ph-stat-icon svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    .dakhl-ph-stat-info {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1px !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .dakhl-ph-stat-label {
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    .dakhl-ph-stat-val {
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+        white-space: nowrap !important;
+    }
+
+    .dakhl-ph-stat-date {
+        font-size: 9px !important;
+        opacity: 0.8 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    /* Bottom Current Price Card (Horizontal row with label right and price left) */
+    .dakhl-ph-stat-current {
+        padding: 8px 12px !important;
+    }
+
+    .dakhl-ph-stat-current .dakhl-ph-stat-info {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .dakhl-ph-filter-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .dakhl-ph-ranges {
+        width: 100% !important;
+        justify-content: space-between !important;
+    }
+
+    .dakhl-ph-range-btn {
+        flex: 1 !important;
+        text-align: center !important;
+        padding: 6px 4px !important;
+        font-size: 11px !important;
+    }
+
+    .dakhl-ph-chart-container {
+        height: 230px !important;
+    }
+
+    .dakhl-ph-product-name {
+        max-width: 210px !important;
+    }
+}

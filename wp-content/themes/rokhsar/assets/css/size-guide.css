@@ -1,0 +1,1329 @@
+/**
+ * Dakhl Theme - Size Guide (راهنمای سایز بندی)
+ * Modern Apple / VisionOS Bento Styling with Scroll-Collapsing Floating Pill
+ */
+
+:root {
+  --dakhl-sg-bg: #1e293b;
+  --dakhl-sg-color: #ffffff;
+  --dakhl-sg-hover-bg: #0f172a;
+  --dakhl-sg-accent: #6366f1;
+  --dakhl-sg-bottom: 85px;
+  --dakhl-sg-left: 24px;
+}
+
+/* ====================================================
+   1. FLOATING WIDGET BUTTON (پایین سمت چپ با انیمیشن اسلاید نرم)
+==================================================== */
+#dakhl-size-guide-floating-btn {
+  position: fixed;
+  bottom: var(--dakhl-sg-bottom, 85px);
+  left: var(--dakhl-sg-left, 24px);
+  right: auto;
+  z-index: 9999999;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  height: 48px;
+  min-width: 48px;
+  max-width: 240px;
+  padding: 0 16px 0 12px;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--dakhl-sg-grad-start, #eef2ff) 0%, var(--dakhl-sg-grad-mid, #ede9fe) 50%, var(--dakhl-sg-grad-end, #fae8ff) 100%) !important;
+  color: var(--dakhl-sg-text, #312e81) !important;
+  border: 1.5px solid var(--dakhl-sg-border, #c4b5fd) !important;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.22), 0 2px 6px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  direction: rtl;
+  font-family: inherit;
+  user-select: none;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  contain: layout paint;
+  transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              gap 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.25s ease,
+              border-color 0.25s ease,
+              box-shadow 0.3s ease,
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#dakhl-size-guide-floating-btn:hover {
+  filter: brightness(0.97);
+  border-color: var(--dakhl-sg-accent, #a855f7) !important;
+  box-shadow: 0 12px 28px -4px rgba(99, 102, 241, 0.32);
+  transform: translateY(-2px);
+}
+
+#dakhl-size-guide-floating-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Icon Container */
+.dakhl-size-guide-btn-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--dakhl-sg-accent, #6366f1) !important;
+  transition: transform 0.3s ease;
+}
+
+.dakhl-size-guide-btn-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2px;
+  display: block;
+}
+
+#dakhl-size-guide-floating-btn:hover .dakhl-size-guide-btn-icon {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+/* Text Container with Smooth Slide Animation (اسلاید بسیار آرام و لطیف) */
+.dakhl-size-guide-btn-text-wrap {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 160px;
+  opacity: 1;
+  transform: translateX(0);
+  transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dakhl-size-guide-btn-text {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--dakhl-sg-text, #312e81) !important;
+  white-space: nowrap;
+}
+
+/* ====================================================
+   COLLAPSED CIRCLE STATE (هنگام اسکرول: اسلاید بسیار آرام و پیوسته به داخل)
+==================================================== */
+#dakhl-size-guide-floating-btn.is-collapsed,
+body #dakhl-size-guide-floating-btn.is-collapsed {
+  max-width: 48px !important;
+  padding: 0 13px !important;
+  gap: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+#dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon,
+body #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+}
+
+#dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon svg,
+body #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  margin: 0 auto;
+}
+
+#dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-text-wrap,
+body #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-text-wrap {
+  max-width: 0 !important;
+  opacity: 0 !important;
+  transform: translateX(10px) !important;
+  pointer-events: none !important;
+}
+
+/* باز شدن بسیار نرم با هاور ماوس در دسکتاپ */
+@media (hover: hover) and (pointer: fine) {
+  #dakhl-size-guide-floating-btn.is-collapsed:hover {
+    max-width: 240px !important;
+    padding: 0 16px 0 12px !important;
+    gap: 8px !important;
+    border-radius: 24px !important;
+    justify-content: flex-start !important;
+  }
+
+  #dakhl-size-guide-floating-btn.is-collapsed:hover .dakhl-size-guide-btn-icon {
+    width: 22px !important;
+    height: 22px !important;
+    margin: 0 !important;
+  }
+
+  #dakhl-size-guide-floating-btn.is-collapsed:hover .dakhl-size-guide-btn-text-wrap {
+    max-width: 160px !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+}
+
+/* ====================================================
+   DESKTOP BUY BOX EMBEDDED BANNER (درون جعبه خرید محصول بالای قیمت)
+==================================================== */
+.dakhl-buy-box-size-guide-wrap {
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.dakhl-buy-box-size-guide-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, var(--dakhl-sg-grad-start, #eef2ff) 0%, var(--dakhl-sg-grad-mid, #ede9fe) 50%, var(--dakhl-sg-grad-end, #fae8ff) 100%) !important;
+  border: 1.5px solid var(--dakhl-sg-border, #c4b5fd) !important;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: right;
+  text-decoration: none;
+  font-family: inherit;
+  user-select: none;
+  box-shadow: 0 4px 14px -3px rgba(99, 102, 241, 0.14);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-buy-box-size-guide-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--dakhl-sg-accent, #6366f1) 0%, var(--dakhl-sg-border, #a855f7) 100%) !important;
+  border-radius: 4px 0 0 4px;
+  opacity: 1;
+}
+
+.dakhl-buy-box-size-guide-btn:hover {
+  filter: brightness(0.97);
+  border-color: var(--dakhl-sg-accent, #a855f7) !important;
+  box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.22);
+  transform: translateY(-2px);
+}
+
+.dakhl-buy-box-size-guide-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.dakhl-buy-box-sg-texts {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  gap: 3px;
+  width: 100%;
+}
+
+.dakhl-buy-box-sg-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--dakhl-sg-text, #312e81) !important;
+  letter-spacing: -0.2px;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.dakhl-buy-box-size-guide-btn:hover .dakhl-buy-box-sg-title {
+  color: var(--dakhl-sg-text, #1e1b4b);
+}
+
+.dakhl-buy-box-sg-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--dakhl-sg-subtext, #6d28d9) !important;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.dakhl-buy-box-size-guide-btn:hover .dakhl-buy-box-sg-sub {
+  color: var(--dakhl-sg-subtext, #581c87);
+}
+
+/* Hide floating button on Desktop Single Product page (since it's inside the buy box) */
+@media (min-width: 769px) {
+  body.single-product #dakhl-size-guide-floating-btn {
+    display: none !important;
+  }
+}
+
+/* ====================================================
+   2. MODAL OVERLAY & CONTAINER (پنجره راهنما)
+==================================================== */
+.dakhl-sg-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999999 !important;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0s linear 0.35s;
+  direction: rtl;
+  font-family: inherit;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.dakhl-sg-modal-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0s linear 0s;
+}
+
+.dakhl-sg-modal-container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  border-radius: 26px;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(226, 232, 240, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.92) translateY(18px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dakhl-sg-modal-overlay.is-active .dakhl-sg-modal-container {
+  transform: scale(1) translateY(0);
+}
+
+/* Hide floating widget when any modal is open */
+#dakhl-size-guide-floating-btn.is-hidden-by-modal,
+body.dakhl-sg-modal-open #dakhl-size-guide-floating-btn,
+body.dakhl-ph-modal-open #dakhl-size-guide-floating-btn,
+body.dakhl-modal-open #dakhl-size-guide-floating-btn,
+body.dakhl-modal-zoomed #dakhl-size-guide-floating-btn,
+body:has(.dakhl-unified-modal-overlay.active) #dakhl-size-guide-floating-btn,
+body:has(#dakhl-price-history-modal.is-active) #dakhl-size-guide-floating-btn,
+body:has(#dakhlFullReviewsModal.active) #dakhl-size-guide-floating-btn,
+body:has(#dakhl-review-form-modal.active) #dakhl-size-guide-floating-btn,
+body:has(#aiSummaryModal.active) #dakhl-size-guide-floating-btn,
+.dakhl-sg-modal-overlay.is-active ~ #dakhl-size-guide-floating-btn,
+#dakhlGalleryModal.active ~ #dakhl-size-guide-floating-btn,
+.dakhl-gallery-modal.active ~ #dakhl-size-guide-floating-btn,
+body.pswp--open #dakhl-size-guide-floating-btn,
+body.mfp-bg #dakhl-size-guide-floating-btn,
+body.elementor-lightbox #dakhl-size-guide-floating-btn {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Hide sticky buy box and bottom dock when any modal is open (so they NEVER overlap) */
+body.dakhl-sg-modal-open .dakhl-mobile-sticky-cart-wrapper,
+body.dakhl-ph-modal-open .dakhl-mobile-sticky-cart-wrapper,
+body.dakhl-modal-open .dakhl-mobile-sticky-cart-wrapper,
+body:has(.dakhl-unified-modal-overlay.active) .dakhl-mobile-sticky-cart-wrapper,
+body:has(#dakhl-price-history-modal.is-active) .dakhl-mobile-sticky-cart-wrapper,
+body:has(#dakhlFullReviewsModal.active) .dakhl-mobile-sticky-cart-wrapper,
+body:has(#dakhl-review-form-modal.active) .dakhl-mobile-sticky-cart-wrapper,
+body:has(#aiSummaryModal.active) .dakhl-mobile-sticky-cart-wrapper,
+body.dakhl-sg-modal-open .dakhl-mobile-sticky-cart,
+body.dakhl-ph-modal-open .dakhl-mobile-sticky-cart,
+body.dakhl-modal-open .dakhl-mobile-sticky-cart,
+body:has(.dakhl-unified-modal-overlay.active) .dakhl-mobile-sticky-cart,
+body:has(#dakhl-price-history-modal.is-active) .dakhl-mobile-sticky-cart,
+body:has(#dakhlFullReviewsModal.active) .dakhl-mobile-sticky-cart,
+body:has(#dakhl-review-form-modal.active) .dakhl-mobile-sticky-cart,
+body:has(#aiSummaryModal.active) .dakhl-mobile-sticky-cart,
+.dakhl-sg-modal-overlay.is-active ~ .dakhl-mobile-sticky-cart,
+body.dakhl-sg-modal-open .dakhl-bottom-navbar,
+body.dakhl-ph-modal-open .dakhl-bottom-navbar,
+body.dakhl-modal-open .dakhl-bottom-navbar,
+body:has(.dakhl-unified-modal-overlay.active) .dakhl-bottom-navbar,
+body:has(#dakhl-price-history-modal.is-active) .dakhl-bottom-navbar,
+.dakhl-sg-modal-overlay.is-active ~ .dakhl-bottom-navbar {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/* Header (مدل کپسولی مدرن) */
+.dakhl-sg-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 24px 0 24px;
+  padding: 8px 18px 8px 10px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.dakhl-sg-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dakhl-sg-modal-icon-badge {
+  display: none !important;
+}
+
+.dakhl-sg-modal-heading {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.25px;
+  line-height: 1.35;
+}
+
+.dakhl-sg-modal-subheading {
+  display: none !important;
+}
+
+.dakhl-sg-modal-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.dakhl-sg-modal-close-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #ef4444;
+  transform: rotate(90deg) scale(1.08);
+  box-shadow: 0 4px 12px -2px rgba(239, 68, 68, 0.25);
+}
+
+.dakhl-sg-modal-close-btn:active {
+  transform: rotate(90deg) scale(0.92);
+}
+
+.dakhl-sg-modal-close-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  display: block;
+}
+
+/* Modal Scrollable Body */
+.dakhl-sg-modal-body {
+  padding: 18px 24px 26px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dakhl-sg-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+.dakhl-sg-modal-body::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+.dakhl-sg-modal-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* ====================================================
+   3. INTERACTIVE CALCULATOR (محاسبه‌گر سریع کپسولی)
+==================================================== */
+.dakhl-sg-calculator-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 26px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+}
+
+.dakhl-sg-calc-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.dakhl-sg-calc-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dakhl-sg-calc-icon {
+  display: none !important;
+}
+
+.dakhl-sg-calc-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dakhl-sg-calc-desc {
+  font-size: 12px;
+  color: #64748b;
+  margin: 3px 0 0 0;
+  line-height: 1.5;
+}
+
+/* Precision Range Slider (استپر و چیپ کپسولی) */
+.dakhl-sg-calc-display-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dakhl-sg-calc-step-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.dakhl-sg-calc-step-btn:hover {
+  background: #ffffff;
+  border-color: var(--dakhl-sg-accent, #6366f1);
+  color: var(--dakhl-sg-accent, #6366f1);
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.18);
+  transform: scale(1.08);
+}
+
+.dakhl-sg-calc-step-btn:active {
+  transform: scale(0.94);
+}
+
+.dakhl-sg-calc-value-pill {
+  padding: 6px 18px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  border: 1.5px solid #c7d2fe;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+}
+
+.dakhl-sg-calc-cm-val {
+  font-size: 18px;
+  font-weight: 900;
+  color: #3730a3;
+  letter-spacing: -0.5px;
+}
+
+.dakhl-sg-calc-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6366f1;
+}
+
+/* Slider Track & Scale Container */
+.dakhl-sg-slider-container {
+  width: 100%;
+  padding: 10px 4px 6px;
+  margin-bottom: 14px;
+}
+
+#dakhl-sg-calc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  margin: 0 0 10px 0;
+  direction: ltr;
+  background: linear-gradient(to right, var(--dakhl-sg-accent, #6366f1) var(--sg-slider-fill, 53.33%), #e2e8f0 var(--sg-slider-fill, 53.33%));
+  transition: background 0.1s ease;
+}
+
+#dakhl-sg-calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3.5px solid var(--dakhl-sg-accent, #6366f1);
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.4);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#dakhl-sg-calc-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 5px 14px rgba(99, 102, 241, 0.5);
+}
+
+#dakhl-sg-calc-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.22);
+}
+
+#dakhl-sg-calc-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3.5px solid var(--dakhl-sg-accent, #6366f1);
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.4);
+  cursor: grab;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#dakhl-sg-calc-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+/* Slider Scale & Ticks */
+.dakhl-sg-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  direction: ltr;
+  padding: 0 4px;
+}
+
+.dakhl-sg-scale-tick {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.dakhl-sg-scale-tick .tick-mark {
+  width: 2px;
+  height: 6px;
+  background: #cbd5e1;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.dakhl-sg-scale-tick:hover,
+.dakhl-sg-scale-tick.is-selected {
+  color: var(--dakhl-sg-accent, #6366f1);
+  font-weight: 900;
+  transform: translateY(-1px);
+}
+
+.dakhl-sg-scale-tick:hover .tick-mark,
+.dakhl-sg-scale-tick.is-selected .tick-mark {
+  height: 10px;
+  background: var(--dakhl-sg-accent, #6366f1);
+  width: 2.5px;
+}
+
+.dakhl-sg-scale-tick.is-selected .tick-label {
+  background: var(--dakhl-sg-accent, #6366f1);
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 100px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+}
+
+/* Result Box (کپسولی شیک) */
+.dakhl-sg-calc-result-box {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(99, 102, 241, 0.09) 100%);
+  border: 1.5px solid rgba(99, 102, 241, 0.22);
+  border-radius: 100px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 10px -2px rgba(99, 102, 241, 0.08);
+}
+
+.dakhl-sg-calc-result-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dakhl-sg-calc-badge-suggested {
+  background: linear-gradient(135deg, var(--dakhl-sg-accent, #6366f1) 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 100px;
+  letter-spacing: -0.2px;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+
+.dakhl-sg-calc-size-val {
+  font-size: 16px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.dakhl-sg-calc-detail-val,
+.dakhl-sg-calc-result-sub {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* ====================================================
+   4. CATEGORY TABS (دسته‌بندی‌های کپسولی کامل)
+=================================================== */
+.dakhl-sg-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 5px 6px;
+  border-radius: 100px;
+  border: 1px solid #e2e8f0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.dakhl-sg-tab-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: inherit;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.dakhl-sg-tab-btn:hover {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.dakhl-sg-tab-btn.is-active {
+  background: #ffffff;
+  color: var(--dakhl-sg-accent, #6366f1);
+  border-color: rgba(99, 102, 241, 0.22);
+  box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.16), 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.dakhl-sg-tab-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.dakhl-sg-tab-pane {
+  display: none;
+  animation: dakhlSgFadeIn 0.3s ease;
+}
+
+.dakhl-sg-tab-pane.is-active {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@keyframes dakhlSgFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====================================================
+   5. SIZE DATA TABLES (جداول اندازه‌گیری کپسولی و نرم)
+==================================================== */
+.dakhl-sg-table-container {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.03);
+}
+
+.dakhl-sg-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.dakhl-sg-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 800;
+  padding: 13px 16px;
+  border-bottom: 1.5px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.dakhl-sg-table td {
+  padding: 12px 16px;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dakhl-sg-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dakhl-sg-table tbody tr:hover td {
+  background-color: #f8fafc;
+}
+
+.dakhl-sg-size-highlight {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 100px;
+  background: rgba(99, 102, 241, 0.1);
+  color: #4338ca;
+  font-weight: 800;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  transition: all 0.2s ease;
+}
+
+/* Highlighted Row when matched by calculator */
+.dakhl-sg-table tbody tr.is-highlighted td {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+  color: #312e81 !important;
+  font-weight: 800;
+}
+
+.dakhl-sg-table tbody tr.is-highlighted .dakhl-sg-size-highlight {
+  background: var(--dakhl-sg-accent, #6366f1);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+
+.dakhl-sg-table tbody tr.is-highlighted td:first-child {
+  position: relative;
+}
+
+/* Table Note (بج کپسولی پیام جدول) */
+.dakhl-sg-table-note {
+  margin: 12px 4px 0;
+  padding: 7px 16px;
+  border-radius: 100px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ====================================================
+   6. 4-STEP MEASUREMENT GUIDE (آموزش مرحله‌ای اندازه‌گیری کپسولی)
+==================================================== */
+.dakhl-sg-steps-section {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+}
+
+.dakhl-sg-section-title {
+  margin: 0 0 16px 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 100px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.dakhl-sg-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.dakhl-sg-step-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.dakhl-sg-step-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+.dakhl-sg-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dakhl-sg-accent, #6366f1), #4f46e5);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.25);
+}
+
+.dakhl-sg-step-text {
+  margin: 0;
+  font-size: 12px;
+  color: #334155;
+  line-height: 1.65;
+}
+
+/* ====================================================
+   7. GOLDEN TIPS ADVISORY (نکات طلایی کپسولی)
+==================================================== */
+.dakhl-sg-tips-box {
+  background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 100%);
+  border: 1px solid #fde68a;
+  border-radius: 22px;
+  padding: 18px 22px;
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.06);
+}
+
+.dakhl-sg-tips-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 12px;
+  border-radius: 100px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  margin-bottom: 12px;
+  width: fit-content;
+}
+
+.dakhl-sg-tips-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.dakhl-sg-tips-content {
+  font-size: 12px;
+  color: #78350f;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+/* ====================================================
+   8. MOBILE RESPONSIVE (نسخه موبایل و تبلت)
+==================================================== */
+@media (max-width: 768px) {
+  /* Hide desktop buy box size guide button on mobile */
+  .dakhl-buy-box-size-guide-wrap {
+    display: none !important;
+  }
+
+  /* Floating button position on mobile (always visible on bottom left) */
+  #dakhl-size-guide-floating-btn {
+    display: inline-flex !important;
+    position: fixed !important;
+    bottom: 24px !important;
+    left: 16px !important;
+    right: auto !important;
+    height: 44px;
+    min-width: 44px;
+    max-width: 200px;
+    padding: 0 14px 0 10px;
+    gap: 8px;
+    border-radius: 22px;
+    box-sizing: border-box;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                padding 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                gap 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: transform;
+  }
+
+  #dakhl-size-guide-floating-btn.is-collapsed,
+  body #dakhl-size-guide-floating-btn.is-collapsed {
+    max-width: 44px !important;
+    padding: 0 12px !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 50% !important;
+  }
+
+  #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon,
+  body #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon svg,
+  body #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
+  #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-text-wrap,
+  body #dakhl-size-guide-floating-btn.is-collapsed .dakhl-size-guide-btn-text-wrap {
+    max-width: 0 !important;
+    opacity: 0 !important;
+    transform: translateX(10px) !important;
+    pointer-events: none !important;
+  }
+
+  /* Pages with Dakhl bottom dock / navbar: Elevated to float cleanly above dock */
+  body.has-bottom-dock #dakhl-size-guide-floating-btn {
+    bottom: 102px !important;
+    left: 16px !important;
+    right: auto !important;
+    display: inline-flex !important;
+    z-index: 9999999 !important;
+  }
+
+  /* Single product page: Position cleanly above the mobile sticky cart bar */
+  body.single-product #dakhl-size-guide-floating-btn,
+  body.single-product.has-bottom-dock #dakhl-size-guide-floating-btn,
+  body.has-mobile-sticky-cart #dakhl-size-guide-floating-btn,
+  body:has(.dakhl-mobile-sticky-cart) #dakhl-size-guide-floating-btn {
+    bottom: 92px !important;
+    left: 16px !important;
+    right: auto !important;
+    display: inline-flex !important;
+    z-index: 9999999 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                padding 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                gap 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: transform !important;
+  }
+
+  body.single-product.dakhl-mobile-nudge-active #dakhl-size-guide-floating-btn,
+  body.single-product:has(.dakhl-cart-expanded) #dakhl-size-guide-floating-btn,
+  body.single-product:has(.dakhl-mobile-sticky-nudge-slot.is-visible) #dakhl-size-guide-floating-btn,
+  body:has(.dakhl-mobile-sticky-cart.dakhl-cart-expanded) #dakhl-size-guide-floating-btn,
+  #dakhl-size-guide-floating-btn.dakhl-nudge-up {
+    transform: translate3d(0, -48px, 0) !important;
+  }
+
+  .dakhl-sg-modal-overlay {
+    padding: 0 !important;
+    align-items: flex-end !important;
+    z-index: 999999999 !important;
+  }
+
+  .dakhl-sg-modal-container {
+    height: 92vh !important;
+    max-height: 94vh !important;
+    border-radius: 28px 28px 0 0 !important;
+    transform: translateY(100%);
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.28) !important;
+  }
+
+  .dakhl-sg-modal-container::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4.5px;
+    background: #cbd5e1;
+    border-radius: 99px;
+    margin: 10px auto -2px;
+    flex-shrink: 0;
+  }
+
+  .dakhl-sg-modal-overlay.is-active .dakhl-sg-modal-container {
+    transform: translateY(0);
+  }
+
+  .dakhl-sg-modal-header {
+    margin: 10px 14px 0 14px;
+    padding: 6px 14px 6px 8px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+  }
+
+  .dakhl-sg-modal-heading {
+    font-size: 12.5px;
+  }
+
+  .dakhl-sg-modal-icon-badge {
+    display: none !important;
+  }
+
+  .dakhl-sg-modal-close-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dakhl-sg-modal-close-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .dakhl-sg-modal-body {
+    padding: 14px 14px max(32px, env(safe-area-inset-bottom)) !important;
+    gap: 14px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* Category Tabs on Mobile: Compact capsule */
+  .dakhl-sg-tabs-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px 5px;
+    border-radius: 100px;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 2px;
+  }
+
+  .dakhl-sg-tabs-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dakhl-sg-tab-btn {
+    flex: 1 1 auto;
+    min-width: fit-content;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 100px;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+
+  .dakhl-sg-tab-btn.is-active {
+    background: #ffffff;
+    color: var(--dakhl-sg-accent, #6366f1);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.14);
+  }
+
+  .dakhl-sg-tab-icon {
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .dakhl-sg-tab-label {
+    font-size: 11.5px;
+  }
+
+  /* Range Slider Calculator on Mobile */
+  .dakhl-sg-calculator-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .dakhl-sg-calc-top-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dakhl-sg-calc-header {
+    gap: 10px;
+  }
+
+  .dakhl-sg-calc-title {
+    font-size: 13.5px;
+  }
+
+  .dakhl-sg-calc-desc {
+    font-size: 11px;
+  }
+
+  .dakhl-sg-calc-display-group {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .dakhl-sg-calc-step-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+  }
+
+  .dakhl-sg-calc-cm-val {
+    font-size: 17px;
+  }
+
+  .dakhl-sg-slider-scale {
+    padding: 0 2px;
+  }
+
+  .dakhl-sg-scale-tick {
+    font-size: 10px;
+  }
+
+  .dakhl-sg-calc-result-box {
+    padding: 12px 14px;
+    border-radius: 20px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .dakhl-sg-calc-badge-suggested {
+    border-radius: 100px;
+  }
+
+  .dakhl-sg-calc-size-val {
+    font-size: 14.5px;
+  }
+
+  .dakhl-sg-calc-detail-val {
+    font-size: 11px;
+  }
+
+  /* Tables on Mobile */
+  .dakhl-sg-table-container {
+    border-radius: 18px;
+  }
+
+  .dakhl-sg-table th,
+  .dakhl-sg-table td {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  .dakhl-sg-table th .dakhl-sg-th-unit {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-top: 1px;
+  }
+
+  .dakhl-sg-table-note {
+    border-radius: 100px;
+    font-size: 10.5px;
+    padding: 6px 12px;
+  }
+
+  .dakhl-sg-step-card {
+    border-radius: 18px;
+  }
+
+  .dakhl-sg-tips-box {
+    border-radius: 20px;
+  }
+
+  .dakhl-sg-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,973 @@
+/* ==========================================================================
+   Dakhl / Rokhsar Theme Demo Importer Styles
+   Capsule Architecture, Soft Muted Gradients, Zero Emojis, Zero Icons
+   ========================================================================== */
+
+.dakhl-importer-wrap {
+    max-width: 1140px;
+    margin: 25px auto 40px;
+    padding: 0 15px;
+    direction: rtl;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* 1. Hero Section (Capsule Minimalist) */
+.dakhl-importer-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    padding: 36px 40px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.dakhl-importer-tag {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(129, 140, 248, 0.12));
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: -0.2px;
+}
+
+.dakhl-importer-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.6px;
+}
+
+.dakhl-importer-desc {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.8;
+    max-width: 680px;
+    margin: 0 auto 20px;
+}
+
+.dakhl-importer-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dakhl-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 15px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.dakhl-btn-refresh-catalog {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 16px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(129, 140, 248, 0.14));
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #4f46e5;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+}
+
+.dakhl-btn-refresh-catalog:hover {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(129, 140, 248, 0.22));
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Filter Bar & Category Tabs */
+.dakhl-importer-filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.02);
+}
+
+.dakhl-importer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.dakhl-tab-btn {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.dakhl-tab-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.dakhl-tab-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.dakhl-importer-search-wrap {
+    width: 100%;
+}
+
+.dakhl-importer-search-input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 9999px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 13px;
+    color: #1e293b;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.dakhl-importer-search-input:focus {
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.dakhl-no-demos-found {
+    text-align: center;
+    padding: 60px 20px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 24px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* 2. Demos Grid */
+.dakhl-importer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.dakhl-demo-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 26px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.dakhl-demo-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+}
+
+.dakhl-demo-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.dakhl-demo-category {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 9999px;
+}
+
+.dakhl-demo-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #0369a1;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    padding: 4px 12px;
+    border-radius: 9999px;
+}
+
+.dakhl-demo-card-body {
+    flex-grow: 1;
+    margin-bottom: 22px;
+}
+
+.dakhl-demo-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.4px;
+}
+
+.dakhl-demo-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.dakhl-demo-card-foot {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 18px;
+}
+
+.dakhl-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dakhl-btn-preview-demo {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+    border-radius: 9999px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.dakhl-btn-preview-demo:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dakhl-btn-install-demo {
+    flex: 1.3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.dakhl-btn-install-demo:hover {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+}
+
+.dakhl-btn-install-demo:active {
+    transform: translateY(0);
+}
+
+/* 4. Processing Modal Overlay */
+.dakhl-importer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.dakhl-importer-modal-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 30px;
+    max-width: 580px;
+    width: 100%;
+    padding: 36px 38px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+    text-align: center;
+    position: relative;
+    animation: dakhlModalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dakhlModalFadeIn {
+    from { opacity: 0; transform: scale(0.96) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.dakhl-modal-pill-tag {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    color: #0284c7;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.dakhl-modal-heading {
+    font-size: 21px;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.4px;
+}
+
+.dakhl-modal-subheading {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 24px 0;
+    line-height: 1.6;
+}
+
+/* Progress Bar */
+.dakhl-progress-wrap {
+    margin-bottom: 24px;
+}
+
+.dakhl-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.dakhl-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #3b82f6 0%, #0ea5e9 50%, #10b981 100%);
+    transition: width 0.4s ease;
+}
+
+.dakhl-progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+}
+
+.dakhl-progress-stage {
+    color: #475569;
+    font-weight: 700;
+}
+
+.dakhl-progress-percent {
+    color: #0f172a;
+    font-weight: 800;
+}
+
+/* Steps Capsule Checklist */
+.dakhl-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    text-align: right;
+}
+
+.dakhl-step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: #94a3b8;
+    transition: color 0.25s ease;
+}
+
+.dakhl-step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #cbd5e1;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+}
+
+.dakhl-step-item.active {
+    color: #0284c7;
+    font-weight: 800;
+}
+
+.dakhl-step-item.active .dakhl-step-dot {
+    background: #0ea5e9;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.dakhl-step-item.completed {
+    color: #059669;
+    font-weight: 700;
+}
+
+.dakhl-step-item.completed .dakhl-step-dot {
+    background: #10b981;
+}
+
+/* Modal Footer Actions */
+.dakhl-modal-foot {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.dakhl-btn-complete-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    transition: all 0.25s ease;
+}
+
+.dakhl-btn-complete-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
+    color: #ffffff;
+}
+
+.dakhl-btn-close-modal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dakhl-btn-close-modal:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+    .dakhl-card-actions {
+        flex-direction: column;
+    }
+    .dakhl-btn-preview-demo,
+    .dakhl-btn-install-demo {
+        width: 100%;
+    }
+}
+
+/* 7. Coming Soon Blur Overlay */
+.dakhl-importer-blurred-content {
+    filter: blur(10px);
+    -webkit-filter: blur(10px);
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.dakhl-importer-coming-soon-overlay {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 20px;
+    pointer-events: auto;
+}
+
+.dakhl-importer-coming-soon-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 30px 70px -15px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+    padding: 46px 44px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+.dakhl-importer-coming-soon-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(129, 140, 248, 0.16));
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.dakhl-importer-coming-soon-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0 0 14px 0;
+    line-height: 1.5;
+}
+
+.dakhl-importer-coming-soon-desc {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.85;
+    margin: 0 0 26px 0;
+}
+
+.dakhl-importer-coming-soon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #0f172a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 32px;
+    border-radius: 100px;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+    transition: all 0.25s ease;
+}
+
+.dakhl-importer-coming-soon-btn:hover {
+    background: #1e293b;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+}
+
+/* ==========================================================================
+   5. Selective Demo Import Configuration Modal Styles
+   ========================================================================== */
+
+.dakhl-config-modal-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 32px 36px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.24);
+    text-align: right;
+    direction: rtl;
+    position: relative;
+    box-sizing: border-box;
+    animation: dakhlModalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dakhl-config-modal-box::-webkit-scrollbar {
+    width: 6px;
+}
+.dakhl-config-modal-box::-webkit-scrollbar-track {
+    background: #f8fafc;
+    border-radius: 9999px;
+}
+.dakhl-config-modal-box::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.dakhl-config-modal-header {
+    margin-bottom: 20px;
+}
+
+.dakhl-config-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.dakhl-config-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.dakhl-config-badge-accent {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(56, 189, 248, 0.14));
+    color: #0284c7;
+    border-color: rgba(2, 132, 199, 0.25);
+}
+
+.dakhl-config-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.4px;
+}
+
+.dakhl-config-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Notice Capsule for Banners and Images */
+.dakhl-notice-capsule {
+    background: #fffbeb;
+    border: 1px solid #fef3c7;
+    border-right: 4px solid #f59e0b;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.dakhl-notice-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f59e0b;
+    margin-top: 6px;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.dakhl-notice-content {
+    flex: 1;
+}
+
+.dakhl-notice-heading {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #92400e;
+    margin: 0 0 6px 0;
+}
+
+.dakhl-notice-text {
+    font-size: 12.5px;
+    color: #78350f;
+    line-height: 1.85;
+    margin: 0;
+}
+
+.dakhl-notice-text strong {
+    color: #451a03;
+}
+
+/* Toolbar */
+.dakhl-config-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.dakhl-config-toolbar-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.dakhl-config-toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.dakhl-btn-config-action {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.dakhl-btn-config-action:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* Grid of Checkbox Cards */
+.dakhl-config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.dakhl-config-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.dakhl-config-card:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.dakhl-config-card.selected {
+    background: #ffffff;
+    border-color: #0284c7;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+}
+
+.dakhl-config-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.dakhl-checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.dakhl-config-card.selected .dakhl-checkbox-custom {
+    background: #0284c7;
+    border-color: #0284c7;
+}
+
+.dakhl-config-card.selected .dakhl-checkbox-custom::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 9px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 2px;
+}
+
+.dakhl-config-card-info {
+    flex: 1;
+}
+
+.dakhl-config-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.dakhl-config-mini-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.dakhl-config-card.selected .dakhl-config-mini-badge {
+    color: #0284c7;
+    background: #e0f2fe;
+}
+
+.dakhl-config-card-desc {
+    font-size: 11.5px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Error message */
+.dakhl-config-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+/* Modal Footer */
+.dakhl-config-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 18px;
+    margin-top: 6px;
+}
+
+.dakhl-btn-cancel-config {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.dakhl-btn-cancel-config:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.dakhl-btn-confirm-import {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    border: none;
+    padding: 11px 28px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+    font-family: inherit;
+}
+
+.dakhl-btn-confirm-import:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+}
+
+.dakhl-btn-confirm-import:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+    .dakhl-config-modal-box {
+        padding: 24px 20px;
+    }
+    .dakhl-config-grid {
+        grid-template-columns: 1fr;
+    }
+    .dakhl-config-modal-footer {
+        flex-direction: column;
+        width: 100%;
+    }
+    .dakhl-btn-cancel-config,
+    .dakhl-btn-confirm-import {
+        width: 100%;
+        text-align: center;
+    }
+}
+

@@ -1,0 +1,51 @@
+/*
+Theme Name: رخسار
+Theme URI: https://dakhl.theme
+Author: Dakhl Team
+Author URI: https://dakhl.theme
+Description: قالب حرفه‌ای، مدرن و با کدنوشت تمیز برای وردپرس با طراحی سبک iOS، انیمیشن‌های نرم آبشاری، افکت بلور شیشه‌ای، پشتیبانی از فونت وزیرمتن و پنل تنظیمات پیشرفته اختصاصی رخسار.
+Version: 3.1.0
+Text Domain: dakhl
+Domain Path: /languages
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tags: custom-header, ecommerce, clean-code, elementor-widgets, rtl-language-support, right-to-left, grid-layout, bento-grid
+*/
+
+/* Reset & Root CSS Variables */
+:root {
+  --dakhl-primary: #ec4899;
+  --dakhl-primary-hover: #db2777;
+  --dakhl-primary-light: rgba(236, 72, 153, 0.1);
+  --dakhl-secondary: #6366f1;
+  --dakhl-accent: #10b981;
+  --dakhl-bg: #f8fafc;
+  --dakhl-card-bg: rgba(255, 255, 255, 0.85);
+  --dakhl-text: #0f172a;
+  --dakhl-text-muted: #64748b;
+  --dakhl-border: rgba(226, 232, 240, 0.8);
+  --dakhl-radius-sm: 10px;
+  --dakhl-radius-md: 16px;
+  --dakhl-radius-lg: 24px;
+  --dakhl-radius-full: 9999px;
+  --dakhl-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --dakhl-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --dakhl-shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.1);
+  --dakhl-blur: blur(16px);
+  --dakhl-font: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dakhl-transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  font-family: var(--dakhl-font);
+  background-color: var(--dakhl-bg);
+  color: var(--dakhl-text);
+  direction: rtl;
+  text-align: right;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+

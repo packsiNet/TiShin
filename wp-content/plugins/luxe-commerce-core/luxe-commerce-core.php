@@ -61,8 +61,8 @@ require_once __DIR__ . '/src/Account/PersianDate.php';
 require_once __DIR__ . '/src/Account/Customer.php';
 Account\Customer::register();
 
+require_once __DIR__ . '/src/Admin/Operations.php';
 if ( is_admin() ) {
-	require_once __DIR__ . '/src/Admin/Operations.php';
 	Admin\Operations::register( plugin_dir_url( __FILE__ ) );
 }
 
@@ -80,3 +80,8 @@ if ( is_admin() ) {
 
 require_once __DIR__ . '/src/Infrastructure/StorefrontPolicy.php';
 Infrastructure\StorefrontPolicy::register();
+
+foreach ( array( 'StoreContent', 'StoreOperations', 'StorePortal' ) as $module ) {
+	require_once __DIR__ . '/src/Admin/' . $module . '.php';
+}
+Admin\StorePortal::register();

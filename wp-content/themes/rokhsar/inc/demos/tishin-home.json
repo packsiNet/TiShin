@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "4ea861b",
+    "elType": "e-flexbox",
+    "settings": {
+      "classes": {
+        "$$type": "classes",
+        "value": [
+          "e-3a2805d"
+        ]
+      }
+    },
+    "elements": [
+      {
+        "id": "b35f733",
+        "elType": "widget",
+        "settings": {
+          "stories_list": [
+            {
+              "story_title": "تخفیف روز",
+              "initial_views": 120,
+              "_id": "2ea9c0e",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/bc8da4ec8501056a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "media_type": "image",
+              "story_image": {
+                "url": "{{tishin_home_media}}/7ce186fdbb97f0df.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "story_badge_text": "قابلیت لایک",
+              "enable_extra_slides": "yes",
+              "slide_2_image": {
+                "url": "{{tishin_home_media}}/0fcf3973c35fbeef.jpg",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "slide_3_image": {
+                "url": "{{tishin_home_media}}/8a2e09c23fcacb25.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              }
+            },
+            {
+              "_id": "c381a84",
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/637ad89b0f9d3373.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "story_badge_text": "قابلیت کامنت و لایک"
+            },
+            {
+              "story_title": "تخفیف روز",
+              "initial_views": 120,
+              "cover_image": {
+                "url": "{{tishin_home_media}}/bc8da4ec8501056a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "media_type": "image",
+              "story_image": {
+                "url": "{{tishin_home_media}}/7ce186fdbb97f0df.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "014316d"
+            },
+            {
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/a6ad0a3a3a7cbb69.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "6013e27"
+            },
+            {
+              "_id": "6de3212",
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/d64d68f8b4b05a0a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              }
+            },
+            {
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/637ad89b0f9d3373.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "c263e98"
+            },
+            {
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/d64d68f8b4b05a0a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "ae5034c"
+            },
+            {
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/d64d68f8b4b05a0a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "15f2fd0"
+            },
+            {
+              "_id": "9006a8d",
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/a6ad0a3a3a7cbb69.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              }
+            },
+            {
+              "story_title": "تخفیف ویژه",
+              "cover_image": {
+                "url": "{{tishin_home_media}}/d64d68f8b4b05a0a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "187ebbf"
+            }
+          ],
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 50,
+            "sizes": []
+          },
+          "avatar_size_mobile": {
+            "unit": "px",
+            "size": 78,
+            "sizes": []
+          },
+          "items_gap_mobile": {
+            "unit": "px",
+            "size": 24,
+            "sizes": []
+          },
+          "title_typography_typography": "custom",
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "_margin": {
+            "unit": "px",
+            "top": "-18",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "avatar_size": {
+            "unit": "px",
+            "size": 80,
+            "sizes": []
+          },
+          "items_gap": {
+            "unit": "px",
+            "size": 9,
+            "sizes": []
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-stories"
+      }
+    ],
+    "isInner": false,
+    "styles": {
+      "e-3a2805d": {
+        "id": "e-3a2805d",
+        "label": "local",
+        "type": "class",
+        "variants": [
+          {
+            "meta": {
+              "breakpoint": "desktop",
+              "state": null
+            },
+            "props": {
+              "flex-direction": {
+                "$$type": "string",
+                "value": "column"
+              }
+            },
+            "custom_css": null
+          }
+        ]
+      }
+    },
+    "editor_settings": {
+      "title": "استوری"
+    },
+    "version": "0.0"
+  },
+  {
+    "id": "90cd699",
+    "elType": "container",
+    "settings": {
+      "_title": "کانتینر اصلی",
+      "content_width": "full",
+      "_flex_size": "none",
+      "width": {
+        "unit": "%",
+        "size": 100,
+        "sizes": []
+      }
+    },
+    "elements": [
+      {
+        "id": "d90c0af",
+        "elType": "widget",
+        "settings": {
+          "slides": [
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/hero-wide.webp",
+                "id": "",
+                "alt": "کالکشن پوشاک تی‌شین",
+                "size": ""
+              },
+              "_id": "5270eea",
+              "link": {
+                "url": "{{tishin_shop_url}}"
+              }
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/boutique-hero.webp",
+                "id": "",
+                "alt": "کالکشن پوشاک تی‌شین",
+                "size": ""
+              },
+              "_id": "fa705e2",
+              "link": {
+                "url": "{{tishin_shop_url}}"
+              }
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/editorial.webp",
+                "id": "",
+                "alt": "کالکشن پوشاک تی‌شین",
+                "size": ""
+              },
+              "_id": "51f037c",
+              "link": {
+                "url": "{{tishin_shop_url}}"
+              }
+            }
+          ],
+          "slide_width": {
+            "unit": "%",
+            "size": 87,
+            "sizes": []
+          },
+          "space_between": {
+            "unit": "px",
+            "size": 21,
+            "sizes": []
+          },
+          "opacity_inactive": {
+            "unit": "px",
+            "size": 1,
+            "sizes": []
+          },
+          "nav_bg_color": "#FFFFFFCC",
+          "nav_btn_size": {
+            "unit": "px",
+            "size": 32,
+            "sizes": []
+          },
+          "nav_icon_size": {
+            "unit": "px",
+            "size": 14,
+            "sizes": []
+          },
+          "hide_mobile": "hidden-mobile"
+        },
+        "elements": [],
+        "widgetType": "dakhl-image-slider"
+      },
+      {
+        "id": "a2dae27",
+        "elType": "widget",
+        "settings": {
+          "slides_list": [
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/hero-mobile.webp",
+                "id": "",
+                "alt": "کالکشن پوشاک تی‌شین",
+                "size": ""
+              },
+              "_id": "232601f",
+              "link": {
+                "url": "{{tishin_shop_url}}"
+              }
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/boutique-hero.webp",
+                "id": "",
+                "alt": "کالکشن پوشاک تی‌شین",
+                "size": ""
+              },
+              "_id": "c893c5d",
+              "link": {
+                "url": "{{tishin_shop_url}}"
+              }
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/hero-wide.webp",
+                "id": "",
+                "alt": "کالکشن پوشاک تی‌شین",
+                "size": ""
+              },
+              "_id": "ac2299a",
+              "link": {
+                "url": "{{tishin_shop_url}}"
+              }
+            }
+          ],
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 35,
+            "sizes": []
+          },
+          "slide_aspect_ratio": "16/9",
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "hide_desktop": "hidden-desktop",
+          "hide_tablet": "hidden-tablet"
+        },
+        "elements": [],
+        "widgetType": "dakhl-mobile-slider"
+      },
+      {
+        "id": "802c5d9",
+        "elType": "widget",
+        "settings": {
+          "items_list": [
+            {
+              "title": "هراند",
+              "subtitle": "بهترین قیمت",
+              "btn_text": "مشاهده و خرید",
+              "_id": "f0f1f52",
+              "image": {
+                "url": "{{tishin_home_media}}/bc8da4ec8501056a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              }
+            },
+            {
+              "title": "هراند",
+              "subtitle": "بهترین قیمت",
+              "btn_text": "مشاهده و خرید",
+              "image": {
+                "url": "{{tishin_home_media}}/d64d68f8b4b05a0a.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "58dbb32"
+            },
+            {
+              "_id": "378350d",
+              "image": {
+                "url": "{{tishin_home_media}}/a6ad0a3a3a7cbb69.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "title": "نام برند",
+              "subtitle": "تا ۸۰٪ تخفیف",
+              "btn_text": "مشاهده و خرید"
+            },
+            {
+              "title": "هراند",
+              "subtitle": "بهترین قیمت",
+              "btn_text": "مشاهده و خرید",
+              "image": {
+                "url": "{{tishin_home_media}}/637ad89b0f9d3373.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "67dd51b"
+            }
+          ],
+          "image_aspect_ratio": "custom",
+          "image_height": {
+            "unit": "px",
+            "size": 398,
+            "sizes": []
+          },
+          "header_title": "ست بلوز و شلوار",
+          "see_all_text": "مشاهده همه",
+          "mobile_card_width_mobile": {
+            "unit": "px",
+            "size": 264,
+            "sizes": []
+          },
+          "space_between_mobile": {
+            "unit": "px",
+            "size": 32,
+            "sizes": []
+          },
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-square-showcase"
+      },
+      {
+        "id": "b172bcc",
+        "elType": "widget",
+        "settings": {
+          "header_title": "دسته‌های راحتی",
+          "boxes_list": [
+            {
+              "custom_title": "ست‌های راحتی و خونگی",
+              "custom_subtitle": "محصولات پیشنهادی از دسته",
+              "category_id": "{{tishin_loungewear_category}}",
+              "_id": "box1"
+            },
+            {
+              "custom_title": "ست بلوز و شلوار",
+              "custom_subtitle": "محصولات پیشنهادی از دسته",
+              "category_id": "{{tishin_category:تی‌شرت و شلوار}}",
+              "_id": "box2"
+            },
+            {
+              "custom_title": "ست تاپ و شورتک",
+              "custom_subtitle": "محصولات پیشنهادی از دسته",
+              "category_id": "{{tishin_category:تاپ و شورتک}}",
+              "_id": "box3"
+            }
+          ]
+        },
+        "elements": [],
+        "widgetType": "dakhl-triple-category-box"
+      },
+      {
+        "id": "a4979eb",
+        "elType": "widget",
+        "settings": {
+          "banner_btn_text": "مشاهده همه",
+          "timer_shamsi_date": "1405/06/20 23:59",
+          "show_all_title": "مشاهده همه",
+          "show_all_subtitle": "محصولات بیشتر",
+          "slides_to_show": {
+            "unit": "px",
+            "size": 6,
+            "sizes": []
+          },
+          "banner_image": {
+            "url": "{{tishin_home_media}}/e2ad1f4f73470405.png",
+            "id": "",
+            "size": "",
+            "alt": ""
+          },
+          "banner_title": "پوشاک راحتی",
+          "infinite": "",
+          "show_navigation": "",
+          "main_bg_color": "#c026d3",
+          "header_title": "حراج پوشاک راحتی",
+          "timer_label_text": "فرصت باقی‌مانده:",
+          "header_btn_text": "مشاهده همه حراجی‌ها",
+          "product_categories": [],
+          "header_icon_bg": "#a21caf",
+          "slides_to_show_mobile": {
+            "unit": "px",
+            "size": 2.4,
+            "sizes": []
+          },
+          "edge_to_edge": "yes",
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 37,
+            "sizes": []
+          },
+          "show_cat_pills": "",
+          "product_discount_badge_bg": "#c026d3"
+        },
+        "elements": [],
+        "widgetType": "dakhl-product-carousel"
+      },
+      {
+        "id": "3da618f",
+        "elType": "widget",
+        "settings": {
+          "banners_list": [
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/366a30b2b0b3f126.webp",
+                "id": "",
+                "alt": "",
+                "size": ""
+              },
+              "_id": "828317f"
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/44819b0c928cc4ce.webp",
+                "id": "",
+                "alt": "",
+                "size": ""
+              },
+              "_id": "eaaa104"
+            }
+          ],
+          "edge_to_edge": "yes",
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 28,
+            "sizes": []
+          },
+          "edge_margin_bleed": {
+            "unit": "px",
+            "size": 0,
+            "sizes": []
+          },
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "hide_mobile": "hidden-mobile"
+        },
+        "elements": [],
+        "widgetType": "dakhl-smart-banners"
+      },
+      {
+        "id": "043f1a0",
+        "elType": "widget",
+        "settings": {
+          "header_title": "کالکشن راحتی زنانه",
+          "tabs": [
+            {
+              "title": "ست‌های راحتی و خونگی",
+              "category_id": "{{tishin_loungewear_category}}",
+              "orderby": "popularity",
+              "_id": "ctab1"
+            },
+            {
+              "title": "ست بلوز و شلوار",
+              "category_id": "{{tishin_category:تی‌شرت و شلوار}}",
+              "orderby": "popularity",
+              "_id": "ctab2"
+            },
+            {
+              "title": "ست تاپ و شورتک",
+              "category_id": "{{tishin_category:تاپ و شورتک}}",
+              "orderby": "on_sale",
+              "_id": "ctab3"
+            },
+            {
+              "title": "سرهمی و رامپر",
+              "category_id": "{{tishin_category:سرهمی}}",
+              "orderby": "popularity",
+              "_id": "ctab4"
+            }
+          ],
+          "slides_to_show": {
+            "unit": "px",
+            "size": 6,
+            "sizes": []
+          },
+          "slides_to_show_mobile": {
+            "unit": "px",
+            "size": 2.3,
+            "sizes": []
+          },
+          "edge_to_edge": "yes",
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 40,
+            "sizes": []
+          },
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-category-tabs-products"
+      },
+      {
+        "id": "fa3c5c8",
+        "elType": "widget",
+        "settings": {
+          "bundle_title": "پک راحتی خانگی",
+          "bundle_subtitle": "تیشرت اورسایز + شلوار اسلش دورس + اسلیپر خرسی",
+          "bundle_main_image": {
+            "url": "{{tishin_home_media}}/79b836b9ec9e9a1f.webp",
+            "id": "",
+            "size": "",
+            "alt": ""
+          },
+          "image_col_width": {
+            "unit": "%",
+            "size": 85,
+            "sizes": []
+          },
+          "bundle_items": [
+            {
+              "item_badge_num": "۱",
+              "wc_product_id": "",
+              "hotspot_x": {
+                "size": 68,
+                "unit": "%"
+              },
+              "hotspot_y": {
+                "size": 62,
+                "unit": "%"
+              },
+              "hotspot_badge_text": "٪۲۵",
+              "_id": "611fcb6",
+              "tooltip_position": "auto"
+            },
+            {
+              "item_badge_num": "۲",
+              "wc_product_id": "",
+              "hotspot_x": {
+                "size": 32,
+                "unit": "%"
+              },
+              "hotspot_y": {
+                "size": 65,
+                "unit": "%"
+              },
+              "hotspot_badge_text": "٪۳۰",
+              "_id": "2be0ce1",
+              "tooltip_position": "auto"
+            },
+            {
+              "item_badge_num": "۳",
+              "wc_product_id": "",
+              "hotspot_x": {
+                "size": 20,
+                "unit": "%"
+              },
+              "hotspot_y": {
+                "size": 80,
+                "unit": "%"
+              },
+              "hotspot_badge_text": "٪۱۵",
+              "_id": "6dfa65f",
+              "tooltip_position": "auto"
+            }
+          ],
+          "bundle_total_sale_price": "۲۳,۶۰۱,۵۰۰",
+          "bundle_total_reg_price": "۲۵,۸۹۰,۶۰۰",
+          "bundle_discount_badge_text": "٪۹",
+          "items_count_label": "کالا",
+          "buy_btn_text": "خرید یکجای پکیج"
+        },
+        "elements": [],
+        "widgetType": "dakhl-product-bundle-hotspot"
+      },
+      {
+        "id": "b206de8",
+        "elType": "widget",
+        "settings": {
+          "subtitle_text": "تیشرت لانگ، ست بلوز شلوار و لباس خواب",
+          "title_highlight": "برترین",
+          "title_suffix": "پوشاک راحتی زنانه",
+          "view_more_text": "مشاهده بیشتر",
+          "tabs": [
+            {
+              "tab_title": "ست‌های راحتی و خونگی",
+              "category_id": "{{tishin_loungewear_category}}",
+              "_id": "tab1"
+            },
+            {
+              "tab_title": "ست بلوز و شلوار",
+              "category_id": "{{tishin_category:تی‌شرت و شلوار}}",
+              "_id": "tab2"
+            },
+            {
+              "tab_title": "ست تاپ و شورتک",
+              "category_id": "{{tishin_category:تاپ و شورتک}}",
+              "_id": "tab3"
+            },
+            {
+              "tab_title": "سرهمی و رامپر",
+              "category_id": "{{tishin_category:سرهمی}}",
+              "_id": "tab4"
+            }
+          ],
+          "show_price": ""
+        },
+        "elements": [],
+        "widgetType": "dakhl-ranked-category-tabs"
+      },
+      {
+        "id": "0abddb1",
+        "elType": "widget",
+        "settings": {
+          "header_title": "استایل کژوال",
+          "header_subtitle": "ست‌های نخی و پوشاک خانگی",
+          "videos_list": [
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "_id": "0c947b5",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/a95927a1faf6c07b.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": ""
+            },
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/hero-wide.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "2389f56"
+            },
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/79b836b9ec9e9a1f.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "bbca488"
+            },
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/44819b0c928cc4ce.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "0735618"
+            },
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/44819b0c928cc4ce.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "93fb2eb"
+            },
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/44819b0c928cc4ce.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "078b109"
+            },
+            {
+              "video_title": "ترند تابستون امسال",
+              "badge_text": "ترند تابستون امسال",
+              "video_desc": "چطور ترند هارو پیدا کنیممم",
+              "poster_image": {
+                "url": "{{tishin_home_media}}/44819b0c928cc4ce.webp",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "video_file": {
+                "url": "{{tishin_home_media}}/1368d6024d961ec0.mp4",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "linked_product_id": "",
+              "_id": "9a8661c"
+            }
+          ],
+          "nav_icon_color": "#27272ADE",
+          "nav_bg_color": "#FFFFFFD9",
+          "nav_btn_size": {
+            "unit": "px",
+            "size": 31,
+            "sizes": []
+          },
+          "show_navigation": "",
+          "slides_to_show": {
+            "unit": "px",
+            "size": 6,
+            "sizes": []
+          },
+          "slides_to_show_mobile": {
+            "unit": "px",
+            "size": 2,
+            "sizes": []
+          },
+          "edge_to_edge": "yes",
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 51,
+            "sizes": []
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-video-slider"
+      },
+      {
+        "id": "a8a5d7a",
+        "elType": "widget",
+        "settings": {
+          "banners_list": [
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/366a30b2b0b3f126.webp",
+                "id": "",
+                "alt": "",
+                "size": ""
+              },
+              "_id": "828317f"
+            }
+          ],
+          "edge_to_edge": "yes",
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 28,
+            "sizes": []
+          },
+          "edge_margin_bleed": {
+            "unit": "px",
+            "size": 0,
+            "sizes": []
+          },
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "0",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          },
+          "hide_desktop": "hidden-desktop",
+          "hide_tablet": "hidden-tablet"
+        },
+        "elements": [],
+        "widgetType": "dakhl-smart-banners"
+      },
+      {
+        "id": "75b70e9",
+        "elType": "widget",
+        "settings": {
+          "title": "پرفروش‌ترین‌های راحتی",
+          "view_all_text": "مشاهده همه",
+          "edge_to_edge": "yes",
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 35,
+            "sizes": []
+          },
+          "image_size_mobile": {
+            "unit": "px",
+            "size": 64,
+            "sizes": []
+          },
+          "edge_margin_bleed": {
+            "unit": "px",
+            "size": 0,
+            "sizes": []
+          },
+          "container_radius": {
+            "unit": "px",
+            "top": "",
+            "right": "",
+            "bottom": "",
+            "left": "",
+            "isLinked": true
+          },
+          "_margin_mobile": {
+            "unit": "px",
+            "top": "27",
+            "right": "0",
+            "bottom": "0",
+            "left": "0",
+            "isLinked": false
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-multi-row-products"
+      },
+      {
+        "id": "655bc7f",
+        "elType": "widget",
+        "settings": {
+          "items": [
+            {
+              "title": "لباس",
+              "image": {
+                "url": "{{tishin_home_media}}/47f92a11aedd1873.png",
+                "id": "",
+                "alt": "",
+                "size": ""
+              },
+              "_id": "65e0490"
+            },
+            {
+              "title": "لباس",
+              "image": {
+                "url": "{{tishin_home_media}}/4a67635a52b52e35.png",
+                "id": "",
+                "alt": "",
+                "size": ""
+              },
+              "_id": "efb4534"
+            },
+            {
+              "_id": "4519174",
+              "image": {
+                "url": "{{tishin_home_media}}/742a04d403092020.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "title": "عنوان"
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/220ad8e155bd123d.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "title": "عنوان",
+              "_id": "f7a39ef"
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/9d414d09126b5cc0.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "title": "عنوان",
+              "_id": "bfc61d5"
+            },
+            {
+              "image": {
+                "url": "{{tishin_home_media}}/9d414d09126b5cc0.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "title": "عنوان",
+              "_id": "f0b417b"
+            },
+            {
+              "_id": "a4f5401",
+              "image": {
+                "url": "{{tishin_home_media}}/98ab6da1c7c6188d.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "title": "عنوان"
+            }
+          ],
+          "gap": {
+            "unit": "px",
+            "size": 47,
+            "sizes": []
+          },
+          "image_width": {
+            "unit": "px",
+            "size": 112,
+            "sizes": []
+          },
+          "image_border_radius": {
+            "unit": "%",
+            "top": "105",
+            "right": "105",
+            "bottom": "105",
+            "left": "105",
+            "isLinked": true
+          },
+          "image_spacing": {
+            "unit": "px",
+            "size": 5,
+            "sizes": []
+          },
+          "text_typography_typography": "custom",
+          "text_typography_font_size": {
+            "unit": "px",
+            "size": 11,
+            "sizes": []
+          },
+          "text_alignment": "",
+          "mobile_item_width_mobile": {
+            "unit": "px",
+            "size": 100,
+            "sizes": []
+          },
+          "edge_margin_bleed_mobile": {
+            "unit": "px",
+            "size": 23,
+            "sizes": []
+          },
+          "mobile_gap_mobile": {
+            "unit": "px",
+            "size": 5,
+            "sizes": []
+          },
+          "mobile_side_padding_mobile": {
+            "unit": "px",
+            "size": 15,
+            "sizes": []
+          },
+          "image_width_mobile": {
+            "unit": "px",
+            "size": 87,
+            "sizes": []
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-image-text-link"
+      },
+      {
+        "id": "41c5ef5",
+        "elType": "widget",
+        "settings": {
+          "brands_list": [
+            {
+              "name": "گوچی",
+              "logo": {
+                "url": "{{tishin_home_media}}/369d0b3bbbe273b1.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "ba6c1ff"
+            },
+            {
+              "_id": "246f988",
+              "logo": {
+                "url": "{{tishin_home_media}}/49df361ccccaf749.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "name": "برند معتبر"
+            },
+            {
+              "name": "گوچی",
+              "logo": {
+                "url": "{{tishin_home_media}}/369d0b3bbbe273b1.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "4ee723c"
+            },
+            {
+              "logo": {
+                "url": "{{tishin_home_media}}/49df361ccccaf749.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "name": "برند معتبر",
+              "_id": "3795583"
+            },
+            {
+              "name": "گوچی",
+              "logo": {
+                "url": "{{tishin_home_media}}/369d0b3bbbe273b1.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "53de504"
+            },
+            {
+              "logo": {
+                "url": "{{tishin_home_media}}/49df361ccccaf749.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "name": "برند معتبر",
+              "_id": "8110ce3"
+            },
+            {
+              "name": "گوچی",
+              "logo": {
+                "url": "{{tishin_home_media}}/369d0b3bbbe273b1.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "7ce5a7f"
+            },
+            {
+              "logo": {
+                "url": "{{tishin_home_media}}/49df361ccccaf749.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "name": "برند معتبر",
+              "_id": "ef70756"
+            },
+            {
+              "name": "گوچی",
+              "logo": {
+                "url": "{{tishin_home_media}}/369d0b3bbbe273b1.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "_id": "5f447e6"
+            },
+            {
+              "logo": {
+                "url": "{{tishin_home_media}}/49df361ccccaf749.png",
+                "id": "",
+                "size": "",
+                "alt": ""
+              },
+              "name": "برند معتبر",
+              "_id": "df17fcf"
+            }
+          ],
+          "dual_rows": "",
+          "card_bg_color": "#FFFFFF00",
+          "card_border_border": "none",
+          "card_shadow_box_shadow_type": "yes",
+          "card_shadow_box_shadow": {
+            "horizontal": 0,
+            "vertical": 0,
+            "blur": 0,
+            "spread": 0,
+            "color": "rgba(0, 0, 0, 0.57)"
+          },
+          "fade_edges": "",
+          "card_style": "box",
+          "logo_height": {
+            "unit": "px",
+            "size": 100,
+            "sizes": []
+          },
+          "items_gap": {
+            "unit": "px",
+            "size": 17,
+            "sizes": []
+          },
+          "scroll_speed": {
+            "unit": "px",
+            "size": "",
+            "sizes": []
+          }
+        },
+        "elements": [],
+        "widgetType": "dakhl-brand-marquee"
+      },
+      {
+        "id": "dbb8158",
+        "elType": "widget",
+        "settings": {
+          "title_highlight": "راهنمای",
+          "title_regular": "استایل راحتی",
+          "subtitle": "اصول انتخاب پارچه‌های نخ پنبه ضدحساسیت برای استفاده خانگی",
+          "header_btn_text": "مشاهده بیشتر",
+          "card_button_text": "مشاهده بیشتر"
+        },
+        "elements": [],
+        "widgetType": "dakhl-articles-bento"
+      }
+    ],
+    "isInner": false
+  }
+]

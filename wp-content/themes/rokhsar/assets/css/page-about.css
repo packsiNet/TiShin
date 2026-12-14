@@ -1,0 +1,1000 @@
+/**
+ * Dakhl About Us Page Styles
+ * Ultra Modern, Clean & Minimal Bento Layout
+ * @package Dakhl
+ */
+
+.dakhl-about-page,
+.dakhl-about-page * {
+  font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+  box-sizing: border-box;
+}
+
+.dakhl-about-page {
+  padding: clamp(24px, 4vw, 50px) 0 clamp(40px, 6vw, 90px);
+  min-height: 80vh;
+  background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.04), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.03), transparent 45%);
+  overflow-x: hidden;
+  color: #1e293b;
+}
+
+.dakhl-about-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 24px);
+}
+
+/* ==========================================================================
+   COMMON SECTION HEADER
+   ========================================================================== */
+.dakhl-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(28px, 4vw, 44px);
+}
+
+.dakhl-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #1d4ed8;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 5px 16px;
+  border-radius: 100px;
+  font-size: clamp(11.5px, 2vw, 13px);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.dakhl-section-title {
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+}
+
+.dakhl-section-subtitle {
+  font-size: clamp(13px, 2vw, 15px);
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ==========================================================================
+   1. HERO & BRAND STORY SECTION
+   ========================================================================== */
+.dakhl-about-hero-section {
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.dakhl-about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+.dakhl-about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.dakhl-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.dakhl-about-hero-title {
+  font-size: clamp(24px, 4.2vw, 38px);
+  font-weight: 950;
+  color: #0f172a;
+  margin: 0 0 16px;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+.dakhl-about-hero-lead {
+  font-size: clamp(14px, 2.2vw, 16.5px);
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+.dakhl-about-story-content {
+  font-size: clamp(13px, 1.8vw, 14.5px);
+  color: #64748b;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+
+.dakhl-about-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.dakhl-hero-hl-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  flex: 1 1 180px;
+}
+
+.dakhl-hl-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.dakhl-hl-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dakhl-hl-info span {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+/* Visual Card / Placeholder */
+.dakhl-about-hero-visual {
+  position: relative;
+}
+
+.dakhl-about-visual-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 14px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+}
+
+.dakhl-about-img {
+  width: 100%;
+  height: auto;
+  min-height: 340px;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.dakhl-about-visual-placeholder {
+  min-height: 380px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-visual-art-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dakhl-art-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.dakhl-art-circle.c1 {
+  width: 200px;
+  height: 200px;
+  background: rgba(59, 130, 246, 0.15);
+  top: -40px;
+  right: -40px;
+}
+
+.dakhl-art-circle.c2 {
+  width: 180px;
+  height: 180px;
+  background: rgba(16, 185, 129, 0.15);
+  bottom: -30px;
+  left: -30px;
+}
+
+.dakhl-visual-icon-center {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.dakhl-visual-tagline strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.dakhl-visual-tagline span {
+  font-size: 13.5px;
+  color: #64748b;
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating Experience Badge */
+.dakhl-about-exp-float {
+  position: absolute;
+  bottom: -18px;
+  left: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 18px;
+  padding: 12px 20px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.dakhl-exp-num {
+  font-size: 26px;
+  font-weight: 950;
+  color: #2563eb;
+  letter-spacing: -0.5px;
+}
+
+.dakhl-exp-text {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  line-height: 1.4;
+  max-width: 110px;
+}
+
+/* ==========================================================================
+   2. KEY METRICS & STATISTICS
+   ========================================================================== */
+.dakhl-about-stats-section {
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.dakhl-about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.dakhl-stat-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  padding: 24px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--stat-accent, #3b82f6);
+  opacity: 0.85;
+}
+
+.dakhl-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+  border-color: rgba(203, 213, 225, 0.9);
+}
+
+.dakhl-stat-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.dakhl-stat-number-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.dakhl-stat-number {
+  font-size: 28px;
+  font-weight: 950;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.dakhl-stat-suffix {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--stat-accent, #3b82f6);
+}
+
+.dakhl-stat-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 6px 0 2px;
+}
+
+.dakhl-stat-desc {
+  font-size: 11.5px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   3. CORE VALUES & BENTO PILLARS
+   ========================================================================== */
+.dakhl-about-values-section {
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.dakhl-values-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.dakhl-value-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 22px;
+  padding: 26px 22px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dakhl-value-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+  border-color: var(--val-accent, #10b981);
+}
+
+.dakhl-value-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.dakhl-value-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.dakhl-value-step {
+  font-size: 15px;
+  font-weight: 900;
+  color: #cbd5e1;
+  letter-spacing: -0.5px;
+}
+
+.dakhl-value-title {
+  font-size: 16.5px;
+  font-weight: 850;
+  color: #0f172a;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.dakhl-value-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0;
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   4. TIMELINE & MILESTONES
+   ========================================================================== */
+.dakhl-about-timeline-section {
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.dakhl-timeline-track {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.dakhl-timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 50%;
+  width: 2px;
+  background: linear-gradient(180deg, #3b82f6, #10b981);
+  transform: translateX(50%);
+  border-radius: 2px;
+}
+
+.dakhl-timeline-node {
+  position: relative;
+  width: 50%;
+  padding: 16px 36px 30px;
+  box-sizing: border-box;
+}
+
+.dakhl-timeline-node.is-right {
+  right: 0;
+  text-align: right;
+}
+
+.dakhl-timeline-node.is-left {
+  right: 50%;
+  text-align: right;
+}
+
+.dakhl-timeline-bullet {
+  position: absolute;
+  top: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #2563eb;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  z-index: 2;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.dakhl-timeline-node.is-right .dakhl-timeline-bullet {
+  left: -19px;
+}
+
+.dakhl-timeline-node.is-left .dakhl-timeline-bullet {
+  right: -19px;
+}
+
+.dakhl-timeline-badge-year {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 12px;
+  font-weight: 850;
+  padding: 3px 12px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+
+.dakhl-timeline-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dakhl-timeline-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.dakhl-timeline-card-title {
+  font-size: 15.5px;
+  font-weight: 850;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.dakhl-timeline-card-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ==========================================================================
+   5. TEAM MEMBERS
+   ========================================================================== */
+.dakhl-about-team-section {
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.dakhl-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.dakhl-team-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dakhl-team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.dakhl-team-avatar-wrap {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #3b82f6, #10b981);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.dakhl-team-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #ffffff;
+  display: block;
+}
+
+.dakhl-team-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.dakhl-team-name {
+  font-size: 16.5px;
+  font-weight: 850;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.dakhl-team-role {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 2px 10px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+.dakhl-team-bio {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.dakhl-team-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 750;
+  color: #0f172a;
+  text-decoration: none;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px 14px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.dakhl-team-social-link:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* ==========================================================================
+   6. CERTIFICATES & TRUST
+   ========================================================================== */
+.dakhl-about-certs-section {
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.dakhl-certs-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.dakhl-certs-title {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 8px 0 10px;
+}
+
+.dakhl-certs-desc {
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.dakhl-certs-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.dakhl-cert-symbol-card {
+  flex: 1 1 150px;
+  max-width: 220px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-cert-symbol-card:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+.dakhl-cert-symbol-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 75px;
+}
+
+.dakhl-cert-symbol-card img {
+  max-height: 75px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.25s ease;
+}
+
+.dakhl-cert-symbol-card:hover img {
+  transform: scale(1.06);
+}
+
+.dakhl-cert-html-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 75px;
+  text-align: center;
+}
+
+.dakhl-cert-html-wrapper a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.dakhl-cert-html-wrapper img {
+  max-height: 75px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.dakhl-mock-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dakhl-mock-seal span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #334155;
+}
+
+.dakhl-cert-symbol-placeholder {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.dakhl-cert-symbol-title {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 750;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.dakhl-cert-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px 18px;
+  border-radius: 16px;
+}
+
+.dakhl-cert-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.dakhl-cert-txt strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.dakhl-cert-txt span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   7. CALL TO ACTION (CTA)
+   ========================================================================== */
+.dakhl-about-cta-section {
+  margin-bottom: 20px;
+}
+
+.dakhl-about-cta-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 28px;
+  padding: clamp(30px, 5vw, 50px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-about-cta-card::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  left: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dakhl-about-cta-title {
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-weight: 950;
+  color: #ffffff;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.dakhl-about-cta-desc {
+  font-size: clamp(13px, 2vw, 15px);
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.dakhl-about-cta-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dakhl-about-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #2563eb;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 13px 26px;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+  transition: all 0.25s ease;
+}
+
+.dakhl-about-btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.5);
+}
+
+.dakhl-about-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 13px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.dakhl-about-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .dakhl-about-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .dakhl-certs-box {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dakhl-about-cta-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .dakhl-about-cta-desc {
+    max-width: 100%;
+  }
+
+  .dakhl-about-cta-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .dakhl-timeline-track::before {
+    right: 24px;
+  }
+
+  .dakhl-timeline-node {
+    width: 100%;
+    right: 0 !important;
+    padding-right: 60px !important;
+    padding-left: 0 !important;
+  }
+
+  .dakhl-timeline-node .dakhl-timeline-bullet {
+    right: 6px !important;
+    left: auto !important;
+  }
+
+  .dakhl-about-exp-float {
+    position: static;
+    margin-top: 14px;
+    width: 100%;
+    justify-content: center;
+  }
+}

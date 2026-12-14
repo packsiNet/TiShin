@@ -4,7 +4,7 @@ The Persian storefront combines an editorial homepage, WooCommerce catalog and c
 
 | Area | Location |
 | --- | --- |
-| Theme | [luxe-lingerie](wp-content/themes/luxe-lingerie/) |
+| Theme | [Rokhsar](wp-content/themes/rokhsar/) |
 | Business plugin | [luxe-commerce-core](wp-content/plugins/luxe-commerce-core/) |
 | Local installation | [INSTALLATION.md](INSTALLATION.md) |
 | Homepage editing and preview | [HOMEPAGE.md](HOMEPAGE.md) |
@@ -19,5 +19,5 @@ The Persian storefront combines an editorial homepage, WooCommerce catalog and c
 | Brand studies and decisions | [BRAND_IDENTITY.md](BRAND_IDENTITY.md) |
 | Roadmap and change history | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) · [CHANGELOG.md](CHANGELOG.md) |
 
-Install WordPress and WooCommerce, activate the plugin and theme, and open **Campaigns → Homepage layout** to enable and configure the editorial homepage. Assign menus under **Appearance → Menus** and brand settings under **Settings → Store identity**. WordPress continues to render the regular front page until the editorial layout is enabled.
+The installer activates Rokhsar, WooCommerce, Elementor and Luxe Commerce Core. It builds the storefront homepage from the supplied women's loungewear demo. Edit the homepage in Elementor and manage menus under **Appearance → Menus**.
 # TiShin

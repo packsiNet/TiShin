@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Use PHP 8.3 or later with MySQL support, a running MySQL database with an empty development schema, and WP-CLI. The reference stack uses PHP 8.5, MySQL 8.4, WordPress 7.2, and WooCommerce 11.3.1. Configure PHP with `mysqli`, image processing via GD or Imagick, `mbstring`, `curl`, XML, ZipArchive for the installer, and a 256 MB memory limit. The temporary verification runtime also included `intl`. Node is needed for the source and browser checks, and development infrastructure stays outside the project source.
+The reference stack uses PHP 8.5, a MySQL-compatible database, WordPress 7.2, WooCommerce 11.3.1, and Elementor 4.4.0. Use WP-CLI and an empty development schema. Configure PHP with `mysqli`, GD or Imagick, `mbstring`, `curl`, XML, ZipArchive, a 256 MB memory limit, and the [ionCube Loader](https://www.ioncube.com/loaders.php) for the PHP runtimes that run WordPress and WP-CLI.
 
 ## Install into an empty directory
 
@@ -18,8 +18,7 @@ The setup script installs Persian languages for WordPress and WooCommerce and se
 
 ## Configure content
 
-1. Open **Settings → Store identity** to set the provisional name, choose a Media Library image, set a palette, and optionally add the announcement and footer note.
-2. Use the native WordPress site icon setting for the favicon. Assign menus to **Primary navigation** and **Footer navigation**.
-3. Under **Settings → Reading**, set a static homepage if desired. Use that page's title, featured image, manual excerpt, and editor content for the foundation hero and body.
-4. Confirm WooCommerce's shop, cart, checkout and account assignments. For a logged-out local preview, set the disposable site's WooCommerce visibility to Live. For a classic cart and checkout test, set the assigned **test** pages to `[woocommerce_cart]` and `[woocommerce_checkout]`. The installer preserves the ordinary WooCommerce page formats and visibility settings.
-5. Run the [verification steps](TESTING.md) on this disposable site. Start a separate deployment plan for shared staging or production.
+1. Edit the installed **صفحه اصلی** page in Elementor. It uses the supplied demo layout and the store's preview photography in the main sliders. The product widgets query the local catalog. Select the store's own products for the story links and bundle hotspots in the editor.
+2. Assign menus to **منوی اصلی هدر**, **منوی دسته‌بندی محصولات**, and **منوی فوتر**. For Rokhsar's licensed admin panels, use the RTL Care Unit plugin and activate a valid license for the site.
+3. Confirm the shop, cart, checkout and account pages under WooCommerce settings. The project provisions classic shortcode pages for cart, checkout and account.
+4. For a theme rollback, activate `luxe-lingerie` and restore the previous **Settings → Reading** selection. The first Rokhsar install records it in `tishin_rokhsar_previous_home`.

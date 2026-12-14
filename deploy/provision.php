@@ -8,7 +8,6 @@ update_option( 'timezone_string', 'Asia/Tehran' );
 update_option( 'permalink_structure', '/%postname%/' );
 update_option( 'woocommerce_default_country', 'IR' );
 update_option( 'woocommerce_currency', 'IRT' );
-add_option( \LuxeCommerce\Homepage::OPTION, array( 'enabled' => true ) );
 
 WC_Install::create_pages();
 

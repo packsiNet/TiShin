@@ -1,0 +1,854 @@
+/**
+ * Dakhl Contact Page Styles
+ * Ultra Modern, Clean & Minimal Bento Layout
+ */
+
+.dakhl-contact-page,
+.dakhl-contact-page * {
+  font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+  box-sizing: border-box;
+}
+
+.dakhl-contact-page {
+  padding: clamp(24px, 4vw, 50px) 0 clamp(40px, 6vw, 90px);
+  min-height: 80vh;
+  background: radial-gradient(circle at top right, rgba(255, 184, 0, 0.04), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.03), transparent 45%);
+  overflow-x: hidden;
+}
+
+.dakhl-contact-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 24px);
+}
+
+/* ==========================================================================
+   1. HERO BANNER
+   ========================================================================== */
+.dakhl-contact-hero {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 44px);
+  position: relative;
+}
+
+.dakhl-contact-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 184, 0, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(255, 184, 0, 0.3);
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: clamp(11.5px, 2.5vw, 13px);
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(255, 184, 0, 0.08);
+}
+
+.dakhl-contact-hero h1 {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  line-height: 1.35;
+}
+
+.dakhl-contact-hero p {
+  font-size: clamp(13px, 2.5vw, 15px);
+  color: #64748b;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   2. BALANCED 3-COLUMN CONTACT BENTO GRID
+   ========================================================================== */
+.dakhl-contact-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.2vw, 24px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+  align-items: stretch;
+}
+
+.dakhl-contact-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: clamp(18px, 2.5vw, 24px);
+  padding: clamp(20px, 2.5vw, 28px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dakhl-contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+  border-color: rgba(203, 213, 225, 1);
+}
+
+.dakhl-contact-card.card-phone {
+  border-top: 4px solid #f59e0b;
+}
+
+.dakhl-contact-card.card-social {
+  border-top: 4px solid #3b82f6;
+}
+
+.dakhl-contact-card.card-address {
+  border-top: 4px solid #10b981;
+}
+
+.dakhl-card-main {
+  flex: 1;
+}
+
+.dakhl-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.dakhl-card-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.dakhl-card-icon-wrap.phone-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.dakhl-card-icon-wrap.chat-icon {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.dakhl-card-icon-wrap.address-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.dakhl-card-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.dakhl-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dakhl-status-pill.online-pill {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dakhl-status-pill.online-pill:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.dakhl-status-pill.city-pill {
+  background: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.dakhl-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  animation: pulseStatus 2s infinite ease-in-out;
+}
+
+@keyframes pulseStatus {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.dakhl-card-title {
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.dakhl-card-subtitle {
+  font-size: 12.5px;
+  color: #64748b;
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+/* Phone rows */
+.dakhl-contact-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dakhl-contact-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dakhl-contact-item-row:hover {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.dakhl-contact-info-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.dakhl-contact-info-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  direction: ltr;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.dakhl-contact-info-val:hover {
+  color: #d97706;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.dakhl-hours-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dakhl-hours-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Social pills */
+.dakhl-social-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.dakhl-social-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: #1e293b;
+  min-height: 42px;
+  transition: all 0.18s ease;
+}
+
+.dakhl-social-pill:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  color: var(--pill-color, #1e293b);
+  border-color: color-mix(in srgb, var(--pill-color, #cbd5e1) 40%, transparent);
+}
+
+.dakhl-social-pill.telegram:hover { color: #0284c7; border-color: #bae6fd; }
+.dakhl-social-pill.whatsapp:hover { color: #16a34a; border-color: #bbf7d0; }
+.dakhl-social-pill.instagram:hover { color: #d946ef; border-color: #f5d0fe; }
+.dakhl-social-pill.eitaa:hover { color: #ea580c; border-color: #fed7aa; }
+.dakhl-social-pill.bale:hover { color: #0284c7; border-color: #bae6fd; }
+.dakhl-social-pill.rubika:hover { color: #9333ea; border-color: #e9d5ff; }
+
+.dakhl-social-pill-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.dakhl-social-pill-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  display: block;
+}
+
+.dakhl-livechat-callout {
+  margin-top: 18px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dakhl-callout-text {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.dakhl-chat-trigger-btn {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dakhl-chat-trigger-btn:hover {
+  background: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+/* Address card */
+.dakhl-address-box {
+  background: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 10px;
+}
+
+.dakhl-address-content-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dakhl-address-label {
+  display: block;
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.dakhl-address-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.dakhl-postal-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dakhl-postal-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dakhl-postal-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.dakhl-postal-num {
+  font-size: 13.5px;
+  color: #0f172a;
+  letter-spacing: 1px;
+  direction: ltr;
+}
+
+.dakhl-address-note {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+/* Copy button */
+.dakhl-copy-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dakhl-copy-btn:hover,
+.dakhl-copy-btn:active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* ==========================================================================
+   3. FAQ ACCORDION SECTION (FULL WIDTH & CLEAN)
+   ========================================================================== */
+.dakhl-faq-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 clamp(28px, 4vw, 48px) 0 !important;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: clamp(18px, 2.5vw, 24px);
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+.dakhl-faq-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.dakhl-faq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  padding: 5px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.dakhl-faq-header h2 {
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.dakhl-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dakhl-faq-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dakhl-faq-item:hover {
+  border-color: #cbd5e1;
+}
+
+.dakhl-faq-item.is-open {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.dakhl-faq-question {
+  width: 100%;
+  text-align: right;
+  padding: 16px 22px;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dakhl-faq-question:hover {
+  background: #f8fafc;
+}
+
+.dakhl-faq-item.is-open .dakhl-faq-question {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.dakhl-faq-q-text {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.dakhl-faq-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.dakhl-faq-item.is-open .dakhl-faq-arrow {
+  transform: rotate(180deg);
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* Bulletproof FAQ Answer Display */
+.dakhl-faq-answer {
+  display: none;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.dakhl-faq-item.is-open .dakhl-faq-answer {
+  display: block;
+}
+
+.dakhl-faq-answer-inner {
+  padding: 6px 22px 20px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: #475569;
+}
+
+.dakhl-faq-answer-inner p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. MAP & NAVIGATION SECTION
+   ========================================================================== */
+.dakhl-map-section {
+  width: 100% !important;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: clamp(18px, 2.5vw, 24px);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+.dakhl-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dakhl-map-title h3 {
+  font-size: clamp(16px, 2vw, 18px);
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.dakhl-map-title p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.dakhl-map-routes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dakhl-map-route-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 10px 18px !important;
+  border-radius: 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 42px !important;
+  line-height: 1 !important;
+  transition: all 0.2s ease !important;
+}
+
+.dakhl-route-icon {
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dakhl-map-route-btn.neshan {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+.dakhl-map-route-btn.neshan:hover {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+}
+
+.dakhl-map-route-btn.balad {
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+.dakhl-map-route-btn.balad:hover {
+  background: #15803d !important;
+  color: #ffffff !important;
+  border-color: #15803d !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);
+}
+
+.dakhl-map-route-btn.google {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca !important;
+}
+
+.dakhl-map-route-btn.google:hover {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+  border-color: #b91c1c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.2);
+}
+
+.dakhl-map-frame-wrapper {
+  width: 100%;
+  height: clamp(240px, 35vw, 360px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  position: relative;
+}
+
+.dakhl-map-frame-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.dakhl-map-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  color: #64748b;
+  text-align: center;
+  padding: 24px;
+}
+
+.dakhl-map-pin-icon {
+  font-size: 40px;
+}
+
+.dakhl-map-addr-text {
+  font-size: 15px;
+  color: #0f172a;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.dakhl-map-hint {
+  font-size: 12.5px;
+  margin: 0;
+  color: #64748b;
+  max-width: 500px;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Tablet (Max 1024px) */
+@media (max-width: 1024px) {
+  .dakhl-contact-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dakhl-contact-card.card-address {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile Devices (Max 768px) */
+@media (max-width: 768px) {
+  .dakhl-contact-page {
+    padding-top: 18px;
+    padding-bottom: 50px;
+  }
+  .dakhl-contact-bento {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dakhl-contact-card.card-address {
+    grid-column: span 1;
+  }
+  .dakhl-map-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dakhl-map-routes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    gap: 8px;
+  }
+  .dakhl-map-route-btn {
+    padding: 8px 6px !important;
+    font-size: 11px !important;
+    text-align: center;
+    gap: 4px !important;
+  }
+}
+
+/* Small Smartphone (Max 480px) */
+@media (max-width: 480px) {
+  .dakhl-contact-hero h1 {
+    font-size: 20px;
+  }
+  .dakhl-contact-hero p {
+    font-size: 12px;
+  }
+  .dakhl-social-pills-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .dakhl-contact-item-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .dakhl-address-content-wrap {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dakhl-copy-btn {
+    align-self: flex-start;
+  }
+  .dakhl-livechat-callout {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .dakhl-chat-trigger-btn {
+    width: 100%;
+  }
+  .dakhl-map-routes {
+    grid-template-columns: 1fr;
+  }
+  .dakhl-map-route-btn {
+    width: 100% !important;
+    font-size: 12px !important;
+    padding: 10px !important;
+  }
+}

@@ -17,7 +17,8 @@ if ! wp_cli core is-installed; then
 fi
 
 wp_cli core update-db
-wp_cli plugin activate luxe-commerce-core woocommerce
-wp_cli theme activate luxe-lingerie
+wp_cli plugin activate luxe-commerce-core woocommerce elementor
+wp_cli theme activate rokhsar
 wp_cli eval-file /usr/local/share/tishin/provision.php
+wp_cli eval-file /srv/wordpress/wp-content/themes/rokhsar/inc/tishin-install.php
 wp_cli rewrite flush

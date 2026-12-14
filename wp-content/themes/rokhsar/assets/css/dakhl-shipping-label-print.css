@@ -1,0 +1,388 @@
+/**
+ * Dakhl Theme - Shipping Label Print Stylesheet
+ * 
+ * استایل‌های استاندارد چاپ برچسب پستی، تیپاکس و بارنامه
+ * سازگار با پرینترهای حرارتی (100x150mm)، لیبل‌های A6 و برگه‌های A5/A4
+ *
+ * @package Dakhl
+ */
+
+@charset "UTF-8";
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #f1f5f9;
+  font-family: IRANSans, IRANSansX, Shabnam, Vazirmatn, Tahoma, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  direction: rtl;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   FLOATING SCREEN PREVIEW TOOLBAR
+   ========================================================================== */
+.dakhl-label-toolbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 18px;
+  border-radius: 999px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.dakhl-label-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.dakhl-label-toolbar-btn.btn-print {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.dakhl-label-toolbar-btn.btn-print:hover {
+  background: linear-gradient(135deg, #b45309, #d97706);
+  transform: translateY(-1px);
+}
+
+.dakhl-label-toolbar-btn.btn-close {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.dakhl-label-toolbar-btn.btn-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================================================
+   SHEET / PAGE WRAPPERS
+   ========================================================================== */
+.dakhl-label-page-wrap {
+  padding: 75px 15px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Thermal Standard: 100mm x 150mm */
+.dakhl-label-sheet {
+  background: #ffffff;
+  width: 100mm;
+  min-height: 150mm;
+  margin: 0 auto;
+  padding: 4mm;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  position: relative;
+  page-break-after: always;
+  box-sizing: border-box;
+}
+
+/* Thermal Landscape: 150mm x 100mm */
+.dakhl-label-sheet.paper-100x150.paper-landscape {
+  width: 150mm;
+  min-height: 100mm;
+}
+
+/* Standard A6: 105mm x 148mm */
+.dakhl-label-sheet.paper-a6 {
+  width: 105mm;
+  min-height: 148mm;
+  padding: 4mm;
+}
+
+.dakhl-label-sheet.paper-a6.paper-landscape {
+  width: 148mm;
+  min-height: 105mm;
+}
+
+/* Standard A5: 148mm x 210mm */
+.dakhl-label-sheet.paper-a5 {
+  width: 148mm;
+  min-height: 210mm;
+  padding: 6mm;
+  font-size: 11px;
+}
+
+.dakhl-label-sheet.paper-a5.paper-landscape {
+  width: 210mm;
+  min-height: 148mm;
+}
+
+/* Standard A4: 210mm x 297mm */
+.dakhl-label-sheet.paper-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 10mm;
+  font-size: 12px;
+}
+
+.dakhl-label-sheet.paper-a4.paper-landscape {
+  width: 297mm;
+  min-height: 210mm;
+}
+
+/* ==========================================================================
+   POSTAL LABEL CARD (Matching user's reference)
+   ========================================================================== */
+.postal-label-card {
+  width: 100%;
+  height: 100%;
+  border: 1.8px solid #0f172a;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* SECTION HEADERS */
+.label-section-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+  padding: 6px 10px;
+  border-bottom: 1.4px solid #0f172a;
+}
+
+/* 1. RECIPIENT SECTION (گیرنده) */
+.label-recipient-section {
+  padding: 8px 10px 10px;
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-info-row {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #1e293b;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.label-info-row.label-address-row {
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.label-info-row strong.label-tag {
+  color: #0f172a;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.label-info-row span.label-val {
+  color: #0f172a;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.label-barcode-wrapper {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.label-barcode-svg-wrap {
+  width: 82%;
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+.label-barcode-svg-wrap svg {
+  width: 100%;
+  height: 38px;
+  display: block;
+}
+
+.label-barcode-code-text {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  direction: ltr;
+  margin-top: 3px;
+  color: #0f172a;
+}
+
+/* DIVIDER */
+.label-divider {
+  border: none;
+  border-top: 1.8px solid #0f172a;
+  margin: 0;
+}
+
+/* 2. SENDER SECTION (فرستنده) */
+.label-sender-section {
+  padding: 8px 10px 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1.8px solid #0f172a;
+}
+
+.label-sender-brand {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.label-sender-logo {
+  max-height: 36px;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.label-sender-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* 3. FOOTER BAR (روش حمل، پرداخت، شناسه و تاریخ) */
+.label-footer-section {
+  border-top: 1.8px solid #0f172a;
+  background: #ffffff;
+  padding: 6px 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.label-footer-row-1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.label-footer-row-2 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 9px;
+  color: #334155;
+}
+
+/* ==========================================================================
+   SCALING FOR A5 / A4 SIZES
+   ========================================================================== */
+.dakhl-label-sheet.paper-a5 .label-section-title {
+  font-size: 17px;
+  padding: 8px 14px;
+}
+.dakhl-label-sheet.paper-a5 .label-info-row {
+  font-size: 12px;
+}
+.dakhl-label-sheet.paper-a5 .label-sender-title {
+  font-size: 13.5px;
+}
+.dakhl-label-sheet.paper-a5 .label-footer-section {
+  font-size: 11px;
+  padding: 8px 12px;
+}
+
+.dakhl-label-sheet.paper-a4 .label-section-title {
+  font-size: 20px;
+  padding: 12px 18px;
+}
+.dakhl-label-sheet.paper-a4 .label-info-row {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.dakhl-label-sheet.paper-a4 .label-barcode-svg-wrap svg {
+  height: 55px;
+}
+.dakhl-label-sheet.paper-a4 .label-sender-title {
+  font-size: 16px;
+}
+.dakhl-label-sheet.paper-a4 .label-footer-section {
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+/* ==========================================================================
+   PRINT MEDIA RULES
+   ========================================================================== */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .dakhl-label-toolbar {
+    display: none !important;
+  }
+
+  .dakhl-label-page-wrap {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .dakhl-label-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    page-break-after: always !important;
+  }
+
+  .dakhl-label-sheet:last-child {
+    page-break-after: auto !important;
+  }
+
+  .postal-label-card {
+    border: 1.8px solid #000000 !important;
+  }
+
+  .label-section-title,
+  .label-sender-section,
+  .label-footer-section {
+    border-color: #000000 !important;
+  }
+}

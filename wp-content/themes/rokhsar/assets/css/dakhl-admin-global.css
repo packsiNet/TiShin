@@ -1,0 +1,207 @@
+/* 
+   Dakhl Global Admin Styles
+   Ultra-Clean Minimalist Attached Theme (No Overlap)
+*/
+
+/* --- GLOBAL BODY --- */
+body.wp-admin {
+    background: #f8fafc !important; /* Slate 50 */
+}
+
+/* --- RESET LI BACKGROUNDS --- */
+body.wp-admin #adminmenu li,
+body.wp-admin #adminmenu li:hover,
+body.wp-admin #adminmenu li.menu-top:hover,
+body.wp-admin #adminmenu li.opensub,
+body.wp-admin #adminmenu li.wp-has-current-submenu,
+body.wp-admin #adminmenu li.current {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* --- SIDEBAR CONTAINER --- */
+body.wp-admin #adminmenuback, 
+body.wp-admin #adminmenuwrap {
+    background: #ffffff !important;
+    border-left: 1px solid #e2e8f0 !important; /* Subtle separator */
+}
+
+body.wp-admin #adminmenu {
+    margin: 15px 0 !important; /* No horizontal margins to respect WP 160px width */
+    background: transparent !important;
+}
+
+/* Base Text & Icons */
+body.wp-admin #adminmenu a {
+    color: #475569 !important; /* Slate 600 */
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+body.wp-admin #adminmenu div.wp-menu-image::before, 
+body.wp-admin #adminmenu div.wp-menu-image i {
+    color: #94a3b8 !important; /* Slate 400 */
+    transition: all 0.2s ease !important;
+}
+
+/* Menu Item Link Wrappers */
+body.wp-admin #adminmenu li.menu-top > a {
+    border-radius: 8px !important;
+    margin: 0 10px !important; /* Inner margin, doesn't break layout */
+    padding: 8px 0 !important;
+    border: none !important;
+}
+
+/* Hover State */
+body.wp-admin #adminmenu li.menu-top > a:hover, 
+body.wp-admin #adminmenu li.opensub > a.menu-top, 
+body.wp-admin #adminmenu li > a.menu-top:focus {
+    background: #f1f5f9 !important; /* Slate 100 */
+    color: #0f172a !important;
+}
+body.wp-admin #adminmenu li.menu-top > a:hover div.wp-menu-image::before,
+body.wp-admin #adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
+    color: #f43f5e !important;
+}
+
+/* Active State */
+body.wp-admin #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu, 
+body.wp-admin #adminmenu li.current > a.current {
+    background: #fdf2f8 !important; /* Pink 50 */
+    color: #be185d !important; /* Pink 700 */
+    font-weight: 700 !important;
+    box-shadow: inset -3px 0 0 0 #f43f5e !important; /* Accent border */
+}
+body.wp-admin #adminmenu li.wp-has-current-submenu > a.wp-has-current-submenu div.wp-menu-image::before,
+body.wp-admin #adminmenu li.current > a.current div.wp-menu-image::before {
+    color: #e11d48 !important; /* Pink 600 */
+}
+
+/* Hide WP arrows */
+body.wp-admin #adminmenu li.wp-has-current-submenu .wp-menu-arrow,
+body.wp-admin #adminmenu li.wp-has-current-submenu .wp-menu-arrow div,
+body.wp-admin #adminmenu li.current a.menu-top::after {
+    display: none !important;
+}
+
+/* --- SUBMENUS --- */
+/* Inline submenus */
+body.wp-admin #adminmenu .wp-has-current-submenu .wp-submenu,
+body.wp-admin #adminmenu .wp-has-current-submenu .wp-submenu.sub-open,
+body.wp-admin #adminmenu .wp-has-current-submenu.opensub .wp-submenu {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 5px 0 10px 0 !important;
+    margin: 0 !important;
+}
+
+/* Flyout submenus */
+body.wp-admin #adminmenu .wp-not-current-submenu .wp-submenu {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 8px 0 !important;
+}
+
+/* Submenu Links */
+body.wp-admin #adminmenu .wp-submenu li a {
+    color: #64748b !important;
+    font-size: 13px !important;
+    border-radius: 6px !important;
+    margin: 2px 10px !important;
+    padding: 6px 12px !important;
+}
+body.wp-admin #adminmenu .wp-submenu li a:hover,
+body.wp-admin #adminmenu .wp-submenu li a:focus {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+body.wp-admin #adminmenu .wp-submenu li.current a {
+    color: #be185d !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+}
+
+/* Separators */
+body.wp-admin #adminmenu li.wp-menu-separator {
+    margin: 10px 0 !important;
+    padding: 0 !important;
+}
+body.wp-admin #adminmenu li.wp-menu-separator .separator {
+    border-top: 1px dashed #e2e8f0 !important;
+    margin: 0 15px !important;
+}
+
+/* --- TOP BAR --- */
+body.wp-admin #wpadminbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+    color: #334155 !important;
+}
+
+body.wp-admin #wpadminbar * {
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #475569 !important;
+}
+
+body.wp-admin #wpadminbar .ab-item:hover, 
+body.wp-admin #wpadminbar .hover .ab-item {
+    color: #f43f5e !important;
+}
+
+body.wp-admin #wpadminbar .ab-icon::before,
+body.wp-admin #wpadminbar #adminbarsearch:before {
+    color: #94a3b8 !important;
+}
+
+body.wp-admin #wpadminbar .hover .ab-icon::before {
+    color: #f43f5e !important;
+}
+
+body.wp-admin #wpadminbar .menupop .ab-sub-wrapper, 
+body.wp-admin #wpadminbar .shortlink-input {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    border-radius: 0 0 12px 12px !important;
+    padding: 8px !important;
+}
+
+body.wp-admin #wpadminbar #wp-admin-bar-my-account.with-avatar #wp-admin-bar-user-actions > li {
+    background: transparent !important;
+}
+
+body.wp-admin #wpadminbar .menupop .ab-sub-wrapper .ab-item {
+    border-radius: 6px !important;
+}
+body.wp-admin #wpadminbar .menupop .ab-sub-wrapper .ab-item:hover {
+    background: #f1f5f9 !important;
+    color: #f43f5e !important;
+}
+
+body.wp-admin #wpadminbar .ab-top-menu > li.hover > .ab-item, 
+body.wp-admin #wpadminbar .ab-top-menu > li:hover > .ab-item, 
+body.wp-admin #wpadminbar .ab-top-menu > li > .ab-item:focus {
+    background: #f8fafc !important;
+    color: #f43f5e !important;
+}
+
+body.wp-admin #wpadminbar #wp-admin-bar-user-info {
+    border-bottom: 1px dashed #e2e8f0 !important;
+    margin-bottom: 8px !important;
+}
+body.wp-admin #wpadminbar #wp-admin-bar-user-info .display-name {
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+body.wp-admin #collapse-button {
+    color: #94a3b8 !important;
+}
+body.wp-admin #collapse-button:hover, 
+body.wp-admin #collapse-button:focus {
+    color: #f43f5e !important;
+}

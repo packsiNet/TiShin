@@ -1,0 +1,1020 @@
+/**
+ * استایل پنجره شناور محصولات مکمل سبد خرید (مشابه دیجی‌کالا)
+ * موقعیت: پایین سمت چپ صفحه بدون تار شدن پس‌زمینه + انیمیشن آبشاری
+ * 
+ * @package Dakhl
+ */
+
+.dakhl-cs-modal-wrapper {
+    position: fixed !important;
+    bottom: 28px !important;
+    left: 28px !important;
+    top: auto !important;
+    right: auto !important;
+    width: auto !important;
+    height: auto !important;
+    z-index: 9999999 !important;
+    display: block !important;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none !important;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    direction: rtl;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.dakhl-cs-modal-wrapper * {
+    box-sizing: border-box;
+}
+
+.dakhl-cs-modal-wrapper.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto !important;
+}
+
+/* پنجره کارت اصلی */
+.dakhl-cs-container {
+    position: relative;
+    width: 395px;
+    max-width: calc(100vw - 40px);
+    max-height: 540px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 22px 55px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(28px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease;
+    z-index: 2;
+}
+
+.dakhl-cs-modal-wrapper.is-open .dakhl-cs-container {
+    transform: translateY(0) scale(1);
+}
+
+/* مرحله ۱: حالت هیرو (تاییدیه جمع‌وجور افزودن کالا) */
+.dakhl-cs-container.is-hero-state {
+    max-height: 230px;
+}
+
+.dakhl-cs-container.is-hero-state .dakhl-cs-added-banner {
+    padding: 13px 16px;
+    background: #e8f9ee !important;
+    border-bottom: 1px solid #b8ecc8 !important;
+    animation: dakhlHeroBannerFade 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dakhlHeroBannerFade {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dakhl-cs-container.is-hero-state .dakhl-cs-added-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.dakhl-cs-container.is-hero-state .dakhl-cs-added-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.dakhl-cs-container.is-hero-state .dakhl-cs-added-status {
+    font-size: 12px;
+    font-weight: 800;
+    color: #008a3c;
+    margin-top: 3px;
+}
+
+.dakhl-cs-container.is-hero-state .dakhl-cs-cross-sell-section,
+.dakhl-cs-container.is-hero-state .dakhl-cs-body {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: none !important;
+    transition: max-height 0.4s ease, opacity 0.2s ease;
+}
+
+/* مرحله ۲: حالت آبشاری (پیشنهادهای مکمل) */
+.dakhl-cs-container.is-cascade-state {
+    max-height: 630px;
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-added-banner {
+    padding: 10px 16px;
+    background: #edfbf2 !important;
+    border-bottom: 1px solid #c7f3d8 !important;
+    transition: padding 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-added-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    transition: width 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-added-name {
+    font-size: 12.5px;
+    transition: font-size 0.4s ease;
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-cross-sell-section {
+    display: flex !important;
+    opacity: 1 !important;
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-body {
+    max-height: 355px !important;
+    opacity: 1 !important;
+    overflow-y: auto !important;
+    pointer-events: auto !important;
+    display: block !important;
+    transition: opacity 0.38s ease 0.08s;
+}
+
+/* سربرگ پنجره */
+.dakhl-cs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    border-bottom: 1px solid #eef2f6;
+    background: #ffffff;
+    position: relative;
+    z-index: 3;
+}
+
+/* دکمه بستن (سمت راست در راست‌چین) */
+.dakhl-cs-close-btn {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.dakhl-cs-close-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    border-color: #fecaca;
+    transform: rotate(90deg);
+}
+
+/* لینک برو به سبد خرید (سمت چپ در راست‌چین) */
+.dakhl-cs-cart-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.dakhl-cs-cart-link:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    transform: translateX(-2px);
+}
+
+.dakhl-cs-cart-link svg {
+    color: #64748b;
+    transition: transform 0.2s ease;
+}
+
+.dakhl-cs-cart-link:hover svg {
+    transform: translateX(-2px);
+    color: #0f172a;
+}
+
+/* نوار مشخصات کالای اضافه شده با رنگ سبز زنده و دلنشین */
+.dakhl-cs-added-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #e8f9ee !important;
+    border-bottom: 1px solid #b8ecc8 !important;
+    animation: dakhlAddedSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dakhlAddedSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dakhl-cs-added-thumb {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 1.5px solid #a4eabb;
+    background: #ffffff;
+    padding: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 150, 63, 0.14);
+}
+
+.dakhl-cs-added-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 9px;
+    display: block;
+}
+
+.dakhl-cs-added-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.dakhl-cs-added-name {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+}
+
+.dakhl-cs-added-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #008a3c;
+    margin-top: 3px;
+}
+
+.dakhl-cs-check-icon {
+    width: 16px;
+    height: 16px;
+    stroke: #00a046;
+    flex-shrink: 0;
+    animation: dakhlCheckPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dakhlCheckPop {
+    0% { transform: scale(0.6); opacity: 0; }
+    70% { transform: scale(1.25); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* بخش کامل کالاهای مکمل */
+.dakhl-cs-cross-sell-section {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+}
+
+/* سربرگ مشخص و ثابت بخش مکمل (خارج از اسکرول) */
+.dakhl-cs-section-heading {
+    padding: 10px 16px 8px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #edf2f7;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-section-heading {
+    animation: dakhlHeadingCascade 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+@keyframes dakhlHeadingCascade {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.dakhl-cs-heading-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dakhl-cs-heading-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dakhl-cs-heading-icon {
+    width: 15px;
+    height: 15px;
+    stroke: #ef4056;
+    flex-shrink: 0;
+}
+
+.dakhl-cs-heading-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+}
+
+.dakhl-cs-heading-badge {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #ef4444;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1.5px 7px;
+    border-radius: 100px;
+    flex-shrink: 0;
+}
+
+.dakhl-cs-heading-sub {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    line-height: 1.35;
+}
+
+/* بدنه اسکرول‌خور کارت‌ها */
+.dakhl-cs-body {
+    padding: 0;
+    overflow-y: auto;
+    max-height: 350px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.dakhl-cs-body::-webkit-scrollbar {
+    width: 3.5px;
+}
+
+.dakhl-cs-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dakhl-cs-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* لیست اقلام مکمل */
+.dakhl-cs-items-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* کارت محصول مکمل با انیمیشن آبشاری پلکانی */
+.dakhl-cs-item-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f2f4;
+    transition: background 0.2s ease;
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-item-card {
+    animation: dakhlCascadeItem 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dakhl-cs-container.is-cascade-state .dakhl-cs-item-card:nth-child(1) { animation-delay: 0.10s; }
+.dakhl-cs-container.is-cascade-state .dakhl-cs-item-card:nth-child(2) { animation-delay: 0.20s; }
+.dakhl-cs-container.is-cascade-state .dakhl-cs-item-card:nth-child(3) { animation-delay: 0.30s; }
+.dakhl-cs-container.is-cascade-state .dakhl-cs-item-card:nth-child(4) { animation-delay: 0.40s; }
+.dakhl-cs-container.is-cascade-state .dakhl-cs-item-card:nth-child(5) { animation-delay: 0.50s; }
+
+@keyframes dakhlCascadeItem {
+    0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dakhl-cs-item-card:last-child {
+    border-bottom: none;
+}
+
+.dakhl-cs-item-card:hover {
+    background: #fafafc;
+}
+
+/* عکس بندانگشتی کالا و دکمه مثبت */
+.dakhl-cs-thumb-wrapper {
+    position: relative;
+    width: 74px;
+    height: 74px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid #f0f0f2;
+    border-radius: 14px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dakhl-cs-thumb-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.dakhl-cs-thumb-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+}
+
+/* دکمه مثبت روی عکس (در سمت چپ تصویر مطابق دیجی‌کالا) */
+.dakhl-cs-quick-add-btn {
+    position: absolute;
+    bottom: -4px;
+    left: -4px;
+    right: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.8px solid #ef4056;
+    color: #ef4056;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(239, 64, 86, 0.25);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 0;
+    text-decoration: none;
+    z-index: 2;
+}
+
+.dakhl-cs-quick-add-btn:hover {
+    background: #ef4056;
+    color: #ffffff;
+    transform: scale(1.12);
+    box-shadow: 0 4px 12px rgba(239, 64, 86, 0.4);
+}
+
+.dakhl-cs-quick-add-btn.is-variable {
+    border-color: #3b82f6;
+    color: #3b82f6;
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.25);
+}
+
+.dakhl-cs-quick-add-btn.is-variable:hover {
+    background: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* وضعیت افزوده شده */
+.dakhl-cs-quick-add-btn.is-added {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #10b981 !important;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.dakhl-cs-quick-add-btn.is-added .icon-plus {
+    display: none !important;
+}
+
+.dakhl-cs-quick-add-btn.is-added .icon-check {
+    display: block !important;
+}
+
+/* وضعیت لودینگ مثبت */
+.dakhl-cs-quick-add-btn.is-loading {
+    pointer-events: none;
+    background: #fff;
+}
+
+.dakhl-cs-quick-add-btn.is-loading .icon-plus,
+.dakhl-cs-quick-add-btn.is-loading .icon-check {
+    display: none !important;
+}
+
+.dakhl-cs-quick-add-btn.is-loading .icon-spin {
+    display: block !important;
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgba(239, 64, 86, 0.3);
+    border-top-color: #ef4056;
+    border-radius: 50%;
+    animation: dakhl-cs-spin 0.65s linear infinite;
+}
+
+@keyframes dakhl-cs-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* جزئیات محصول */
+.dakhl-cs-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dakhl-cs-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #1e293b;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.dakhl-cs-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.dakhl-cs-title a:hover {
+    color: #ef4056;
+}
+
+/* سطر امتیاز و ویژگی */
+.dakhl-cs-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.dakhl-cs-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.dakhl-cs-star {
+    color: #f59e0b;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.dakhl-cs-attr-text {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 500;
+    background: #f8fafc;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid #f1f5f9;
+}
+
+/* بخش قیمت و تخفیف حرفه‌ای - کاملا در سمت چپ کارت مشابه دیجی‌کالا */
+.dakhl-cs-price-wrap {
+    margin-top: 8px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+.dakhl-cs-price-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    direction: ltr !important;
+    text-align: left !important;
+}
+
+/* سطر تخفیف (قیمت خط خورده + بج درصد قرمز) در سمت چپ */
+.dakhl-cs-discount-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+    direction: ltr !important;
+}
+
+.dakhl-cs-regular-price {
+    font-size: 11.5px;
+    color: #94a3b8;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.dakhl-cs-discount-badge {
+    background: #ef4056;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1.5px 6px;
+    border-radius: 100px;
+    line-height: 1.3;
+    display: inline-block;
+}
+
+/* سطر قیمت نهایی + نماد تومان در سمت چپ */
+.dakhl-cs-current-price {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #0f172a;
+    line-height: 1.2;
+    direction: ltr !important;
+}
+
+.dakhl-cs-currency-unit {
+    display: inline-flex;
+    align-items: center;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dakhl-cs-currency-unit .dakhl-toman-custom {
+    display: inline-flex;
+    align-items: center;
+}
+
+.dakhl-cs-price-val {
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    color: #0f172a;
+}
+
+/* لودر */
+.dakhl-cs-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    gap: 10px;
+}
+
+.dakhl-cs-spinner {
+    width: 28px;
+    height: 28px;
+    border: 2.5px solid rgba(239, 64, 86, 0.2);
+    border-top-color: #ef4056;
+    border-radius: 50%;
+    animation: dakhl-cs-spin 0.75s linear infinite;
+}
+
+.dakhl-cs-loader p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+
+/* ریسپانسیو موبایل */
+@media (max-width: 640px) {
+    .dakhl-cs-modal-wrapper {
+        bottom: 12px !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    .dakhl-cs-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 85vh;
+        border-radius: 20px;
+    }
+}
+
+/* ==========================================================================
+   نوار پیشرفت ارسال رایگان در پنجره پاپ‌آپ افزودن به سبد خرید (.dakhl-cs-fsp-container)
+   ========================================================================== */
+.dakhl-cs-fsp-container {
+    padding: 9px 14px 11px 14px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    direction: rtl;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.dakhl-cs-fsp-container:empty {
+    display: none !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* کارت نوار پیشرفت در پاپ‌آپ مکمل */
+.dakhl-free-shipping-progress-wrap.context-cross-sell {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 13px !important;
+    padding: 8px 12px 10px 12px !important;
+    margin: 0 !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+    direction: rtl !important;
+    overflow: visible !important;
+    transition: all 0.3s ease !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-header {
+    margin-bottom: 6px !important;
+    gap: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-header-start {
+    gap: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-icon-box {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 7px !important;
+    background: rgba(37, 99, 235, 0.08) !important;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+    color: #2563eb !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-icon-box svg {
+    width: 12px !important;
+    height: 12px !important;
+    transform: scaleX(-1) !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-text {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: #334155 !important;
+    font-weight: 500 !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-title {
+    color: #334155 !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    display: inline-flex !important;
+    align-items: baseline !important;
+    flex-wrap: wrap !important;
+    gap: 3px !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-title strong.highlight-amt {
+    color: #2563eb !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-title .dakhl-fsp-unit {
+    color: #64748b !important;
+    font-size: 9.5px !important;
+    font-weight: 600 !important;
+    margin-left: 2px !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-badge {
+    background: rgba(37, 99, 235, 0.08) !important;
+    border: 1px solid rgba(37, 99, 235, 0.2) !important;
+    color: #2563eb !important;
+    font-size: 10px !important;
+    padding: 1px 6px !important;
+    border-radius: 6px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+}
+
+/* مسیر میله و موقعیت پین آیکون کامیون */
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-track {
+    height: 6px !important;
+    background: #e2e8f0 !important;
+    border: 1px solid rgba(0, 0, 0, 0.04) !important;
+    margin-top: 6px !important;
+    margin-bottom: 3px !important;
+    margin-left: 14px !important; /* فاصله ایمن از سمت چپ تا دایره پین به هیچ وجه بریده نشود */
+    margin-right: 4px !important;
+    border-radius: 999px !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-bar {
+    background: linear-gradient(270deg, #3b82f6 0%, #1d4ed8 100%) !important;
+    height: 100% !important;
+    border-radius: 999px !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    transition: width 0.7s cubic-bezier(0.34, 1.25, 0.64, 1) !important;
+}
+
+/* دکمه پین روی نوار: دایره تمیز بدون بوردر با کامیون بزرگ */
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-pin-icon {
+    width: 22px !important;
+    height: 22px !important;
+    left: -11px !important;
+    background: #ffffff !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2) !important;
+    color: #2563eb !important;
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 0 !important;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 5 !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-pin-icon svg.dakhl-fsp-truck-svg {
+    width: 14px !important;
+    height: 14px !important;
+    stroke: currentColor !important;
+    transform: scaleX(-1) !important; /* رو به چپ (مسیر پیشرفت فارسی) */
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-check-svg {
+    transform: none !important;
+}
+
+/* حالت ۲: تکمیل ۱۰۰٪ ارسال رایگان در پاپ‌آپ (State 2: Reached / 100%) */
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached {
+    background: linear-gradient(135deg, #ffffff 15%, #f0fdf4 100%) !important;
+    border-color: #bbf7d0 !important;
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.12) !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-icon-box {
+    background: #10b981 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-icon-box svg {
+    transform: none !important; /* چک‌مارک */
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-title.is-success {
+    color: #065f46 !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-badge {
+    background: #10b981 !important;
+    border-color: #059669 !important;
+    color: #ffffff !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-bar {
+    background: linear-gradient(270deg, #10b981 0%, #059669 100%) !important;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4) !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-pin-icon {
+    background: #10b981 !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4) !important;
+    left: 0 !important;
+    width: 22px !important;
+    height: 22px !important;
+}
+
+[dir="ltr"] .dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-pin-icon,
+body.ltr .dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-pin-icon {
+    left: auto !important;
+    right: 0 !important;
+}
+
+.dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-pin-icon svg {
+    width: 12px !important;
+    height: 12px !important;
+    transform: none !important;
+    stroke: #ffffff !important;
+}
+
+/* سازگاری حالت تاریک (Dark Mode) */
+body.dakhl-dark-mode .dakhl-cs-fsp-container {
+    background: #0f172a;
+    border-bottom-color: #334155;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-text,
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-title {
+    color: #e2e8f0 !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-title strong.highlight-amt {
+    color: #60a5fa !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-title .dakhl-fsp-unit {
+    color: #94a3b8 !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-track {
+    background: #334155 !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell .dakhl-fsp-pin-icon {
+    background: #1e293b !important;
+    color: #60a5fa !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached {
+    background: linear-gradient(135deg, #064e3b 20%, #0f172a 100%) !important;
+    border-color: #047857 !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-title.is-success {
+    color: #6ee7b7 !important;
+}
+
+body.dakhl-dark-mode .dakhl-free-shipping-progress-wrap.context-cross-sell.is-reached .dakhl-fsp-pin-icon {
+    background: #10b981 !important;
+    color: #ffffff !important;
+}
+

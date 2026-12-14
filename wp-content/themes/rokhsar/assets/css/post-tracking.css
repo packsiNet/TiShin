@@ -1,0 +1,1733 @@
+/**
+ * Dakhl Iran Post & Order Tracking Styles
+ * Ultra-Modern Capsule / Pill Bento Design & Mobile-First Responsive
+ * 
+ * @package Dakhl
+ */
+
+:root {
+  --dakhl-trk-primary: #2563eb;
+  --dakhl-trk-primary-hover: #1d4ed8;
+  --dakhl-trk-primary-light: #eff6ff;
+  --dakhl-trk-accent: #6366f1;
+  --dakhl-trk-success: #10b981;
+  --dakhl-trk-success-bg: #ecfdf5;
+  --dakhl-trk-success-border: #a7f3d0;
+  --dakhl-trk-warning: #f59e0b;
+  --dakhl-trk-warning-bg: #fffbeb;
+  --dakhl-trk-danger: #ef4444;
+  --dakhl-trk-danger-bg: #fef2f2;
+  --dakhl-trk-dark: #0f172a;
+  --dakhl-trk-slate: #334155;
+  --dakhl-trk-muted: #64748b;
+  --dakhl-trk-border: rgba(226, 232, 240, 0.9);
+  --dakhl-trk-border-focus: #3b82f6;
+  --dakhl-trk-card-bg: #ffffff;
+  --dakhl-trk-card-radius: 32px;
+  --dakhl-trk-capsule: 9999px;
+  --dakhl-trk-card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --dakhl-trk-card-shadow-hover: 0 20px 40px -12px rgba(37, 99, 235, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+}
+
+.dakhl-post-tracking-page,
+.dakhl-post-tracking-container,
+.dakhl-post-tracking-container * {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif !important;
+  box-sizing: border-box;
+}
+
+.dakhl-post-tracking-page {
+  padding: clamp(24px, 4vw, 55px) 0 clamp(60px, 8vw, 110px);
+  min-height: 85vh;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.07), transparent 70%),
+    radial-gradient(circle at 100% 60%, rgba(99, 102, 241, 0.04), transparent 50%),
+    radial-gradient(circle at 0% 90%, rgba(16, 185, 129, 0.04), transparent 50%),
+    #f8fafc;
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-post-tracking-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3.5vw, 28px);
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   HERO HEADER & ANIMATIONS
+   ========================================================================== */
+.dakhl-trk-hero {
+  text-align: center;
+  margin-bottom: clamp(20px, 3.5vw, 36px);
+  position: relative;
+}
+
+/* Hide hero badge per user request */
+.dakhl-trk-hero-badge {
+  display: none !important;
+}
+
+.dakhl-trk-hero-title {
+  font-size: clamp(22px, 3.6vw, 32px);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 10px;
+  line-height: 1.35;
+  background: linear-gradient(135deg, #0f172a 20%, #1e3a8a 60%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.dakhl-trk-hero-subtitle {
+  font-size: clamp(13.5px, 1.8vw, 15px);
+  color: #64748b;
+  margin: 0 auto 16px;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* Floating Truck & Road */
+.dakhl-trk-hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto 0;
+  position: relative;
+  width: 130px;
+  height: 56px;
+}
+
+.dakhl-float-truck {
+  color: #2563eb;
+  animation: dakhl-truck-bounce 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(37, 99, 235, 0.22));
+  z-index: 2;
+}
+
+.dakhl-truck-road {
+  width: 100px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #94a3b8 0, #94a3b8 10px, transparent 10px, transparent 18px);
+  margin-top: 4px;
+  border-radius: 2px;
+  animation: dakhl-road-scroll 1.2s linear infinite;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   CAPSULE CARDS (BENTO)
+   ========================================================================== */
+.dakhl-trk-card {
+  background: var(--dakhl-trk-card-bg);
+  border-radius: var(--dakhl-trk-card-radius);
+  border: 1px solid var(--dakhl-trk-border);
+  box-shadow: var(--dakhl-trk-card-shadow);
+  padding: clamp(20px, 3.5vw, 36px);
+  margin-bottom: 22px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.dakhl-trk-card:hover {
+  box-shadow: var(--dakhl-trk-card-shadow-hover);
+  border-color: rgba(191, 219, 254, 0.9);
+}
+
+.dakhl-trk-main-card {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+}
+
+/* ==========================================================================
+   CAPSULE SEGMENTED CONTROL (TABS)
+   ========================================================================== */
+.dakhl-trk-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.dakhl-trk-segmented-control {
+  display: inline-flex;
+  position: relative;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: var(--dakhl-trk-capsule);
+  border: 1px solid #e2e8f0;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.dakhl-tab-btn {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--dakhl-trk-capsule);
+  transition: color 0.25s ease;
+  user-select: none;
+}
+
+.dakhl-tab-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.dakhl-tab-btn:hover {
+  color: #0f172a;
+}
+
+.dakhl-tab-btn.is-active {
+  color: #1e40af;
+  font-weight: 800;
+}
+
+.dakhl-tab-btn.is-active svg {
+  transform: scale(1.1);
+  color: #2563eb;
+}
+
+.dakhl-tab-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  background: #ffffff;
+  border-radius: var(--dakhl-trk-capsule);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s ease;
+}
+
+/* ==========================================================================
+   TAB PANELS & CAPSULE FORMS
+   ========================================================================== */
+.dakhl-tab-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dakhl-tab-panel.is-active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: dakhl-fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dakhl-panel-intro {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.dakhl-panel-desc {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Quick Test / Demo Capsule Button */
+.dakhl-trk-demo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.dakhl-btn-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #f0f7ff;
+  border: 1.5px dashed #93c5fd;
+  color: #1d4ed8;
+  padding: 8px 18px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.05);
+  user-select: none;
+}
+
+.dakhl-btn-demo:hover {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  color: #1e40af;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+}
+
+.dakhl-btn-demo:active {
+  transform: translateY(0);
+}
+
+.dakhl-btn-demo .demo-icon {
+  color: #2563eb;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.dakhl-btn-demo:hover .demo-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Form Grid */
+.dakhl-trk-form-grid {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.dakhl-trk-form-grid.two-cols {
+  grid-template-columns: 1fr 1fr;
+}
+
+.dakhl-trk-form-grid.one-col {
+  grid-template-columns: 1fr;
+}
+
+.dakhl-trk-field-group {
+  margin-bottom: 18px;
+}
+
+.dakhl-trk-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 8px;
+  padding-right: 6px;
+}
+
+.dakhl-trk-label .required {
+  color: #ef4444;
+}
+
+.dakhl-trk-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Full Capsule Input */
+.dakhl-trk-input {
+  width: 100%;
+  height: 52px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  padding: 0 22px 0 50px !important;
+  font-size: 15px;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dakhl-trk-input:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.dakhl-trk-input:focus {
+  background: #ffffff;
+  border-color: var(--dakhl-trk-border-focus);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+.dakhl-trk-input-icon {
+  position: absolute;
+  left: 20px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.dakhl-trk-input:focus + .dakhl-trk-input-icon,
+.dakhl-trk-input-wrap:focus-within .dakhl-trk-input-icon {
+  color: var(--dakhl-trk-primary);
+}
+
+.ltr-input {
+  direction: ltr !important;
+  text-align: left !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace !important;
+  letter-spacing: 0.5px;
+}
+
+.dakhl-trk-input-hint {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 6px;
+  padding-right: 14px;
+}
+
+/* Capsule Captcha */
+.dakhl-trk-captcha-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.dakhl-trk-captcha-img-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  padding: 4px 14px;
+  min-height: 58px;
+  min-width: 220px;
+  justify-content: center;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dakhl-trk-captcha-img-box img {
+  height: 48px;
+  max-height: 52px;
+  width: auto;
+  min-width: 135px;
+  max-width: 175px;
+  border-radius: 10px;
+  object-fit: contain;
+  filter: contrast(1.15) brightness(0.98);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.dakhl-trk-refresh-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  width: 40px;
+  height: 40px;
+  border-radius: 50% !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.dakhl-trk-refresh-btn:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+.dakhl-trk-refresh-btn.is-spinning svg {
+  animation: dakhl-spin 0.7s linear infinite;
+}
+
+.dakhl-trk-captcha-input-box {
+  flex: 1;
+}
+
+.dakhl-trk-captcha-input-box .dakhl-trk-input {
+  height: 58px;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: 5px !important;
+  text-align: center !important;
+}
+
+/* Capsule Alerts */
+.dakhl-trk-alert {
+  padding: 13px 22px;
+  border-radius: var(--dakhl-trk-capsule);
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  animation: dakhl-shake 0.4s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dakhl-trk-alert-error {
+  background: var(--dakhl-trk-danger-bg);
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.dakhl-trk-alert-success {
+  background: var(--dakhl-trk-success-bg);
+  border: 1px solid var(--dakhl-trk-success-border);
+  color: #15803d;
+}
+
+.dakhl-trk-alert-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+/* ==========================================================================
+   BUTTONS: CAPSULE + ICON ON THE LEFT
+   ========================================================================== */
+.dakhl-trk-submit-wrap {
+  margin-top: 22px;
+}
+
+.dakhl-btn-primary {
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+  direction: rtl;
+}
+
+.dakhl-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.38);
+}
+
+.dakhl-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.dakhl-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* In RTL: btn-label order: 1 (right), btn-icon order: 2 (left) */
+.dakhl-btn-primary .btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.dakhl-btn-primary .btn-label {
+  order: 1;
+}
+
+.dakhl-btn-primary .btn-icon,
+.dakhl-btn-primary svg {
+  order: 2;
+  flex-shrink: 0;
+}
+
+/* Spinners */
+.dakhl-trk-spinner-sm {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #cbd5e1;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: dakhl-spin 0.7s linear infinite;
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: dakhl-spin 0.7s linear infinite;
+  display: inline-block;
+  order: 3;
+}
+
+/* ==========================================================================
+   ORDER TRACKING RESULT DISPLAY
+   ========================================================================== */
+.dakhl-order-header-card {
+  padding-bottom: clamp(20px, 3vw, 30px);
+}
+
+.dakhl-order-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dakhl-order-id-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dakhl-order-badge {
+  font-size: 16px;
+  font-weight: 900;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 6px 16px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+}
+
+.dakhl-order-date {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  padding: 5px 14px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+}
+
+/* Capsule Status Pill */
+.dakhl-trk-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.dakhl-trk-status-pill .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dakhl-trk-status-pill.status-completed,
+.dakhl-trk-status-pill.status-delivered {
+  background: var(--dakhl-trk-success-bg);
+  color: #065f46;
+  border: 1px solid var(--dakhl-trk-success-border);
+}
+.dakhl-trk-status-pill.status-completed .status-dot,
+.dakhl-trk-status-pill.status-delivered .status-dot {
+  background: var(--dakhl-trk-success);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.dakhl-trk-status-pill.status-processing,
+.dakhl-trk-status-pill.status-in-transit {
+  background: var(--dakhl-trk-primary-light);
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+.dakhl-trk-status-pill.status-processing .status-dot,
+.dakhl-trk-status-pill.status-in-transit .status-dot {
+  background: var(--dakhl-trk-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  animation: dakhl-pulse 1.8s infinite;
+}
+
+.dakhl-trk-status-pill.status-shipped {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+.dakhl-trk-status-pill.status-shipped .status-dot {
+  background: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  animation: dakhl-pulse 1.8s infinite;
+}
+
+.dakhl-trk-status-pill.status-on-hold,
+.dakhl-trk-status-pill.status-pending {
+  background: var(--dakhl-trk-warning-bg);
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.dakhl-trk-status-pill.status-on-hold .status-dot,
+.dakhl-trk-status-pill.status-pending .status-dot {
+  background: var(--dakhl-trk-warning);
+}
+
+.dakhl-trk-status-pill.status-cancelled,
+.dakhl-trk-status-pill.status-failed,
+.dakhl-trk-status-pill.status-refunded {
+  background: var(--dakhl-trk-danger-bg);
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.dakhl-trk-status-pill.status-cancelled .status-dot,
+.dakhl-trk-status-pill.status-failed .status-dot,
+.dakhl-trk-status-pill.status-refunded .status-dot {
+  background: var(--dakhl-trk-danger);
+}
+
+/* ==========================================================================
+   5-STEP PROGRESS BAR (RTL FIX & RESPONSIVE)
+   ========================================================================== */
+.dakhl-order-steps-bar {
+  position: relative;
+  margin: 30px 10px 10px;
+}
+
+.dakhl-steps-track {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  left: 25px;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+/* Progress fills from RIGHT to LEFT in RTL! */
+.dakhl-steps-progress {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: auto;
+  height: 100%;
+  background: linear-gradient(270deg, #10b981 0%, #3b82f6 100%);
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
+}
+
+.dakhl-steps-items {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dakhl-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 90px;
+}
+
+.dakhl-step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dakhl-step-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 10px;
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+
+.dakhl-step-item.is-done .dakhl-step-dot {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.dakhl-step-item.is-done .dakhl-step-text {
+  color: #0f172a;
+}
+
+.dakhl-step-item.is-current .dakhl-step-dot {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.dakhl-step-item.is-current .dakhl-step-text {
+  color: #1e40af;
+  font-weight: 900;
+}
+
+/* Active Step Badge for Mobile Cleanliness */
+.dakhl-order-active-step-badge {
+  display: none;
+}
+
+/* ==========================================================================
+   SPOTLIGHT: IRAN POST TRACKING CARD (CAPSULE)
+   ========================================================================== */
+.dakhl-post-spotlight-card {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(240, 253, 250, 0.85) 100%);
+  border: 1.5px solid rgba(147, 197, 253, 0.85);
+  border-radius: 28px !important;
+  box-shadow: 0 12px 32px -8px rgba(37, 99, 235, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.dakhl-post-spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dakhl-spotlight-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dakhl-spotlight-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+}
+
+.dakhl-spotlight-content {
+  flex: 1;
+  min-width: 250px;
+}
+
+.dakhl-spotlight-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 4px 12px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  margin-bottom: 8px;
+}
+
+.dakhl-spotlight-title {
+  font-size: clamp(15.5px, 2.2vw, 18px);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.dakhl-spotlight-code-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  padding: 8px 18px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  white-space: nowrap !important;
+  max-width: 100%;
+}
+
+.dakhl-spotlight-code-row .code-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.dakhl-spotlight-code-row .code-value {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1e3a8a;
+  letter-spacing: 0.5px;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  user-select: all;
+}
+
+/* Switch button: icon on the LEFT */
+.dakhl-btn-switch-to-post {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  padding: 13px 24px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  direction: rtl;
+}
+
+.dakhl-btn-switch-to-post span {
+  order: 1;
+}
+
+.dakhl-btn-switch-to-post svg,
+.dakhl-btn-switch-to-post .btn-icon {
+  order: 2;
+  transition: transform 0.25s ease;
+}
+
+.dakhl-btn-switch-to-post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+
+.dakhl-btn-switch-to-post:hover svg {
+  transform: translateX(-4px);
+}
+
+/* Pending Post Card */
+.dakhl-post-pending-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 26px !important;
+}
+
+.dakhl-pending-icon {
+  font-size: 34px;
+  flex-shrink: 0;
+}
+
+.dakhl-pending-content h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 4px;
+}
+
+.dakhl-pending-content p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   ORDER DETAILS BENTO GRID (CAPSULE)
+   ========================================================================== */
+.dakhl-order-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  border-radius: var(--dakhl-trk-card-radius);
+}
+
+.dakhl-order-details-grid .dakhl-trk-meta-item {
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 22px !important;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.dakhl-order-details-grid .dakhl-trk-meta-item:hover {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dakhl-trk-meta-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.dakhl-trk-meta-val {
+  font-size: 14.5px;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.dakhl-total-price {
+  color: #2563eb;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* ==========================================================================
+   ORDERED ITEMS CARD (CAPSULE)
+   ========================================================================== */
+.dakhl-order-items-card {
+  padding-bottom: 24px;
+  border-radius: var(--dakhl-trk-card-radius);
+}
+
+.dakhl-trk-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dakhl-trk-section-title svg {
+  color: #2563eb;
+}
+
+.dakhl-order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dakhl-order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 22px !important;
+  transition: all 0.2s ease;
+}
+
+.dakhl-order-item-row:hover {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.dakhl-item-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px !important;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.dakhl-item-info {
+  flex: 1;
+}
+
+.dakhl-item-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.dakhl-item-qty {
+  font-size: 12px;
+  color: #64748b;
+  background: #e2e8f0;
+  padding: 2px 10px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  display: inline-block;
+}
+
+.dakhl-item-price {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1e293b;
+  flex-shrink: 0;
+  padding-left: 8px;
+}
+
+/* ==========================================================================
+   POST TRACKING RESULT DISPLAY (CAPSULE)
+   ========================================================================== */
+.dakhl-trk-overview {
+  background: #ffffff;
+  border-radius: var(--dakhl-trk-card-radius);
+}
+
+.dakhl-trk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dakhl-trk-code-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px 16px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+}
+
+.dakhl-trk-label {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.dakhl-trk-code {
+  font-family: monospace;
+  font-size: 15px;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.dakhl-trk-copy-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  border-radius: 50% !important;
+}
+
+.dakhl-trk-copy-btn:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.dakhl-trk-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.dakhl-trk-summary-grid .dakhl-trk-meta-item {
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 20px !important;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Vertical Timeline */
+.dakhl-trk-timeline {
+  position: relative;
+  padding-right: 18px;
+}
+
+.dakhl-trk-step {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.dakhl-trk-step:last-child {
+  padding-bottom: 0;
+}
+
+.dakhl-trk-marker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.marker-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #cbd5e1;
+  z-index: 2;
+  transition: all 0.25s ease;
+}
+
+.dakhl-trk-step.is-latest .marker-circle {
+  background: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35);
+  transform: scale(1.2);
+  animation: dakhl-pulse 1.8s infinite;
+}
+
+.marker-line {
+  position: absolute;
+  top: 14px;
+  bottom: -14px;
+  width: 2px;
+  background: #e2e8f0;
+  z-index: 1;
+}
+
+.dakhl-trk-step:last-child .marker-line {
+  display: none;
+}
+
+.dakhl-trk-content {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+  border-radius: 24px !important;
+  padding: 16px 20px;
+  transition: all 0.25s ease;
+}
+
+.dakhl-trk-step.is-latest .dakhl-trk-content {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+}
+
+.dakhl-trk-time-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.dakhl-date,
+.dakhl-time {
+  background: #f1f5f9;
+  padding: 3px 12px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  font-size: 12px;
+}
+
+.dakhl-date {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.dakhl-trk-point {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.dakhl-trk-point svg {
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.dakhl-trk-desc {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dakhl-trk-agent {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.agent-name {
+  color: #0f172a;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* Fallback Raw Content */
+.dakhl-trk-raw-content {
+  overflow-x: auto;
+  border-radius: 20px;
+}
+
+.dakhl-trk-raw-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dakhl-trk-raw-content th,
+.dakhl-trk-raw-content td {
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  text-align: right;
+  font-size: 13px;
+}
+
+.dakhl-trk-raw-content th {
+  background: #f1f5f9;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   ACTION BUTTONS: CAPSULE + ICON ON THE LEFT
+   ========================================================================== */
+.dakhl-trk-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.dakhl-btn-new-query,
+.dakhl-btn-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: var(--dakhl-trk-capsule) !important;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  direction: rtl;
+}
+
+.dakhl-btn-new-query span,
+.dakhl-btn-print span {
+  order: 1;
+}
+
+.dakhl-btn-new-query svg,
+.dakhl-btn-print svg,
+.dakhl-btn-new-query .btn-icon,
+.dakhl-btn-print .btn-icon {
+  order: 2;
+  flex-shrink: 0;
+}
+
+.dakhl-btn-new-query:hover,
+.dakhl-btn-print:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes dakhl-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dakhl-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+@keyframes dakhl-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes dakhl-fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dakhl-truck-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes dakhl-road-scroll {
+  from { stroke-dashoffset: 0; background-position: 0 0; }
+  to { stroke-dashoffset: 20px; background-position: -20px 0; }
+}
+
+.animate-fade-in {
+  animation: dakhl-fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@media print {
+  .dakhl-trk-hero,
+  .dakhl-trk-main-card,
+  .dakhl-trk-actions,
+  header,
+  footer,
+  nav,
+  .btn-print,
+  .dakhl-btn-switch-to-post,
+  .dakhl-trk-copy-btn {
+    display: none !important;
+  }
+
+  .dakhl-post-tracking-page {
+    padding: 0 !important;
+    background: none !important;
+  }
+
+  .dakhl-post-tracking-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .dakhl-trk-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE FIXES
+   ========================================================================== */
+@media (max-width: 768px) {
+  .dakhl-post-tracking-page {
+    padding-top: 18px !important;
+    /* Clear floating mobile nav bar so content is never covered */
+    padding-bottom: 125px !important;
+  }
+
+  .dakhl-post-tracking-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-bottom: 30px !important;
+  }
+
+  .dakhl-trk-card {
+    border-radius: 26px !important;
+    padding: 20px 16px;
+    margin-bottom: 18px;
+  }
+
+  .dakhl-trk-form-grid.two-cols {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dakhl-spotlight-inner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: right;
+    gap: 16px;
+  }
+
+  .dakhl-spotlight-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    align-self: flex-start;
+  }
+
+  .dakhl-spotlight-code-row {
+    width: 100%;
+    justify-content: space-between;
+    white-space: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 7px 14px;
+    gap: 8px;
+  }
+
+  .dakhl-spotlight-code-row .code-label {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 11.5px;
+  }
+
+  .dakhl-spotlight-code-row .code-value {
+    white-space: nowrap !important;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+  }
+
+  .dakhl-btn-switch-to-post {
+    width: 100%;
+    justify-content: center;
+    height: 48px;
+  }
+
+  .dakhl-trk-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .dakhl-btn-new-query,
+  .dakhl-btn-print {
+    width: 100%;
+    justify-content: center;
+    height: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dakhl-trk-hero-title {
+    font-size: 21px;
+  }
+
+  .dakhl-trk-hero-subtitle {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+
+  .dakhl-trk-segmented-control {
+    padding: 4px;
+  }
+
+  .dakhl-tab-btn {
+    height: 42px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .dakhl-tab-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dakhl-trk-captcha-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dakhl-trk-captcha-img-box {
+    width: 100%;
+    min-height: 58px;
+    padding: 6px 14px;
+    justify-content: space-between;
+  }
+
+  .dakhl-trk-captcha-img-box img {
+    height: 48px;
+    max-height: 50px;
+    min-width: 130px;
+    max-width: 180px;
+  }
+
+  .dakhl-trk-captcha-input-box .dakhl-trk-input {
+    height: 52px;
+    font-size: 19px !important;
+    letter-spacing: 4px !important;
+    text-align: center !important;
+  }
+
+  .dakhl-btn-demo {
+    width: 100%;
+    font-size: 12px;
+    padding: 7px 12px;
+    text-align: center;
+  }
+
+  .dakhl-order-header-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dakhl-order-id-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .dakhl-order-badge {
+    font-size: 14.5px;
+    padding: 5px 14px;
+  }
+
+  .dakhl-order-date {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .dakhl-order-header-top .dakhl-trk-status-pill {
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 5px 14px;
+  }
+
+  /* 5-Step Order Progress Bar on Mobile */
+  .dakhl-order-steps-bar {
+    margin: 22px 0 12px;
+    padding: 0 4px;
+  }
+
+  .dakhl-steps-track {
+    top: 15px;
+    right: 18px;
+    left: 18px;
+    height: 3px;
+  }
+
+  .dakhl-step-item {
+    width: auto;
+    flex: 1;
+    align-items: center;
+  }
+
+  .dakhl-step-dot {
+    width: 30px;
+    height: 30px;
+    font-size: 11.5px;
+    border-width: 2px;
+  }
+
+  .dakhl-step-text {
+    font-size: 10.5px;
+    margin-top: 8px;
+    line-height: 1.25;
+  }
+
+  .dakhl-order-details-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .dakhl-order-details-grid .dakhl-trk-meta-item {
+    padding: 12px 14px;
+    border-radius: 18px !important;
+  }
+
+  .dakhl-order-items-card {
+    padding: 18px 14px;
+  }
+
+  .dakhl-order-item-row {
+    padding: 10px 12px;
+    border-radius: 18px !important;
+  }
+
+  .dakhl-item-thumb {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px !important;
+  }
+
+  .dakhl-item-name {
+    font-size: 13px;
+  }
+
+  .dakhl-item-price {
+    font-size: 13px;
+  }
+}
+
+/* Extra small mobile screens (< 480px) */
+@media (max-width: 480px) {
+  .dakhl-tab-btn {
+    font-size: 11.5px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .dakhl-tab-btn svg {
+    display: none;
+  }
+
+  .dakhl-step-text {
+    display: none !important;
+  }
+
+  .dakhl-order-active-step-badge {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 7px 16px;
+    border-radius: var(--dakhl-trk-capsule) !important;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+
+  .dakhl-order-active-step-badge .active-step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    animation: dakhl-pulse 1.8s infinite;
+  }
+
+  .dakhl-order-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

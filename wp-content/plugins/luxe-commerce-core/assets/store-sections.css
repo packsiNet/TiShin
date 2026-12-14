@@ -1,0 +1,26 @@
+.tishin-section-posts {
+	display: grid;
+	gap: 1rem;
+	margin-block: 1.25rem;
+}
+.tishin-section-post {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 1.5rem;
+	color: var(--dakhl-text, #251b2c);
+	background: var(--dakhl-card-bg, #fff);
+	border: 1px solid var(--dakhl-border, #e6ddea);
+	border-radius: var(--dakhl-radius, 16px);
+	padding: clamp(1rem, 3vw, 1.5rem);
+	overflow-wrap: anywhere;
+}
+.tishin-section-post > img {
+	flex: 0 1 160px;
+	width: min(160px, 100%);
+	height: auto;
+	border-radius: 10px;
+}
+.tishin-section-post > div { flex: 1 1 220px; min-width: 0; }
+.tishin-section-post h2 { margin: 0 0 .5rem; font-size: clamp(1.1rem, 3vw, 1.4rem); }
+.tishin-section-post p { margin: 0 0 .65rem; }

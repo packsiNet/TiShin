@@ -1,0 +1,585 @@
+/**
+ * Dakhl Theme - Invoice Builder Pro Print & Screen Stylesheet
+ * High-precision A4/A5 layout for WooCommerce printed invoices
+ */
+
+:root {
+  --dakhl-paper-size: A4;
+  --dakhl-paper-orientation: portrait;
+  --dakhl-print-margin: 8mm;
+  --dakhl-invoice-border: #475569;
+  --dakhl-invoice-border-light: #cbd5e1;
+  --dakhl-invoice-bg-subtle: #f8fafc;
+  --dakhl-invoice-text: #0f172a;
+  --dakhl-invoice-text-muted: #475569;
+}
+
+@page {
+  size: var(--dakhl-paper-size, A4) var(--dakhl-paper-orientation, portrait);
+  margin: var(--dakhl-print-margin, 8mm);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dakhl-invoice-body {
+  margin: 0;
+  padding: 0;
+  background-color: #f1f5f9;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, Arial, sans-serif;
+  color: var(--dakhl-invoice-text, #0f172a);
+  direction: rtl;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   TOP TOOLBAR (Preview Mode - Hidden during Print)
+   ========================================================================== */
+.dakhl-invoice-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 99999;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dakhl-invoice-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dakhl-invoice-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #008060;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 128, 96, 0.35);
+}
+
+.dakhl-invoice-toolbar-btn:hover {
+  background: #00664d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 128, 96, 0.45);
+}
+
+.dakhl-invoice-toolbar-btn.secondary-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.dakhl-invoice-toolbar-btn.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dakhl-invoice-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dakhl-invoice-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.dakhl-invoice-status-badge.has-request {
+  background: #059669;
+  color: #ffffff;
+  border-color: #047857;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+}
+
+.dakhl-invoice-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.dakhl-invoice-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   SHEET WRAPPER & CONTAINER
+   ========================================================================== */
+.dakhl-invoice-container {
+  padding: 80px 20px 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.dakhl-invoice-sheet {
+  background: #ffffff;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 12mm 14mm;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  position: relative;
+  page-break-after: always;
+  box-sizing: border-box;
+}
+
+.dakhl-invoice-sheet.paper-a5 {
+  width: 148mm;
+  min-height: 210mm;
+  padding: 8mm 10mm;
+  font-size: 10.5px;
+}
+
+.dakhl-invoice-sheet.paper-landscape {
+  width: 297mm;
+  min-height: 210mm;
+}
+
+.dakhl-invoice-sheet.paper-a5.paper-landscape {
+  width: 210mm;
+  min-height: 148mm;
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+.invoice-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #0f172a;
+}
+
+.invoice-header-meta {
+  flex: 1;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.invoice-barcode-wrap {
+  margin-bottom: 4px;
+}
+
+.invoice-barcode-wrap svg {
+  max-width: 170px;
+  height: 38px;
+  display: block;
+}
+
+.invoice-meta-row {
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.invoice-meta-row strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.invoice-header-center {
+  flex: 1;
+  text-align: center;
+}
+
+.invoice-header-center h1.invoice-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.invoice-header-logo {
+  flex: 1;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.invoice-header-logo img {
+  max-height: 52px;
+  max-width: 180px;
+  width: auto;
+  object-fit: contain;
+}
+
+.invoice-header-logo .store-text-logo {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   TABLES BASE (Parties, Items, Summary - Exact 100% Left/Right Alignment)
+   ========================================================================== */
+table.invoice-parties-table,
+table.invoice-items-table,
+table.invoice-summary-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  table-layout: fixed !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 12px !important;
+  border: 1.5px solid #0f172a !important;
+}
+
+/* ==========================================================================
+   PARTIES TABLE (Seller vs Buyer)
+   ========================================================================== */
+.invoice-parties-table th {
+  background-color: #f1f5f9;
+  border-bottom: 1.5px solid #0f172a;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.invoice-parties-table td {
+  padding: 8px 12px;
+  vertical-align: top;
+  font-size: 11px;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.invoice-parties-table th.seller-col,
+.invoice-parties-table td.seller-col {
+  border-left: 1.5px solid #0f172a;
+}
+
+.party-item-row {
+  margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.party-item-row strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.party-item-row span {
+  color: #334155;
+}
+
+/* ==========================================================================
+   ITEMS TABLE
+   ========================================================================== */
+.invoice-items-table th {
+  background-color: #f1f5f9;
+  border: 1px solid #0f172a;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.invoice-items-table td {
+  border: 1px solid #0f172a;
+  padding: 6px 8px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 11px;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.invoice-items-table td.product-desc-cell {
+  text-align: right;
+  padding: 6px 10px;
+}
+
+.product-desc-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-thumb-img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.product-info-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-title-text {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.product-meta-text {
+  font-size: 10px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   PRICES (Plain Persian Toman Text - No SVG)
+   ========================================================================== */
+.invoice-price-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.invoice-price-amount {
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: -0.2px;
+  display: inline-block;
+  direction: ltr;
+}
+
+.invoice-price-currency {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.dakhl-invoice-sheet.paper-a5 .invoice-price-amount {
+  font-size: 10px;
+}
+
+.dakhl-invoice-sheet.paper-a5 .invoice-price-currency {
+  font-size: 9px;
+}
+
+/* ==========================================================================
+   SUMMARY ROWS (Shipping, Payment, Total & Words)
+   ========================================================================== */
+.invoice-summary-table td {
+  border: 1px solid #0f172a;
+  padding: 6px 12px;
+  font-size: 11px;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.invoice-summary-table td.summary-label {
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+  background-color: #f8fafc;
+}
+
+.invoice-summary-table td.summary-val {
+  color: #1e293b;
+  text-align: center;
+  font-weight: 600;
+}
+
+.invoice-summary-table td.summary-total-val {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.invoice-summary-table td.summary-total-val .invoice-price-amount {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.invoice-summary-table td.summary-total-val .invoice-price-currency {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.invoice-words-row td {
+  background-color: #f8fafc;
+  padding: 8px 14px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+.invoice-words-row strong {
+  font-weight: 900;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   FOOTER (Note, Contact, Stamp/Signature)
+   ========================================================================== */
+.invoice-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.invoice-footer-content {
+  flex: 1;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #334155;
+}
+
+.invoice-footer-content strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.invoice-footer-content a {
+  color: #0284c7;
+  text-decoration: none;
+}
+
+.invoice-stamp-signature-wrap {
+  width: 150px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.invoice-stamp-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.invoice-stamp-box {
+  width: 130px;
+  height: 65px;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.invoice-stamp-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   PRINT MEDIA RULES (@media print)
+   ========================================================================== */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .dakhl-invoice-toolbar,
+  .no-print {
+    display: none !important;
+  }
+
+  .dakhl-invoice-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .dakhl-invoice-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    page-break-after: always;
+  }
+
+  .invoice-header,
+  .invoice-parties-table,
+  .invoice-items-table,
+  .invoice-summary-table {
+    border-color: #000000 !important;
+  }
+
+  .invoice-parties-table th,
+  .invoice-items-table th,
+  .invoice-summary-table td.summary-label,
+  .invoice-words-row td {
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

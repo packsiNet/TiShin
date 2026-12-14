@@ -30,16 +30,7 @@ final class Shipments {
 			}
 			$order = wc_get_order( $id );
 			if ( $order ) {
-				$order->update_meta_data( '_luxe_tracking_number', sanitize_text_field( wp_unslash( $_POST['_luxe_tracking_number'] ) ) );
-				$dispatch = 'yes' === ( $_POST['_luxe_mark_dispatched'] ?? '' ) && ! $order->get_meta( '_luxe_shipped_at' ) && ! $order->has_status( array( 'cancelled', 'failed', 'refunded' ) );
-				if ( $dispatch ) {
-					$order->update_meta_data( '_luxe_shipped_at', time() );
-				}
-				$order->save_meta_data();
-				if ( $dispatch ) {
-					$order->add_order_note( __( 'تحویل مرسوله به حمل‌کننده ثبت شد.', 'luxe-commerce-core' ) );
-					do_action( 'luxe_order_dispatched', $id );
-				}
+				self::save_tracking( $order, sanitize_text_field( wp_unslash( $_POST['_luxe_tracking_number'] ) ), 'yes' === ( $_POST['_luxe_mark_dispatched'] ?? '' ) );
 			}
 		} );
 		add_action( 'woocommerce_order_details_after_order_table', static function ( \WC_Order $order ): void {
@@ -51,5 +42,18 @@ final class Shipments {
 				echo '<p>' . esc_html__( 'شماره پیگیری مرسوله', 'luxe-commerce-core' ) . ' <bdi>' . esc_html( $number ) . '</bdi></p>';
 			}
 		} );
+	}
+
+	public static function save_tracking( \WC_Order $order, string $number, bool $dispatch ): void {
+		$order->update_meta_data( '_luxe_tracking_number', $number );
+		$dispatch = $dispatch && ! $order->get_meta( '_luxe_shipped_at' ) && ! $order->has_status( array( 'cancelled', 'failed', 'refunded' ) );
+		if ( $dispatch ) {
+			$order->update_meta_data( '_luxe_shipped_at', time() );
+		}
+		$order->save_meta_data();
+		if ( $dispatch ) {
+			$order->add_order_note( __( 'تحویل مرسوله به حمل‌کننده ثبت شد.', 'luxe-commerce-core' ) );
+			do_action( 'luxe_order_dispatched', $order->get_id() );
+		}
 	}
 }

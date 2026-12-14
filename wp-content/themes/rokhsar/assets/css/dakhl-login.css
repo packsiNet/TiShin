@@ -1,0 +1,767 @@
+/**
+ * Dakhl Theme - Ultra-Aesthetic Soft Orange & White WordPress Login
+ * Soft & Cute ("نرم و گوگولی") Warm Gradients & Capsule / Pill ("کپسولی") Design System
+ * Snappy Waterfall Entrance Animation, iOS Toggle Switch & Bento Grid Footer Dock
+ *
+ * @package Dakhl
+ */
+
+@charset "UTF-8";
+
+/* ====================================================
+   1. GLOBAL CANVAS & AMBIENT SOFT GRADIENT BACKGROUND
+   ==================================================== */
+html {
+  height: 100% !important;
+  overflow: hidden !important; /* Strict Zero-Scroll */
+}
+
+body.login {
+  background-color: #faf7f2 !important;
+  background: 
+    radial-gradient(ellipse 90% 65% at 85% -10%, rgba(255, 154, 60, 0.24) 0%, rgba(255, 195, 120, 0.08) 45%, transparent 70%),
+    radial-gradient(ellipse 80% 60% at 10% 110%, rgba(255, 115, 35, 0.18) 0%, rgba(255, 180, 95, 0.06) 45%, transparent 70%),
+    radial-gradient(circle at 50% 50%, rgba(255, 248, 240, 0.95) 0%, #faf7f2 100%) !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  direction: rtl !important;
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  overflow: hidden !important; /* No scrollbar on any screen */
+  color: #1e293b !important;
+  border: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Ambient Floating Peach Orb (Top-Right) */
+body.login::before {
+  content: '';
+  position: fixed;
+  top: -12%;
+  right: -8%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(255, 160, 65, 0.28) 0%, rgba(255, 210, 140, 0.12) 50%, transparent 70%);
+  filter: blur(65px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: dakhlFloatBlob1 16s ease-in-out infinite alternate;
+}
+
+/* Ambient Floating Warm Apricot Orb (Bottom-Left) */
+body.login::after {
+  content: '';
+  position: fixed;
+  bottom: -12%;
+  left: -8%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 120, 45, 0.22) 0%, rgba(255, 175, 95, 0.1) 50%, transparent 70%);
+  filter: blur(75px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: dakhlFloatBlob2 20s ease-in-out infinite alternate;
+}
+
+@keyframes dakhlFloatBlob1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 40px) scale(1.08); }
+  100% { transform: translate(20px, -20px) scale(0.94); }
+}
+
+@keyframes dakhlFloatBlob2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.06); }
+  100% { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* ====================================================
+   2. WATERFALL / CASCADING ENTRANCE ANIMATION (آبشاری)
+   ==================================================== */
+@keyframes dakhlWaterfall {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====================================================
+   3. MAIN LOGIN CONTAINER (#login)
+   ==================================================== */
+#login {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 410px !important;
+  margin: auto !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+/* ====================================================
+   4. GRADIENT WORDPRESS LOGO CAPSULE BADGE
+   ==================================================== */
+#login h1 {
+  text-align: center !important;
+  margin: 0 auto 8px auto !important;
+  padding: 0 !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both;
+}
+
+#login h1 a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+  width: 60px !important;
+  height: 60px !important;
+  background-image: none !important;
+  text-indent: 0 !important;
+  overflow: hidden !important;
+  position: relative !important;
+  border-radius: 20px !important; /* Soft Cute Pill Squircle */
+  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 55%, #ffedd5 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 
+    0 12px 28px -4px rgba(255, 115, 30, 0.25),
+    0 0 0 1px rgba(254, 215, 170, 0.55),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+  font-size: 0 !important;
+}
+
+/* Gradient WordPress SVG Logo */
+#login h1 a::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 36px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='wpGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffa439'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23wpGrad)' d='M4.548 31.999c0 10.9 6.3 20.3 15.5 24.706L6.925 20.827C5.402 24.2 4.5 28 4.5 31.999z M50.531 30.614c0-3.394-1.219-5.742-2.264-7.57c-1.391-2.263-2.695-4.177-2.695-6.439c0-2.523 1.912-4.872 4.609-4.872 c0.121 0 0.2 0 0.4 0.022C45.653 7.3 39.1 4.5 32 4.548c-9.591 0-18.027 4.921-22.936 12.4 c0.645 0 1.3 0 1.8 0.033c2.871 0 7.316-0.349 7.316-0.349c1.479-0.086 1.7 2.1 0.2 2.3 c0 0-1.487 0.174-3.142 0.261l9.997 29.735l6.008-18.017l-4.276-11.718c-1.479-0.087-2.879-0.261-2.879-0.261 c-1.48-0.087-1.306-2.349 0.174-2.262c0 0 4.5 0.3 7.2 0.349c2.87 0 7.317-0.349 7.317-0.349 c1.479-0.086 1.7 2.1 0.2 2.262c0 0-1.489 0.174-3.142 0.261l9.92 29.508l2.739-9.148 C49.628 35.7 50.5 33 50.5 30.614z M32.481 34.4l-8.237 23.934c2.46 0.7 5.1 1.1 7.8 1.1 c3.197 0 6.262-0.552 9.116-1.556c-0.072-0.118-0.141-0.243-0.196-0.379L32.481 34.4z M56.088 18.8 c0.119 0.9 0.2 1.8 0.2 2.823c0 2.785-0.521 5.916-2.088 9.832l-8.385 24.242c8.161-4.758 13.65-13.6 13.65-23.728 C59.451 27.2 58.2 22.7 56.1 18.83z M32 0c-17.645 0-32 14.355-32 32C0 49.6 14.4 64 32 64s32-14.355 32-32.001 C64 14.4 49.6 0 32 0z M32 62.533c-16.835 0-30.533-13.698-30.533-30.534C1.467 15.2 15.2 1.5 32 1.5 s30.534 13.7 30.5 30.532C62.533 48.8 48.8 62.5 32 62.533z'/%3E%3C/svg%3E");
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#login h1 a:hover {
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 
+    0 18px 34px -4px rgba(255, 115, 30, 0.36),
+    0 0 0 1px rgba(255, 138, 45, 0.75),
+    inset 0 2px 5px rgba(255, 255, 255, 1) !important;
+}
+
+#login h1 a:hover::after {
+  transform: scale(1.08) rotate(6deg);
+}
+
+/* ====================================================
+   5. CAPSULE FROSTED GLASS LOGIN CARD (#loginform)
+   ==================================================== */
+#loginform,
+#lostpasswordform,
+#registerform,
+#resetpassform {
+  display: flex !important;
+  flex-direction: column !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 28px !important; /* Compact & Ultra-smooth */
+  padding: 20px 22px 16px !important;
+  box-shadow: 
+    0 20px 50px -10px rgba(255, 110, 40, 0.12),
+    0 8px 20px -4px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(254, 215, 170, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+  color: #1e293b !important;
+  margin-top: 0 !important;
+  text-align: right !important;
+  animation: dakhlWaterfall 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+/* Cute Header Pill Tag inside the Card (Placed at very top) */
+.dakhl-login-header-pill {
+  order: -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%) !important;
+  border: 1px solid #fed7aa !important;
+  padding: 5px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  color: #ea580c !important;
+  margin-bottom: 12px !important;
+  text-align: center !important;
+  box-shadow: 0 3px 10px rgba(254, 215, 170, 0.3) !important;
+  user-select: none !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.dakhl-login-header-pill span.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ea580c;
+  box-shadow: 0 0 8px #ea580c;
+  animation: dakhlPulseDot 2s infinite ease-in-out;
+}
+
+@keyframes dakhlPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.65; }
+}
+
+/* Field Labels */
+#loginform label,
+#lostpasswordform label,
+#registerform label,
+#resetpassform label {
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  margin-bottom: 4px !important;
+  margin-right: 8px !important;
+  display: block !important;
+  line-height: 1.4 !important;
+}
+
+/* Form Item Stagger */
+#loginform > p:first-of-type {
+  order: 0 !important;
+  margin: 0 0 8px 0 !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.user-pass-wrap {
+  order: 0 !important;
+  margin: 0 0 8px 0 !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+/* ====================================================
+   6. CAPSULE INPUT FIELDS (Pure Pill Shaped)
+   ==================================================== */
+#loginform input[type="text"],
+#loginform input[type="password"],
+#lostpasswordform input[type="text"],
+#registerform input[type="text"],
+#registerform input[type="email"],
+#resetpassform input[type="password"] {
+  background: #ffffff !important;
+  border: 1.5px solid #fed7aa !important;
+  border-radius: 9999px !important; /* True Capsule Input */
+  color: #0f172a !important;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 9px 20px !important;
+  width: 100% !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  outline: none !important;
+  box-shadow: 0 2px 6px rgba(254, 215, 170, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#loginform input[type="text"]:focus,
+#loginform input[type="password"]:focus,
+#lostpasswordform input[type="text"]:focus,
+#registerform input[type="text"]:focus,
+#registerform input[type="email"]:focus,
+#resetpassform input[type="password"]:focus {
+  background: #ffffff !important;
+  border-color: #f97316 !important;
+  box-shadow: 
+    0 0 0 4px rgba(249, 115, 22, 0.18),
+    0 4px 14px rgba(249, 115, 22, 0.1) !important;
+  transform: scale(1.006);
+}
+
+/* Password Reveal Eye Button & High Specificity Anti-Collision Buffer */
+.wp-pwd {
+  position: relative !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#loginform input#user_pass,
+#loginform input.password-input,
+#loginform .wp-pwd input {
+  padding-left: 54px !important; /* Guaranteed buffer: dots never collide with eye! */
+  padding-right: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.wp-pwd .button.wp-hide-pw {
+  position: absolute !important;
+  color: #ea580c !important;
+  top: 50% !important;
+  left: 12px !important;
+  right: auto !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+  z-index: 3 !important;
+}
+
+.wp-pwd .button.wp-hide-pw .dashicons {
+  font-size: 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+  line-height: 19px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.wp-pwd .button.wp-hide-pw:hover {
+  color: #c2410c !important;
+  background: rgba(254, 215, 170, 0.35) !important;
+}
+
+/* ====================================================
+   7. REMEMBER ME CAPSULE ROW WITH PURE iOS TOGGLE SWITCH
+   ==================================================== */
+.forgetmenot {
+  order: 1 !important;
+  float: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: rgba(255, 247, 237, 0.7) !important;
+  border: 1.5px solid rgba(254, 215, 170, 0.75) !important;
+  border-radius: 9999px !important; /* Full capsule switch box */
+  padding: 5px 14px 5px 8px !important;
+  margin: 2px 0 12px 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.forgetmenot:hover {
+  background: rgba(255, 247, 237, 0.95) !important;
+  border-color: #f97316 !important;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.1) !important;
+}
+
+.forgetmenot label {
+  order: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  color: #334155 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.forgetmenot .wp-tooltip,
+.forgetmenot .wp-tooltip__toggle,
+.forgetmenot .wp-tooltip__bubble {
+  display: none !important;
+}
+
+/* Pure iOS Toggle Switch */
+#loginform input[type="checkbox"] {
+  order: 3 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 40px !important;
+  height: 22px !important;
+  background: #e2e8f0 !important;
+  background-image: none !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 9999px !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  outline: none !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Remove any WordPress dashicon tick/checkmark pseudo-elements */
+#loginform input[type="checkbox"]::before,
+#loginform input[type="checkbox"]:checked::before {
+  content: none !important;
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+#loginform input[type="checkbox"]::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 1.5px !important;
+  left: 2px !important;
+  right: auto !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#loginform input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #ffa439 0%, #ea580c 100%) !important;
+  background-image: linear-gradient(135deg, #ffa439 0%, #ea580c 100%) !important;
+  border-color: #ea580c !important;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.38) !important;
+}
+
+#loginform input[type="checkbox"]:checked::after {
+  transform: translateX(18px) !important;
+}
+
+/* ====================================================
+   8. SUBMIT BUTTON (Luscious Soft Orange Capsule Pill)
+   ==================================================== */
+.submit {
+  order: 2 !important;
+  clear: both !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+#wp-submit {
+  width: 100% !important;
+  height: 42px !important;
+  background: linear-gradient(135deg, #ffa439 0%, #ff7a18 50%, #f04824 100%) !important;
+  border: none !important;
+  border-radius: 9999px !important; /* Pure Pill Capsule */
+  color: #ffffff !important;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  padding: 0 24px !important;
+  cursor: pointer !important;
+  box-shadow: 
+    0 8px 22px -3px rgba(255, 90, 30, 0.42),
+    0 3px 8px -2px rgba(255, 90, 30, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  float: none !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+  letter-spacing: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#wp-submit:hover {
+  transform: translateY(-2px) scale(1.01) !important;
+  box-shadow: 
+    0 12px 28px -3px rgba(255, 90, 30, 0.52),
+    0 5px 12px -2px rgba(255, 90, 30, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  filter: brightness(1.04) !important;
+}
+
+#wp-submit:active {
+  transform: translateY(1px) scale(0.99) !important;
+  box-shadow: 0 4px 12px -2px rgba(255, 90, 30, 0.4) !important;
+}
+
+/* ====================================================
+   9. BENTO DOCK FOOTER (Clean Modular Bento Grid)
+   ==================================================== */
+.dakhl-bento-dock {
+  width: 100% !important;
+  max-width: 410px !important;
+  margin: 10px 0 0 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+  animation: dakhlWaterfall 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
+}
+
+.dakhl-bento-row {
+  display: flex !important;
+  gap: 6px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.dakhl-bento-tile {
+  background: rgba(255, 255, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 16px !important;
+  box-shadow: 
+    0 6px 16px -4px rgba(255, 110, 40, 0.08),
+    0 0 0 1px rgba(254, 215, 170, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-sizing: border-box !important;
+  text-decoration: none !important;
+}
+
+.dakhl-bento-tile:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: #fed7aa !important;
+  box-shadow: 
+    0 10px 22px -4px rgba(255, 110, 40, 0.16),
+    0 0 0 1px #f97316 !important;
+}
+
+/* Row 1 Action Buttons (50% each) */
+.bento-tile-btn {
+  flex: 1 1 50% !important;
+  min-width: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 8px 10px !important;
+  color: #475569 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  height: 38px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+
+.bento-tile-btn svg {
+  color: #ea580c !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.2s ease !important;
+}
+
+.bento-tile-btn:hover {
+  color: #ea580c !important;
+}
+
+.bento-tile-btn:hover svg {
+  transform: scale(1.15);
+}
+
+/* Row 2: Dynamic Greeting Banner (Replaces "سامانه ورود امن") */
+.bento-tile-greeting,
+.bento-tile-security {
+  flex: 1.25 !important;
+  min-width: 0 !important;
+  padding: 4px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  box-sizing: border-box !important;
+}
+
+.dakhl-greeting-inner,
+.dakhl-security-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+}
+
+.dakhl-greeting-icon {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  animation: dakhlFloatEmoji 2.5s ease-in-out infinite alternate !important;
+}
+
+@keyframes dakhlFloatEmoji {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.dakhl-greeting-text {
+  color: #334155 !important;
+  letter-spacing: -0.2px !important;
+  transition: color 0.2s ease !important;
+}
+
+.dakhl-bento-tile.bento-tile-greeting:hover .dakhl-greeting-text {
+  color: #ea580c !important;
+}
+
+/* Row 2: Language Switcher */
+.bento-tile-lang {
+  flex: 0.85 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2px 6px !important;
+  height: 36px !important;
+  box-sizing: border-box !important;
+}
+
+.bento-tile-lang .language-switcher {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.bento-tile-lang form {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 3px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.language-switcher label {
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #ea580c !important;
+  font-size: 0 !important; /* Hide text, keep icon */
+  margin: 0 !important;
+  cursor: pointer !important;
+}
+
+.language-switcher label .dashicons {
+  font-size: 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  color: #ea580c !important;
+}
+
+.language-switcher select {
+  background: transparent !important;
+  border: none !important;
+  color: #475569 !important;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 1px 2px !important;
+  outline: none !important;
+  cursor: pointer !important;
+  max-width: 78px !important;
+}
+
+.language-switcher .button {
+  display: none !important; /* Selecting auto-changes language via JS */
+}
+
+/* Core nav and backtoblog links are consolidated into Bento Dock */
+#login > p#nav,
+#login > p#backtoblog {
+  display: none !important;
+}
+
+/* ====================================================
+   10. NOTICES & ALERTS
+   ==================================================== */
+#login_error,
+.message,
+.notice {
+  background: #fef2f2 !important;
+  border: 1.5px solid #fecaca !important;
+  border-right: 4px solid #ef4444 !important;
+  border-radius: 18px !important;
+  color: #991b1b !important;
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  padding: 9px 14px !important;
+  margin: 0 0 10px 0 !important;
+  box-shadow: 0 6px 16px -3px rgba(239, 68, 68, 0.12) !important;
+}
+
+.message {
+  background: #fffbeb !important;
+  border: 1.5px solid #fde68a !important;
+  border-right: 4px solid #f59e0b !important;
+  color: #92400e !important;
+  box-shadow: 0 6px 16px -3px rgba(245, 158, 11, 0.12) !important;
+}
+
+#login_error a,
+.message a {
+  color: #ea580c !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+}
+
+/* ====================================================
+   11. MOBILE RESPONSIVENESS
+   ==================================================== */
+@media (max-width: 480px) {
+  body.login {
+    padding: 10px 8px !important;
+  }
+  #login {
+    max-width: 100% !important;
+  }
+  #loginform,
+  #lostpasswordform,
+  #registerform,
+  #resetpassform {
+    padding: 16px 14px 12px !important;
+    border-radius: 24px !important;
+  }
+  .dakhl-bento-row {
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+}

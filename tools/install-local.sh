@@ -21,6 +21,10 @@ if ! "$php_bin" -r 'exit(class_exists("ZipArchive") ? 0 : 1);'; then
 	echo "Enable the PHP ZipArchive extension for WP-CLI downloads." >&2
 	exit 1
 fi
+if ! "$php_bin" -r 'exit(function_exists("ioncube_loader_version") ? 0 : 1);'; then
+	echo "Enable ionCube Loader for the PHP executable used by WP-CLI before installing Rokhsar." >&2
+	exit 1
+fi
 
 mkdir -p -- "$target"
 target=$(cd -- "$target" && pwd -P)
@@ -64,13 +68,18 @@ wp_local option update home "$site_url"
 wp_local option update siteurl "$site_url"
 
 ln -s -- "$project_dir/wp-content/themes/luxe-lingerie" "$target/wp-content/themes/luxe-lingerie"
+ln -s -- "$project_dir/wp-content/themes/rokhsar" "$target/wp-content/themes/rokhsar"
 ln -s -- "$project_dir/wp-content/plugins/luxe-commerce-core" "$target/wp-content/plugins/luxe-commerce-core"
 wp_local language core install fa_IR --activate
 wp_local option update timezone_string Asia/Tehran
 wp_local language core list --status=active --field=language
 wp_local plugin install woocommerce --version=11.3.1 --activate
 wp_local language plugin install woocommerce fa_IR
-wp_local --skip-plugins=woocommerce theme activate luxe-lingerie
-wp_local --skip-plugins=woocommerce plugin activate luxe-commerce-core
-wp_local --skip-plugins=woocommerce plugin is-active luxe-commerce-core
-wp_local --skip-plugins=woocommerce theme is-active luxe-lingerie
+wp_local plugin install elementor --version=4.4.0 --activate
+wp_local plugin activate luxe-commerce-core
+wp_local theme activate rokhsar
+wp_local eval-file "$project_dir/deploy/provision.php"
+wp_local eval-file "$project_dir/wp-content/themes/rokhsar/inc/tishin-install.php"
+wp_local rewrite flush
+wp_local plugin is-active luxe-commerce-core
+wp_local theme is-active rokhsar

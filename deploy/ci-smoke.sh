@@ -21,8 +21,10 @@ compose up -d --no-build --wait --wait-timeout 150 db wordpress
 wordpress tishin-initialize < "$state_dir/admin-password"
 
 [[ $(request t-shin.ir /.well-known/tishin-release) == "$RELEASE_SHA" ]]
-request t-shin.ir / | awk '/\/wp-content\/themes\/luxe-lingerie\// { found=1 } END { exit !found }'
-[[ $(request admin.t-shin.ir / -o /dev/null -w '%{redirect_url}') == https://admin.t-shin.ir/wp-admin/ ]]
+request t-shin.ir / | awk '/\/wp-content\/themes\/rokhsar\// { theme=1 } /elementor-widget-dakhl-image-slider/ { homepage=1 } END { exit !(theme && homepage) }'
+[[ $(request admin.t-shin.ir / -o /dev/null -w '%{redirect_url}') == https://admin.t-shin.ir/store-admin/ ]]
+request admin.t-shin.ir /store-admin/ | awk '/name="login_token"/ { portal=1 } END { exit !portal }'
+[[ $(request admin.t-shin.ir /wp-admin/ -o /dev/null -w '%{redirect_url}') == https://admin.t-shin.ir/wp-login.php* ]]
 panel=$(request panel.t-shin.ir / -o /dev/null -w '%{redirect_url}')
 [[ "$panel" == https://panel.t-shin.ir/* && "$panel" != https://panel.t-shin.ir/ ]]
 [[ $(request panel.t-shin.ir "${panel#https://panel.t-shin.ir}" -o /dev/null -w '%{http_code}') == 200 ]]

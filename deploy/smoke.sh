@@ -27,11 +27,12 @@ for attempt in {1..36}; do
     sleep 5
 done
 
-curl "${options[@]}" --fail https://t-shin.ir/ | awk '/\/wp-content\/themes\/luxe-lingerie\// { found=1 } END { exit !found }'
+curl "${options[@]}" --fail https://t-shin.ir/ | awk '/\/wp-content\/themes\/rokhsar\// { found=1 } END { exit !found }'
 
 admin_location=$(curl "${options[@]}" --fail -o /dev/null -w '%{redirect_url}' https://admin.t-shin.ir/)
 panel_location=$(curl "${options[@]}" --fail -o /dev/null -w '%{redirect_url}' https://panel.t-shin.ir/)
-[[ "$admin_location" == https://admin.t-shin.ir/wp-admin/ ]]
+[[ "$admin_location" == https://admin.t-shin.ir/store-admin/ ]]
+curl "${options[@]}" --fail https://admin.t-shin.ir/store-admin/ | awk '/name="login_token"/ { found=1 } END { exit !found }'
 [[ "$panel_location" == https://panel.t-shin.ir/* && "$panel_location" != https://panel.t-shin.ir/ ]]
 [[ $(curl "${options[@]}" --fail --location --max-redirs 5 -o /dev/null -w '%{http_code}' "$panel_location") == 200 ]]
 echo "Release $release_sha is reachable over HTTPS on all three domains."

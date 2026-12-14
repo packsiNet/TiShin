@@ -1,6 +1,8 @@
 <?php
 namespace LuxeCommerce\Infrastructure;
 
+use LuxeCommerce\Admin\StorePortal;
+
 defined( 'ABSPATH' ) || exit;
 
 final class SiteDomains {
@@ -43,6 +45,16 @@ final class SiteDomains {
 			self::PANEL, self::PANEL . ':443' => self::PANEL,
 			default => '',
 		};
+	}
+
+	public static function is_store_host(): bool {
+		return ! defined( 'LUXE_SITE_DOMAINS' ) || ! LUXE_SITE_DOMAINS || is_multisite() || self::ADMIN === self::request_host();
+	}
+
+	public static function store_url( string $path ): string {
+		$url = home_url( $path );
+		return defined( 'LUXE_SITE_DOMAINS' ) && LUXE_SITE_DOMAINS && ! is_multisite()
+			? self::on_host( $url, self::ADMIN ) : $url;
 	}
 
 	private static function on_host( string $url, string $host ): string {
@@ -116,7 +128,7 @@ final class SiteDomains {
 		}
 
 		if ( self::ADMIN === $host && '/' === $path && is_front_page() ) {
-			self::redirect( admin_url( $query ? '?' . $query : '' ) );
+			self::redirect( StorePortal::url() );
 		}
 
 		if ( self::PANEL === $host && '/' === $path && is_front_page() && self::account_id() > 0 ) {
