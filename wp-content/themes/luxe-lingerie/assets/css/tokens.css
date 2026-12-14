@@ -1,0 +1,91 @@
+@font-face {
+	font-family: IRANSansX;
+	src: url("../fonts/IRANSansX/woff2/IRANSansX-Regular.woff2") format("woff2"),
+		url("../fonts/IRANSansX/woff/IRANSansX-Regular.woff") format("woff");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: IRANSansX;
+	src: url("../fonts/IRANSansX/woff2/IRANSansX-Bold.woff2") format("woff2"),
+		url("../fonts/IRANSansX/woff/IRANSansX-Bold.woff") format("woff");
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+	--luxe-canvas: #faf7f4;
+	--luxe-paper: #fffdfa;
+	--luxe-panel: #f1e7df;
+	--luxe-ink: #291824;
+	--luxe-muted: #68555e;
+	--luxe-line: #ded0d3;
+	--luxe-control-line: #87717c;
+	--luxe-primary: #632c46;
+	--luxe-primary-strong: #462034;
+	--luxe-on-primary: #fff8f6;
+	--luxe-focus: #7f3857;
+	--luxe-accent: #c5a477;
+	--luxe-danger: #902c43;
+	--luxe-success: #225d46;
+	--luxe-font: IRANSansX, system-ui, sans-serif;
+	--luxe-display: var(--luxe-font);
+	--luxe-title-size: clamp(2.25rem, 1.65rem + 3.35vw, 4.6rem);
+	--luxe-subtitle-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.3rem);
+	--luxe-space-1: .25rem;
+	--luxe-space-2: .5rem;
+	--luxe-space-3: .75rem;
+	--luxe-space-4: 1rem;
+	--luxe-space-5: 1.5rem;
+	--luxe-space-6: 2rem;
+	--luxe-space-7: clamp(2.5rem, 5vw, 4.5rem);
+	--luxe-gutter: clamp(1rem, 4vw, 4rem);
+	--luxe-container: 85rem;
+	--luxe-reading: 72ch;
+	--luxe-touch-size: 2.75rem;
+	--luxe-radius: 0;
+	--luxe-shadow: 0 .75rem 2.5rem #29182418;
+	--luxe-motion-fast: 160ms;
+	--luxe-motion-enter: 320ms;
+	--luxe-ease: cubic-bezier(.2, .65, .35, 1);
+}
+
+.luxe-palette-classic {
+	--luxe-canvas: #fbf6ed;
+	--luxe-panel: #e9dace;
+	--luxe-ink: #332420;
+	--luxe-primary: #541c2b;
+	--luxe-primary-strong: #37111b;
+	--luxe-focus: #75243d;
+}
+
+.luxe-palette-modern {
+	--luxe-canvas: #fcf7f0;
+	--luxe-panel: #ecded5;
+	--luxe-ink: #39272a;
+	--luxe-primary: #804653;
+	--luxe-primary-strong: #5e3540;
+	--luxe-focus: #804653;
+	--luxe-accent: #cf9da9;
+}
+
+.luxe-palette-dark {
+	--luxe-canvas: #faf1ea;
+	--luxe-panel: #e9c9b8;
+	--luxe-ink: #291824;
+	--luxe-muted: #5a444f;
+	--luxe-primary: #481a2d;
+	--luxe-primary-strong: #291824;
+	--luxe-focus: #75243d;
+	--luxe-accent: #b48a70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--luxe-motion-fast: 0ms;
+		--luxe-motion-enter: 0ms;
+	}
+}

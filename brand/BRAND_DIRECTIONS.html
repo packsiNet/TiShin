@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brand directions · Phase 1</title><style>
+@font-face {font-family:Vazirmatn;src:url("assets/Vazirmatn-Regular.ttf");font-weight:400;font-display:swap}
+@font-face {font-family:Vazirmatn;src:url("assets/Vazirmatn-Bold.ttf");font-weight:700;font-display:swap}
+@font-face {font-family:Naskh;src:url("assets/NotoNaskhArabic-Regular.ttf");font-weight:400;font-display:swap}
+@font-face {font-family:Kufi;src:url("assets/NotoKufiArabic-Regular.ttf");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#f8f5f0;color:#302520;font:16px/1.55 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.3em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+p,figure,h1,h2,h3{margin:0}
+img,.photo{display:block;width:100%;height:100%;object-fit:cover}
+header,.direction,footer{width:min(calc(100% - 64px),1260px);margin-inline:auto}
+header{padding-block:74px 58px}
+header h1{font:400 clamp(3rem,8vw,7.25rem)/.97 Georgia,serif;letter-spacing:-.055em;max-width:14ch;margin:.24em 0}
+header .intro{max-width:62ch;color:#5d504a}
+.eyebrow,figcaption{font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+header nav{display:flex;gap:.5rem 1.5rem;flex-wrap:wrap;margin-block-start:22px}
+header nav a{min-height:44px;display:inline-grid;align-items:center}
+.direction{padding-block:42px 68px;border-block-start:1px solid #ab9b90}
+.section-head{display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:1rem;margin-block-end:24px}
+.section-head h2{font:400 clamp(2.35rem,5vw,4.6rem)/1 Georgia,serif;letter-spacing:-.045em;margin-block-end:.2em}
+.section-head>p{max-width:32ch;justify-self:end}
+.section-head p,.app-caption,figcaption{color:#5d504a}
+.classic-luxury{--page:#FBF6ED;--primary:#541C2B;--ink:#332420;--accent:#C5A477;--panel:#E9DACE;--on-primary:#FBF6ED;--display:Naskh,Vazirmatn,sans-serif;--display-weight:400}
+.modern-feminine{--page:#FCF7F0;--primary:#804653;--ink:#39272A;--accent:#CF9DA9;--panel:#DCC8B5;--on-primary:#FCF7F0;--display:Vazirmatn,sans-serif;--display-weight:700}
+.dark-luxury{--page:#291824;--primary:#481A2D;--ink:#FAF1EA;--accent:#B48A70;--panel:#E9C9B8;--on-primary:#FAF1EA;--display:Kufi,Vazirmatn,sans-serif;--display-weight:400}
+.board-grid{display:grid;grid-template-columns:1.14fr 1fr;align-items:start;gap:clamp(14px,3.2vw,48px)}
+.photo-board img{aspect-ratio:1;height:auto}
+figcaption{margin-block-end:9px}
+.photo-board figcaption{margin-block:9px 0}
+.identity{background:var(--page);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.lockups{display:grid;grid-template-columns:1fr minmax(70px,24%);min-height:clamp(106px,16vw,190px)}
+.logo-lockup,.logo-small{display:flex;justify-content:center;align-items:center;gap:.35em}
+.logo-lockup{color:var(--on-primary);background:var(--primary);font:var(--display-weight) clamp(26px,4vw,56px)/1.35 var(--display)}
+.logo-small{background:var(--panel);color:var(--primary)}
+.logo-lockup svg,.logo-small svg,.store-brand svg,.sample-label svg,.story-copy svg{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo-small svg{width:clamp(31px,4vw,48px);height:auto}
+.identity-copy{padding:clamp(14px,2.3vw,30px)}
+.identity-copy h3{font-size:1.06rem}
+.identity-copy p{font-size:.83rem}
+.identity-copy .type-spec{margin-block-start:17px;border-block-start:1px solid color-mix(in srgb,var(--ink) 24%,transparent);padding-block-start:14px}
+.type-spec .type-line{font:var(--display-weight) clamp(20px,3vw,45px)/1.5 var(--display);margin-block-end:3px}
+.palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;padding:0 clamp(14px,2.3vw,30px) 24px;margin:0}
+.palette li{font-size:.65rem;min-width:0;line-height:1.35}
+.palette code{display:block;font-size:inherit}
+.chip{height:clamp(20px,3.2vw,48px);display:block;background:var(--chip);border:1px solid color-mix(in srgb,var(--ink) 27%,transparent);margin-block-end:4px}
+.home-studies{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(14px,3.2vw,48px);margin-block-start:36px}
+.store{font-family:Vazirmatn,sans-serif;color:var(--ink);background:var(--page);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.store-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:12px clamp(10px,2vw,26px)}
+.store-brand{display:flex;align-items:center;gap:4px;font:var(--display-weight) clamp(15px,1.5vw,25px)/1.45 var(--display);white-space:nowrap}
+.store-head>svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.store-nav,.category-band{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1.4rem;font-size:.74rem}
+.category-band{padding:10px;color:var(--primary);background:var(--panel)}
+.hero{display:grid;grid-template-columns:.92fr 1.08fr;min-height:340px}
+.hero-copy{grid-area:1/1;padding:clamp(15px,4vw,52px);align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero-photo{grid-area:1/2;position:relative;overflow:hidden}
+.hero-photo .photo{position:absolute;inset:0}
+.hero-title{font:var(--display-weight) clamp(25px,3.55vw,56px)/1.44 var(--display);margin-block:.17em;text-wrap:balance}
+.hero-detail,.overline-fa{font-size:clamp(.72rem,1.05vw,.95rem)}
+.hero-detail{margin-block-end:.8em}
+.cta{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;background:var(--primary);color:var(--on-primary);padding:.45rem .85rem;font-size:.78rem;white-space:nowrap}
+.cta:hover{text-decoration:underline}
+.modern-feminine .hero{grid-template-columns:1.1fr 1.9fr}
+.modern-feminine .hero-copy{background:var(--panel)}
+.modern-feminine .category-band{color:var(--ink)}
+.dark-luxury .hero{grid-template-columns:.95fr 1.55fr}
+.dark-luxury .hero-copy{background:var(--primary)}
+.dark-luxury .cta{background:var(--panel);color:var(--primary)}
+.dark-luxury .product-card{background:var(--panel);color:var(--page)}
+.modern-feminine .desktop .hero-title,.dark-luxury .desktop .hero-title{font-size:clamp(24px,3vw,44px)}
+.mobile .hero{display:flex;flex-direction:column;min-height:0}
+.mobile .hero-photo{aspect-ratio:1.25}
+.mobile .hero-copy{padding:12px 15px 15px}
+.mobile .hero-title{font-size:clamp(19px,1.95vw,27px)}
+.mobile .category-band{gap:.32rem .52rem;font-size:.65rem;padding:.45rem}
+.mobile .overline-fa{font-size:.67rem}
+.applications{display:grid;grid-template-columns:1fr 1fr .65fr;gap:clamp(14px,3.2vw,48px);margin-block-start:36px;align-items:start}
+.product-card{background:var(--page);color:var(--ink);font:700 .96rem/1.6 Vazirmatn,sans-serif}
+.product-image,.package-image{aspect-ratio:1.12;position:relative;overflow:hidden}
+.product-image .photo,.package-image .photo{position:absolute;inset:0}
+.product-info{padding:.75rem 1rem}
+.product-info p+p,.product-info span{font-weight:400;font-size:.8rem}
+.app-caption{font-size:.84rem;margin-block-start:.45rem}
+.sample-label{background:var(--page);color:var(--ink);font:var(--display-weight) clamp(15px,2vw,23px)/1.45 var(--display);padding:.28em .75em;position:absolute;inset-inline-end:6%;inset-block-end:6%;display:flex;align-items:center;gap:.35em;border:1px solid var(--accent)}
+.story{aspect-ratio:9/16;max-width:210px;background:var(--primary);color:var(--on-primary);display:grid;grid-template-rows:2fr 1.15fr;overflow:hidden}
+.story-photo{position:relative}
+.story-photo .photo{position:absolute;inset:0}
+.story-copy{display:grid;align-content:center;justify-items:center;text-align:center;padding:.55em;gap:.25rem;font:var(--display-weight) clamp(14px,1.7vw,22px)/1.5 var(--display)}
+.story-copy span{font:400 .66rem/1.4 Vazirmatn,sans-serif}
+footer{border-block-start:1px solid #ab9b90;padding-block:22px 45px;font-size:.86rem}
+@media(max-width:880px){
+  .home-studies{grid-template-columns:minmax(0,1fr) minmax(0,186px)}
+  .hero{min-height:270px}
+  .hero-copy{padding:18px}
+  .palette{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  header,.direction,footer{width:calc(100% - 32px)}
+  header{padding-block:46px 34px}
+  .section-head,.board-grid,.home-studies{grid-template-columns:1fr}
+  .section-head>p{justify-self:start;max-width:unset}
+  .palette{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .home-studies .mobile{width:min(100%,280px)}
+  .desktop .hero{min-height:212px}
+  .desktop .hero-copy{padding:10px}
+  .desktop .hero-detail,.desktop .overline-fa{display:none}
+  .direction .desktop .hero-title{font-size:clamp(16px,4.7vw,26px)}
+  .desktop .cta{padding-inline:.4rem;font-size:.68rem}
+  .store-nav,.category-band{gap:.4rem .65rem;font-size:.62rem}
+  .applications{grid-template-columns:1fr 1fr}
+}
+@media(max-width:360px){.palette{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head>
+<body>
+<header><p class="eyebrow">Persian intimates and sleepwear</p><h1>Three brand<br>directions</h1>
+<p class="intro">Phase 1 visual studies. The Persian wordmark reads «نام برند» (brand name). Garments, prices, and packaging are examples for review.</p>
+<nav aria-label="Brand directions"><a href="#classic-luxury">Classic Luxury</a><a href="#modern-feminine">Modern Feminine</a><a href="#dark-luxury">Dark Luxury</a></nav></header>
+<main><section class="direction classic-luxury" id="classic-luxury" aria-labelledby="classic-luxury-title">
+      <div class="section-head"><div><h2 id="classic-luxury-title">Classic Luxury</h2><p>Warm light, formal lettering, and quiet ornament.</p></div><p>An atelier identity built for giftable sleepwear and lace collections.</p></div>
+      <div class="board-grid">
+        <figure class="photo-board"><img src="assets/classic-luxury.png" width="1254" height="1254" alt="An editorial still life of burgundy sleepwear, an ivory and champagne drawer box, silk and lace details, and folded garments."><figcaption>Campaign · packaging · textile · catalog</figcaption></figure>
+        <div class="identity">
+          <div class="lockups" aria-label="Wordmark and standalone seal">
+            <div class="logo-lockup" lang="fa" dir="rtl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39V25a11 11 0 0 1 22 0v14M18 39V26a6 6 0 0 1 12 0v13M10 39h28"/><path d="M24 5v5m-2.5-2.5h5"/></svg><span>نام برند</span></div>
+            <div class="logo-small"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39V25a11 11 0 0 1 22 0v14M18 39V26a6 6 0 0 1 12 0v13M10 39h28"/><path d="M24 5v5m-2.5-2.5h5"/></svg></div>
+          </div>
+          <div class="identity-copy">
+            <div><h3>Arch seal</h3><p>Temporary wordmark and standalone seal</p></div>
+            <div class="type-spec"><p class="type-line" lang="fa" dir="rtl">ظرافت در جزئیات</p><p>Noto Naskh Arabic + Vazirmatn</p></div>
+          </div>
+          <ul class="palette" aria-label="Color palette"><li><span class="chip" style="--chip:#FBF6ED"></span><span>Ivory</span><code>#FBF6ED</code></li><li><span class="chip" style="--chip:#541C2B"></span><span>Burgundy</span><code>#541C2B</code></li><li><span class="chip" style="--chip:#332420"></span><span>Walnut ink</span><code>#332420</code></li><li><span class="chip" style="--chip:#C5A477"></span><span>Champagne</span><code>#C5A477</code></li><li><span class="chip" style="--chip:#E9DACE"></span><span>Parchment</span><code>#E9DACE</code></li></ul>
+        </div>
+      </div>
+      <div class="home-studies"><figure class="homepage desktop">
+      <figcaption>Desktop homepage study</figcaption>
+      <div class="store" lang="fa" dir="rtl">
+        <div class="store-head"><div class="store-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39V25a11 11 0 0 1 22 0v14M18 39V26a6 6 0 0 1 12 0v13M10 39h28"/><path d="M24 5v5m-2.5-2.5h5"/></svg><span>نام برند</span></div><div class="store-nav"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l2 12H5L7 8Zm2 1V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <div class="hero">
+          <div class="hero-photo"><svg class="photo" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Burgundy robe, warm window light, ivory satin, and burgundy lace."><image href="assets/classic-luxury.png" width="1254" height="1254"/></svg></div>
+          <div class="hero-copy">
+            <p class="overline-fa">لباس خواب و لباس زیر زنانه</p>
+            <p class="hero-title">ظرافت در جزئیات</p>
+            <p class="hero-detail">لباس خواب و لباس زیر زنانه با دوختی ظریف</p>
+            <a class="cta" href="#classic-luxury-product">مشاهده مجموعه</a>
+          </div>
+        </div>
+        <div class="category-band"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div>
+      </div>
+    </figure><figure class="homepage mobile">
+      <figcaption>Mobile homepage study</figcaption>
+      <div class="store" lang="fa" dir="rtl">
+        <div class="store-head"><div class="store-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39V25a11 11 0 0 1 22 0v14M18 39V26a6 6 0 0 1 12 0v13M10 39h28"/><path d="M24 5v5m-2.5-2.5h5"/></svg><span>نام برند</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l2 12H5L7 8Zm2 1V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <div class="hero">
+          <div class="hero-photo"><svg class="photo" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Burgundy robe, warm window light, ivory satin, and burgundy lace."><image href="assets/classic-luxury.png" width="1254" height="1254"/></svg></div>
+          <div class="hero-copy">
+            <p class="overline-fa">لباس خواب و لباس زیر زنانه</p>
+            <p class="hero-title">ظرافت در جزئیات</p>
+            
+            <a class="cta" href="#classic-luxury-product">مشاهده مجموعه</a>
+          </div>
+        </div>
+        <div class="category-band"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div>
+      </div>
+    </figure></div>
+      <div class="applications">
+        <figure class="application product" id="classic-luxury-product"><figcaption>Product card</figcaption>
+          <article class="product-card" lang="fa" dir="rtl"><div class="product-image"><svg class="photo" viewBox="627 627 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ست لباس خواب ساتن"><image href="assets/classic-luxury.png" width="1254" height="1254"/></svg></div>
+          <div class="product-info"><p>ست لباس خواب ساتن</p><p>۱٬۲۵۰٬۰۰۰ تومان <span> · نمونه</span></p></div></article>
+        </figure>
+        <figure class="application"><figcaption>Packaging and label</figcaption>
+          <div class="package-image"><svg class="photo" viewBox="627 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Burgundy drawer box, ivory wrap, champagne edge."><image href="assets/classic-luxury.png" width="1254" height="1254"/></svg>
+            <span class="sample-label" lang="fa" dir="rtl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39V25a11 11 0 0 1 22 0v14M18 39V26a6 6 0 0 1 12 0v13M10 39h28"/><path d="M24 5v5m-2.5-2.5h5"/></svg><span>نام برند</span></span>
+          </div><p class="app-caption">Burgundy drawer box, ivory wrap, champagne edge.</p>
+        </figure>
+        <figure class="application"><figcaption>Vertical campaign story</figcaption>
+          <div class="story" lang="fa" dir="rtl">
+            <div class="story-photo"><svg class="photo" viewBox="0 627 627 627" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/classic-luxury.png" width="1254" height="1254"/></svg></div>
+            <div class="story-copy"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39V25a11 11 0 0 1 22 0v14M18 39V26a6 6 0 0 1 12 0v13M10 39h28"/><path d="M24 5v5m-2.5-2.5h5"/></svg><p>جزئیات مجموعه</p><span>مشاهده مجموعه</span></div>
+          </div>
+        </figure>
+      </div>
+    </section><section class="direction modern-feminine" id="modern-feminine" aria-labelledby="modern-feminine-title">
+      <div class="section-head"><div><h2 id="modern-feminine-title">Modern Feminine</h2><p>Soft daylight, tactile fabrics, and clear typography.</p></div><p>An everyday luxury identity for sleepwear, loungewear, and soft essentials.</p></div>
+      <div class="board-grid">
+        <figure class="photo-board"><img src="assets/modern-feminine.png" width="1254" height="1254" alt="An editorial still life of dusty rose pajamas, an oatmeal mailer with rose wrap, ribbed fabric, and a cream bralette."><figcaption>Campaign · packaging · textile · catalog</figcaption></figure>
+        <div class="identity">
+          <div class="lockups" aria-label="Wordmark and standalone seal">
+            <div class="logo-lockup" lang="fa" dir="rtl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 13c10 0 12 7 12 12v12c-8 0-14-5-14-13v-9a2 2 0 0 1 2-2Z"/><path d="M36 13c-10 0-12 7-12 12v12c8 0 14-5 14-13v-9a2 2 0 0 0-2-2Z"/></svg><span>نام برند</span></div>
+            <div class="logo-small"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 13c10 0 12 7 12 12v12c-8 0-14-5-14-13v-9a2 2 0 0 1 2-2Z"/><path d="M36 13c-10 0-12 7-12 12v12c8 0 14-5 14-13v-9a2 2 0 0 0-2-2Z"/></svg></div>
+          </div>
+          <div class="identity-copy">
+            <div><h3>Fold mark</h3><p>Temporary wordmark and standalone seal</p></div>
+            <div class="type-spec"><p class="type-line" lang="fa" dir="rtl">راحتی، هر روز</p><p>Vazirmatn Bold + Regular</p></div>
+          </div>
+          <ul class="palette" aria-label="Color palette"><li><span class="chip" style="--chip:#FCF7F0"></span><span>Cream</span><code>#FCF7F0</code></li><li><span class="chip" style="--chip:#804653"></span><span>Rosewood</span><code>#804653</code></li><li><span class="chip" style="--chip:#39272A"></span><span>Cocoa ink</span><code>#39272A</code></li><li><span class="chip" style="--chip:#CF9DA9"></span><span>Dusty rose</span><code>#CF9DA9</code></li><li><span class="chip" style="--chip:#DCC8B5"></span><span>Oat</span><code>#DCC8B5</code></li></ul>
+        </div>
+      </div>
+      <div class="home-studies"><figure class="homepage desktop">
+      <figcaption>Desktop homepage study</figcaption>
+      <div class="store" lang="fa" dir="rtl">
+        <div class="store-head"><div class="store-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 13c10 0 12 7 12 12v12c-8 0-14-5-14-13v-9a2 2 0 0 1 2-2Z"/><path d="M36 13c-10 0-12 7-12 12v12c8 0 14-5 14-13v-9a2 2 0 0 0-2-2Z"/></svg><span>نام برند</span></div><div class="store-nav"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a2 2 0 0 1 2 2l1 9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-9a2 2 0 0 1 2-2Zm2 1V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <div class="hero">
+          <div class="hero-photo"><svg class="photo" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dusty-rose pajama separates and cream textiles in soft daylight."><image href="assets/modern-feminine.png" width="1254" height="1254"/></svg></div>
+          <div class="hero-copy">
+            <p class="overline-fa">لباس خواب و لباس زیر زنانه</p>
+            <p class="hero-title">راحتی، هر روز</p>
+            <p class="hero-detail">لباس‌های نرم برای خانه و ساعت‌های استراحت</p>
+            <a class="cta" href="#modern-feminine-product">مشاهده مجموعه</a>
+          </div>
+        </div>
+        <div class="category-band"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div>
+      </div>
+    </figure><figure class="homepage mobile">
+      <figcaption>Mobile homepage study</figcaption>
+      <div class="store" lang="fa" dir="rtl">
+        <div class="store-head"><div class="store-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 13c10 0 12 7 12 12v12c-8 0-14-5-14-13v-9a2 2 0 0 1 2-2Z"/><path d="M36 13c-10 0-12 7-12 12v12c8 0 14-5 14-13v-9a2 2 0 0 0-2-2Z"/></svg><span>نام برند</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a2 2 0 0 1 2 2l1 9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-9a2 2 0 0 1 2-2Zm2 1V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <div class="hero">
+          <div class="hero-photo"><svg class="photo" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dusty-rose pajama separates and cream textiles in soft daylight."><image href="assets/modern-feminine.png" width="1254" height="1254"/></svg></div>
+          <div class="hero-copy">
+            <p class="overline-fa">لباس خواب و لباس زیر زنانه</p>
+            <p class="hero-title">راحتی، هر روز</p>
+            
+            <a class="cta" href="#modern-feminine-product">مشاهده مجموعه</a>
+          </div>
+        </div>
+        <div class="category-band"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div>
+      </div>
+    </figure></div>
+      <div class="applications">
+        <figure class="application product" id="modern-feminine-product"><figcaption>Product card</figcaption>
+          <article class="product-card" lang="fa" dir="rtl"><div class="product-image"><svg class="photo" viewBox="627 627 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ست راحتی یقه‌دار"><image href="assets/modern-feminine.png" width="1254" height="1254"/></svg></div>
+          <div class="product-info"><p>ست راحتی یقه‌دار</p><p>۱٬۲۵۰٬۰۰۰ تومان <span> · نمونه</span></p></div></article>
+        </figure>
+        <figure class="application"><figcaption>Packaging and label</figcaption>
+          <div class="package-image"><svg class="photo" viewBox="627 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Oat mailer, rose paper band, translucent wrap."><image href="assets/modern-feminine.png" width="1254" height="1254"/></svg>
+            <span class="sample-label" lang="fa" dir="rtl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 13c10 0 12 7 12 12v12c-8 0-14-5-14-13v-9a2 2 0 0 1 2-2Z"/><path d="M36 13c-10 0-12 7-12 12v12c8 0 14-5 14-13v-9a2 2 0 0 0-2-2Z"/></svg><span>نام برند</span></span>
+          </div><p class="app-caption">Oat mailer, rose paper band, translucent wrap.</p>
+        </figure>
+        <figure class="application"><figcaption>Vertical campaign story</figcaption>
+          <div class="story" lang="fa" dir="rtl">
+            <div class="story-photo"><svg class="photo" viewBox="0 627 627 627" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/modern-feminine.png" width="1254" height="1254"/></svg></div>
+            <div class="story-copy"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 13c10 0 12 7 12 12v12c-8 0-14-5-14-13v-9a2 2 0 0 1 2-2Z"/><path d="M36 13c-10 0-12 7-12 12v12c8 0 14-5 14-13v-9a2 2 0 0 0-2-2Z"/></svg><p>برای ساعت‌های آرام</p><span>مشاهده مجموعه</span></div>
+          </div>
+        </figure>
+      </div>
+    </section><section class="direction dark-luxury" id="dark-luxury" aria-labelledby="dark-luxury-title">
+      <div class="section-head"><div><h2 id="dark-luxury-title">Dark Luxury</h2><p>Deep color, directional light, and crisp geometry.</p></div><p>A dramatic collection identity with a light, legible shopping surface.</p></div>
+      <div class="board-grid">
+        <figure class="photo-board"><img src="assets/dark-luxury.png" width="1254" height="1254" alt="An editorial still life of black-cherry sleepwear, a plum presentation box, plum lace and satin, and garments on warm nude."><figcaption>Campaign · packaging · textile · catalog</figcaption></figure>
+        <div class="identity">
+          <div class="lockups" aria-label="Wordmark and standalone seal">
+            <div class="logo-lockup" lang="fa" dir="rtl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 36 14-24 14 24H10Z"/><path d="m17 36 7-12 7 12m-7 0v6"/></svg><span>نام برند</span></div>
+            <div class="logo-small"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 36 14-24 14 24H10Z"/><path d="m17 36 7-12 7 12m-7 0v6"/></svg></div>
+          </div>
+          <div class="identity-copy">
+            <div><h3>Pleat mark</h3><p>Temporary wordmark and standalone seal</p></div>
+            <div class="type-spec"><p class="type-line" lang="fa" dir="rtl">وقتی شب آغاز می‌شود</p><p>Noto Kufi Arabic + Vazirmatn</p></div>
+          </div>
+          <ul class="palette" aria-label="Color palette"><li><span class="chip" style="--chip:#291824"></span><span>Deep plum</span><code>#291824</code></li><li><span class="chip" style="--chip:#481A2D"></span><span>Black cherry</span><code>#481A2D</code></li><li><span class="chip" style="--chip:#FAF1EA"></span><span>Ivory</span><code>#FAF1EA</code></li><li><span class="chip" style="--chip:#B48A70"></span><span>Smoked copper</span><code>#B48A70</code></li><li><span class="chip" style="--chip:#E9C9B8"></span><span>Warm nude</span><code>#E9C9B8</code></li></ul>
+        </div>
+      </div>
+      <div class="home-studies"><figure class="homepage desktop">
+      <figcaption>Desktop homepage study</figcaption>
+      <div class="store" lang="fa" dir="rtl">
+        <div class="store-head"><div class="store-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 36 14-24 14 24H10Z"/><path d="m17 36 7-12 7 12m-7 0v6"/></svg><span>نام برند</span></div><div class="store-nav"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l3 12H4L7 8Zm2 0V4h6v4"/></svg></div>
+        <div class="hero">
+          <div class="hero-photo"><svg class="photo" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Black-cherry satin, a plum chair, and lace styled in directional light."><image href="assets/dark-luxury.png" width="1254" height="1254"/></svg></div>
+          <div class="hero-copy">
+            <p class="overline-fa">لباس خواب و لباس زیر زنانه</p>
+            <p class="hero-title">وقتی شب آغاز می‌شود</p>
+            <p class="hero-detail">مجموعه‌ای از لباس خواب و لباس زیر زنانه</p>
+            <a class="cta" href="#dark-luxury-product">مشاهده مجموعه</a>
+          </div>
+        </div>
+        <div class="category-band"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div>
+      </div>
+    </figure><figure class="homepage mobile">
+      <figcaption>Mobile homepage study</figcaption>
+      <div class="store" lang="fa" dir="rtl">
+        <div class="store-head"><div class="store-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 36 14-24 14 24H10Z"/><path d="m17 36 7-12 7 12m-7 0v6"/></svg><span>نام برند</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l3 12H4L7 8Zm2 0V4h6v4"/></svg></div>
+        <div class="hero">
+          <div class="hero-photo"><svg class="photo" viewBox="0 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Black-cherry satin, a plum chair, and lace styled in directional light."><image href="assets/dark-luxury.png" width="1254" height="1254"/></svg></div>
+          <div class="hero-copy">
+            <p class="overline-fa">لباس خواب و لباس زیر زنانه</p>
+            <p class="hero-title">وقتی شب آغاز می‌شود</p>
+            
+            <a class="cta" href="#dark-luxury-product">مشاهده مجموعه</a>
+          </div>
+        </div>
+        <div class="category-band"><span>لباس خواب</span><span>لباس زیر</span><span>مجموعه‌ها</span></div>
+      </div>
+    </figure></div>
+      <div class="applications">
+        <figure class="application product" id="dark-luxury-product"><figcaption>Product card</figcaption>
+          <article class="product-card" lang="fa" dir="rtl"><div class="product-image"><svg class="photo" viewBox="627 627 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ست لباس زیر توری"><image href="assets/dark-luxury.png" width="1254" height="1254"/></svg></div>
+          <div class="product-info"><p>ست لباس زیر توری</p><p>۱٬۲۵۰٬۰۰۰ تومان <span> · نمونه</span></p></div></article>
+        </figure>
+        <figure class="application"><figcaption>Packaging and label</figcaption>
+          <div class="package-image"><svg class="photo" viewBox="627 0 627 627" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plum presentation box, tonal tissue, nude care card."><image href="assets/dark-luxury.png" width="1254" height="1254"/></svg>
+            <span class="sample-label" lang="fa" dir="rtl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 36 14-24 14 24H10Z"/><path d="m17 36 7-12 7 12m-7 0v6"/></svg><span>نام برند</span></span>
+          </div><p class="app-caption">Plum presentation box, tonal tissue, nude care card.</p>
+        </figure>
+        <figure class="application"><figcaption>Vertical campaign story</figcaption>
+          <div class="story" lang="fa" dir="rtl">
+            <div class="story-photo"><svg class="photo" viewBox="0 627 627 627" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/dark-luxury.png" width="1254" height="1254"/></svg></div>
+            <div class="story-copy"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 36 14-24 14 24H10Z"/><path d="m17 36 7-12 7 12m-7 0v6"/></svg><p>از مجموعه شب</p><span>مشاهده مجموعه</span></div>
+          </div>
+        </figure>
+      </div>
+    </section></main>
+<footer><a href="../BRAND_IDENTITY.md">Brand strategy and production notes</a></footer>
+</body>
+</html>

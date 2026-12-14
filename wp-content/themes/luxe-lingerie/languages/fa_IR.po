@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luxe-lingerie 0.3.0\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Primary navigation"
+msgstr "ناوبری اصلی"
+
+msgid "Footer navigation"
+msgstr "ناوبری پابرگ"
+
+msgid "Storefront"
+msgstr "فروشگاه"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Shop"
+msgstr "فروشگاه"
+
+msgid "Skip to content"
+msgstr "پرش به محتوا"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Search"
+msgstr "جست‌وجو"
+
+msgid "My account"
+msgstr "حساب کاربری"
+
+msgid "Cart"
+msgstr "سبد خرید"
+
+msgid "Privacy policy"
+msgstr "حریم خصوصی"
+
+msgid "Read more"
+msgstr "ادامه مطلب"
+
+msgid "No results found."
+msgstr "نتیجه‌ای پیدا نشد."
+
+msgid "Search the site"
+msgstr "جست‌وجو در سایت"
+
+msgid "Explore the shop"
+msgstr "مشاهده فروشگاه"
+
+msgid "Search results for “%s”"
+msgstr "نتایج جست‌وجو برای «%s»"
+
+msgid "Journal"
+msgstr "مجله"
+
+msgid "Page not found"
+msgstr "صفحه پیدا نشد"
+
+msgid "Back to home"
+msgstr "بازگشت به خانه"
+
+msgid "Comments"
+msgstr "دیدگاه‌ها"
+
+msgid "Watch the film"
+msgstr "تماشای فیلم"
+
+msgid "Pause background video"
+msgstr "توقف ویدیوی پس‌زمینه"
+
+msgid "Campaigns"
+msgstr "کمپین‌ها"
+
+msgid "Choose a campaign"
+msgstr "انتخاب کمپین"
+
+msgid "Shop by category"
+msgstr "خرید بر اساس دسته‌بندی"
+
+msgid "View the shop"
+msgstr "همه محصولات"
+
+msgid "Sale"
+msgstr "تخفیف"
+
+msgid "Rated %s out of 5"
+msgstr "امتیاز %s از ۵"
+
+msgid "Customer reviews"
+msgstr "دیدگاه مشتریان"
+
+msgid "From the brand gallery"
+msgstr "از گالری برند"
+
+msgid "Follow the brand"
+msgstr "دنبال کردن برند"
+
+msgid "The newsletter"
+msgstr "خبرنامه"
+
+msgid "Subscribe to the newsletter"
+msgstr "عضویت در خبرنامه"
+
+msgid "New arrivals"
+msgstr "تازه‌رسیده‌ها"
+
+msgid "Bestsellers"
+msgstr "پرفروش‌ها"
+
+msgid "Product highlights"
+msgstr "محصولات منتخب"
+
+msgid "Campaign film"
+msgstr "فیلم کمپین"
+
+msgid "Close film"
+msgstr "بستن فیلم"
+
+msgid "Collections"
+msgstr "مجموعه‌ها"

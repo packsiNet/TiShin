@@ -1,0 +1,238 @@
+body.luxe.single-product {
+	--luxe-container: 90rem;
+	--product-glass: #fff6ef;
+	--product-detail-glass: #fff5ee;
+	--product-radius: clamp(1.15rem, 2.25vw, 2rem);
+	--product-reflection: inset 0 1px 0 #fff, 0 18px 44px -30px #6c33286e;
+	--glass-fill: var(--product-glass);
+}
+
+@media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+	@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		body.luxe.single-product {
+			--product-glass: linear-gradient(145deg, #fffbf5b5, #fff7ee5c 68%, #fff6ee8c);
+			--product-detail-glass: linear-gradient(145deg, #fffbf2e8, #fff1e6ba);
+		}
+	}
+}
+
+.luxe-store--product {
+	padding-block: clamp(1.1rem, 2.6vw, 2.6rem) clamp(2.75rem, 5vw, 5.25rem);
+}
+
+.luxe .luxe-store--product .woocommerce-breadcrumb {
+	margin-block: 0 clamp(.9rem, 1.7vw, 1.45rem);
+	color: #6e5148;
+	font-size: .83rem;
+}
+.luxe .luxe-store--product .woocommerce-breadcrumb a { color: inherit; }
+.luxe-store--product > .product {
+	display: grid;
+	grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+	align-items: start;
+	gap: clamp(.85rem, 2vw, 1.75rem);
+}
+.luxe-store--product > .product > * { grid-column: 1 / -1; min-inline-size: 0; }
+.luxe-store--product > .product::before,
+.luxe-store--product > .product::after { display: none; }
+.luxe .luxe-store--product > .product > .woocommerce-product-gallery {
+	grid-area: 1 / 1;
+	float: none;
+	inline-size: 100%;
+	margin: 0;
+	padding: clamp(.45rem, 1.3vw, 1rem);
+	background: var(--product-glass);
+	border: var(--glass-rim);
+	border-radius: var(--product-radius);
+	box-shadow: var(--product-reflection);
+}
+.luxe-store--product .woocommerce-product-gallery .flex-viewport,
+.luxe-store--product .woocommerce-product-gallery__image,
+.luxe-store--product .woocommerce-product-gallery__image--placeholder {
+	border-radius: calc(var(--product-radius) - .4rem);
+	overflow: hidden;
+	background: #f1e5dc;
+}
+.luxe .luxe-store--product > .product > .woocommerce-product-gallery .woocommerce-product-gallery__trigger {
+	inset-block: .95rem auto;
+	inset-inline: auto .95rem;
+	inline-size: var(--luxe-touch-size);
+	block-size: var(--luxe-touch-size);
+	background: #fff9f3;
+	color: var(--luxe-shell-ink);
+}
+.luxe .luxe-store--product > .product > .woocommerce-product-gallery .woocommerce-product-gallery__trigger::before { inset: 13px auto auto 13px; }
+.luxe .luxe-store--product > .product > .woocommerce-product-gallery .woocommerce-product-gallery__trigger::after { inset: 23px auto auto 25px; }
+.luxe .luxe-store--product .woocommerce-product-gallery .flex-control-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .45rem;
+	padding-block-start: .65rem;
+}
+.luxe .luxe-store--product .woocommerce-product-gallery .flex-control-thumbs li {
+	float: none;
+	inline-size: clamp(3.25rem, 8vw, 5.5rem);
+}
+.luxe .luxe-store--product .woocommerce-product-gallery .flex-control-thumbs img {
+	aspect-ratio: 1;
+	object-fit: cover;
+	border-radius: .72rem;
+	border-color: #fff;
+	opacity: .72;
+}
+.luxe .luxe-store--product .woocommerce-product-gallery .flex-control-thumbs :is(.flex-active, img:hover) {
+	border-color: var(--luxe-wordmark);
+	opacity: 1;
+}
+.luxe .luxe-store--product > .product > .onsale {
+	inset: auto;
+	inset-block-start: 1.15rem;
+	inset-inline-start: 1.15rem;
+	margin: 0;
+	padding: .25rem .75rem;
+	border: var(--glass-rim);
+	border-radius: 999px;
+	background: #fff3eb;
+	color: var(--luxe-shell-ink);
+}
+
+.luxe .luxe-store--product > div.product > .summary {
+	grid-area: 1 / 2;
+	float: none;
+	inline-size: 100%;
+	margin: 0;
+	padding: clamp(1.05rem, 3vw, 2.55rem);
+	border-radius: var(--product-radius);
+	background: var(--product-detail-glass);
+	box-shadow: var(--product-reflection);
+	-webkit-backdrop-filter: var(--glass-blur);
+	backdrop-filter: var(--glass-blur);
+}
+.luxe .luxe-store--product div.product .product_title {
+	margin-block: 0 .7rem;
+	font-size: clamp(1.65rem, 3.3vw, 3.2rem);
+	font-weight: 700;
+	line-height: 1.34;
+}
+.luxe .luxe-store--product div.product .summary .price {
+	color: var(--luxe-primary-strong);
+	font-size: clamp(1.03rem, 1.85vw, 1.45rem);
+	font-weight: 700;
+}
+.luxe-store--product .summary .woocommerce-product-details__short-description {
+	color: #624740;
+	line-height: 1.85;
+}
+.luxe-store--product .summary .product_meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .45rem 1rem;
+	padding-block-start: .85rem;
+	border-block-start: 1px solid #ab7c6a4d;
+	font-size: .8rem;
+	color: #6e5148;
+}
+
+.luxe .luxe-store--product .luxe-size-guide {
+	max-inline-size: none;
+	margin-block: .75rem;
+	padding: .1rem .7rem;
+	border: var(--glass-rim);
+	border-radius: .85rem;
+	background: #fff8;
+}
+.luxe .luxe-store--product .luxe-size-guide > summary { padding-inline: .25rem; }
+.luxe .luxe-store--product .luxe-product-save { text-underline-offset: .28em; }
+
+.luxe .luxe-store--product div.product form.cart {
+	margin-block: .85rem 1.15rem;
+}
+.luxe .luxe-store--product div.product form.cart:not(.variations_form, .grouped_form),
+.luxe-store--product .woocommerce-variation-add-to-cart {
+	display: flex;
+	align-items: stretch;
+	flex-wrap: wrap;
+	gap: .55rem;
+}
+.luxe .luxe-store--product div.product form.cart .quantity {
+	float: none;
+	margin: 0;
+}
+.luxe .luxe-store--product .quantity .qty {
+	inline-size: 4.6rem;
+	min-block-size: var(--luxe-touch-size);
+	background: #fff9;
+	border-color: #a56b6080;
+	border-radius: .85rem;
+}
+.luxe .luxe-store--product div.product .single_add_to_cart_button {
+	flex: 1 1 12rem;
+	float: none;
+	min-block-size: 3rem;
+	padding-inline: 1.1rem;
+	border: 1px solid #fff8;
+	border-radius: 999px;
+	background: var(--luxe-coral);
+	color: #391c17;
+	font-weight: 700;
+}
+.luxe .luxe-store--product div.product .single_add_to_cart_button:not(.disabled, :disabled):hover {
+	background: #ffc1a9;
+	color: #391c17;
+}
+.luxe .luxe-store--product div.product .single_add_to_cart_button:is(.disabled, :disabled) {
+	background: #eacfc3;
+	color: #654741;
+	cursor: not-allowed;
+}
+.luxe-store--product .woocommerce-variation > :not(:empty) { margin-block: .45rem; }
+.luxe .luxe-store--product div.product p.stock.in-stock { color: #315948; }
+.luxe .luxe-store--product div.product p.stock.out-of-stock { color: #8d394d; }
+.luxe .luxe-store--product .reset_variations {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--luxe-touch-size);
+	color: #824230;
+	font-weight: 700;
+}
+
+.luxe .luxe-store--product > .product > :is(.woocommerce-tabs, .related, .upsells, .luxe-recent) {
+	margin: 0;
+	padding: clamp(1rem, 2.8vw, 2.4rem);
+	border: var(--glass-rim);
+	border-radius: var(--product-radius);
+	background: var(--product-glass);
+	box-shadow: var(--product-reflection);
+}
+.luxe .luxe-store--product div.product .woocommerce-tabs ul.tabs {
+	margin-block-end: 1rem;
+	overflow: visible;
+}
+.luxe .luxe-store--product div.product .woocommerce-tabs ul.tabs::before { border-color: #ab7c6a4d; }
+.luxe .luxe-store--product div.product .woocommerce-tabs ul.tabs li {
+	padding: 0;
+	border-radius: .72rem;
+	background: #ffffff70;
+	border-color: #a56b6050;
+}
+.luxe .luxe-store--product div.product .woocommerce-tabs ul.tabs li.active {
+	background: #ffe3d7;
+	border-color: #a34633;
+}
+.luxe .luxe-store--product div.product .woocommerce-tabs ul.tabs li a {
+	display: flex;
+	align-items: center;
+	min-block-size: var(--luxe-touch-size);
+	padding-inline: .75rem;
+	color: #442c27;
+}
+.luxe .luxe-store--product div.product .woocommerce-tabs .panel,
+.luxe .luxe-store--product div.product :is(.related, .upsells) ul.products { margin-block-end: 0; }
+.luxe-store--product .luxe-mini-card { border-color: #ab7c6a4d; }
+.luxe-store--product .luxe-mini-card img { border-radius: .65rem; }
+
+@media (max-width: 767px) {
+	.luxe-store--product > .product { grid-template-columns: minmax(0, 1fr); }
+	.luxe .luxe-store--product > div.product > :is(.woocommerce-product-gallery, .summary) { grid-area: auto / 1; }
+	.luxe .luxe-store--product > .product > .woocommerce-product-gallery .woocommerce-product-gallery__trigger { inset-block-start: .7rem; inset-inline-end: .7rem; }
+}

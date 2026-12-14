@@ -1,0 +1,15 @@
+.editor-styles-wrapper {
+	background-color: var(--luxe-canvas);
+	color: var(--luxe-ink);
+	font-family: var(--luxe-font);
+	line-height: 1.75;
+}
+
+.editor-styles-wrapper :where(h1, h2, h3) {
+	font-family: var(--luxe-display);
+	line-height: 1.35;
+}
+
+.editor-styles-wrapper :is(pre, code, kbd, samp) {
+	font-family: var(--luxe-font);
+}

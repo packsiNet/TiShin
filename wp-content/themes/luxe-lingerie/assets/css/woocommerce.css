@@ -1,0 +1,39 @@
+.luxe .woocommerce-breadcrumb { color: var(--luxe-muted); }
+.luxe .woocommerce-breadcrumb a { color: var(--luxe-ink); }
+.luxe .woocommerce-products-header__title,
+.luxe .product_title { font-family: var(--luxe-display); font-weight: 400; line-height: 1.25; }
+.luxe .woocommerce-loop-product__title { color: var(--luxe-ink); }
+.luxe :where(.woocommerce, .luxe-store) :where(.price, .woocommerce-Price-amount) { color: var(--luxe-primary); }
+.luxe :where(.woocommerce, .luxe-store) :where(.price, .woocommerce-Price-amount, .sku) {
+	unicode-bidi: isolate;
+}
+
+.luxe .woocommerce a.button,
+.luxe.woocommerce a.button,
+.luxe .woocommerce button.button,
+.luxe.woocommerce button.button,
+.luxe .woocommerce input.button {
+	min-block-size: var(--luxe-touch-size);
+	border-radius: var(--luxe-radius);
+	background: var(--luxe-primary);
+	color: var(--luxe-on-primary);
+	padding: var(--luxe-space-2) var(--luxe-space-4);
+	line-height: 1.5;
+	white-space: normal;
+}
+
+.luxe .woocommerce a.button:not(.disabled):hover,
+.luxe.woocommerce a.button:not(.disabled):hover,
+.luxe .woocommerce button.button:not(:disabled):hover,
+.luxe.woocommerce button.button:not(:disabled):hover,
+.luxe .woocommerce input.button:not(:disabled):hover {
+	background: var(--luxe-primary-strong);
+	color: var(--luxe-on-primary);
+}
+
+.luxe .woocommerce .woocommerce-info { border-block-start-color: var(--luxe-primary); }
+.luxe .woocommerce .woocommerce-message { border-block-start-color: var(--luxe-success); }
+.luxe .woocommerce .woocommerce-error { border-block-start-color: var(--luxe-danger); }
+.luxe .woocommerce table.shop_table { border-radius: var(--luxe-radius); }
+
+.luxe.woocommerce-page .luxe-prose { max-inline-size: none; }

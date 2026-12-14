@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luxe-commerce-core 0.3.0\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Store identity"
+msgstr "هویت فروشگاه"
+
+msgid "Storefront presentation"
+msgstr "نمای فروشگاه"
+
+msgid "Display name"
+msgstr "نام نمایشی"
+
+msgid "Logo"
+msgstr "نشان"
+
+msgid "Color palette"
+msgstr "پالت رنگ"
+
+msgid "Announcement"
+msgstr "اطلاعیه"
+
+msgid "Announcement link"
+msgstr "پیوند اطلاعیه"
+
+msgid "Footer note"
+msgstr "یادداشت پابرگ"
+
+msgid "Foundation"
+msgstr "پالت پایه"
+
+msgid "Classic Luxury"
+msgstr "لوکس کلاسیک"
+
+msgid "Modern Feminine"
+msgstr "زنانه مدرن"
+
+msgid "Dark Luxury"
+msgstr "لوکس تیره"
+
+msgid "Choose a store logo"
+msgstr "انتخاب نشان فروشگاه"
+
+msgid "Use this image"
+msgstr "استفاده از این تصویر"
+
+msgid "Choose image"
+msgstr "انتخاب تصویر"
+
+msgid "Clear image"
+msgstr "پاک کردن تصویر"
+
+msgid "Campaigns"
+msgstr "کمپین‌ها"
+
+msgid "Campaign"
+msgstr "کمپین"
+
+msgid "Add campaign"
+msgstr "افزودن کمپین"
+
+msgid "Edit campaign"
+msgstr "ویرایش کمپین"
+
+msgid "Hero slide"
+msgstr "اسلاید آغازین"
+
+msgid "Featured collection banner"
+msgstr "بنر مجموعه منتخب"
+
+msgid "Editorial film and banner"
+msgstr "فیلم و بنر تصویری"
+
+msgid "Brand story"
+msgstr "داستان برند"
+
+msgid "Seasonal campaign"
+msgstr "کمپین فصلی"
+
+msgid "Homepage layout"
+msgstr "چیدمان صفحه نخست"
+
+msgid "Campaign settings"
+msgstr "تنظیمات کمپین"
+
+msgid "Category IDs in display order"
+msgstr "شناسه دسته‌ها به ترتیب نمایش"
+
+msgid "Highlighted product IDs"
+msgstr "شناسه محصولات منتخب"
+
+msgid "Social gallery image IDs"
+msgstr "شناسه تصاویر گالری"
+
+msgid "Social profile URL"
+msgstr "نشانی صفحه اجتماعی"
+
+msgid "Hosted newsletter signup URL"
+msgstr "نشانی ثبت‌نام در خبرنامه"
+
+msgid "Newsletter description"
+msgstr "متن معرفی خبرنامه"
+
+msgid "Enable the editorial homepage"
+msgstr "فعال کردن صفحه نخست فروشگاهی"
+
+msgid "Separate IDs with commas. Leave optional fields blank to hide or use the documented automatic content."
+msgstr "شناسه‌ها را با ویرگول جدا کنید. فیلدهای اختیاری را برای پنهان کردن بخش یا نمایش محتوای خودکار خالی بگذارید."
+
+msgid "Campaign label"
+msgstr "برچسب کمپین"
+
+msgid "Description"
+msgstr "توضیحات"
+
+msgid "Link label"
+msgstr "متن پیوند"
+
+msgid "Link URL"
+msgstr "نشانی پیوند"
+
+msgid "Start date and time"
+msgstr "تاریخ و زمان شروع"
+
+msgid "End date and time"
+msgstr "تاریخ و زمان پایان"
+
+msgid "Desktop image or video poster"
+msgstr "تصویر دسکتاپ یا پوستر ویدیو"
+
+msgid "Mobile image or poster"
+msgstr "تصویر یا پوستر موبایل"
+
+msgid "Campaign video (MP4 or WebM)"
+msgstr "ویدیوی کمپین (MP4 یا WebM)"
+
+msgid "Placement"
+msgstr "جایگاه نمایش"
+
+msgid "Choose from Media Library"
+msgstr "انتخاب از کتابخانه رسانه"
+
+msgid "Only published campaigns appear. Schedules use the site time zone. Lower page order appears first. Use an image poster for a video, and provide mobile artwork for tighter crops."
+msgstr "فقط کمپین‌های منتشرشده نمایش داده می‌شوند. زمان‌بندی بر اساس منطقه زمانی سایت است. ترتیب کمتر زودتر نمایش داده می‌شود. برای ویدیو پوستر و برای موبایل تصویر جداگانه انتخاب کنید."
+
+msgid "This campaign is hidden until its schedule is valid."
+msgstr "این کمپین تا زمان اصلاح بازهٔ زمانی پنهان است."

@@ -1,0 +1,9 @@
+.luxe-operations { max-width: 74rem; }
+.luxe-operations nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.luxe-ops-metrics, .luxe-ops-inventory { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: 1rem; }
+.luxe-ops-metrics > div, .luxe-operations section { padding: 1rem; border: 1px solid #dcdcde; background: #fff; }
+.luxe-ops-metrics dd { margin: .55rem 0 0; font-size: 1.35rem; font-weight: 600; }
+.luxe-operations section { margin-block: 1rem; }
+.luxe-ops-sales caption { text-align: start; font-weight: 600; padding-block: .6rem; }
+.luxe-ops-sales meter { width: 100%; accent-color: #52253a; }
+.luxe-ops-inventory ol { margin-inline: 1.5rem 0; }
