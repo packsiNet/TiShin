@@ -1,0 +1,10 @@
+services:
+  wordpress:
+    networks:
+      vakil24:
+        aliases: [tishin-wordpress]
+
+networks:
+  vakil24:
+    external: true
+    name: vakil24_default
