@@ -1,0 +1,85 @@
+name: TiShin CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test a clean Docker installation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      RELEASE_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate source and build the production image
+        run: |
+          bash tools/check.sh
+          for script in deploy/*.sh; do bash -n "$script"; done
+          php -l deploy/provision.php
+          bash deploy/server-env.sh "$RUNNER_TEMP/tishin-ci" https://t-shin.ir
+          docker compose --env-file "$RUNNER_TEMP/tishin-ci/.env" -f deploy/compose.yml config --quiet
+          docker compose --env-file "$RUNNER_TEMP/tishin-ci/.env" -f deploy/compose.yml build --pull wordpress
+      - name: Install WordPress and verify routing and persistence
+        run: bash deploy/ci-smoke.sh "$RUNNER_TEMP/tishin-ci"
+      - name: Remove test containers and volumes
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/tishin-ci/.env" ]]; then
+            docker compose --env-file "$RUNNER_TEMP/tishin-ci/.env" -f deploy/compose.yml down -v
+          fi
+
+  production:
+    name: Deploy to t-shin.ir
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: tishin-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Upload and deploy over SSH
+        shell: bash
+        env:
+          APP_URL: ${{ secrets.APP_URL || vars.APP_URL || 'https://t-shin.ir' }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST || vars.SERVER_HOST || 't-shin.ir' }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || vars.SERVER_PORT || '22' }}
+          SERVER_USER: ${{ secrets.SERVER_USER || vars.SERVER_USER || 'root' }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS || vars.SERVER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$APP_URL" == https://t-shin.ir ]]
+          [[ "$SERVER_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$SERVER_PORT" =~ ^[0-9]{1,5}$ && "$SERVER_USER" == root ]]
+          [[ -n "$SERVER_SSH_KEY" ]] || { echo 'Set the Actions secret SERVER_SSH_KEY.' >&2; exit 1; }
+          ssh_dir=$(mktemp -d "$RUNNER_TEMP/tishin-ssh.XXXXXX")
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          chmod 700 "$ssh_dir"
+          umask 077
+          printf '%s\n' "${SERVER_SSH_KEY//$'\r'/}" > "$ssh_dir/key"
+          if [[ -n "$SERVER_KNOWN_HOSTS" ]]; then
+            printf '%s\n' "$SERVER_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          else
+            cp deploy/known_hosts "$ssh_dir/known_hosts"
+          fi
+
+          ssh_options=(-i "$ssh_dir/key" -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=4 -p "$SERVER_PORT")
+          remote_script=$(base64 -w0 deploy/upload.sh)
+          git archive --format=tar.gz HEAD .dockerignore deploy wp-content |
+            ssh "${ssh_options[@]}" "$SERVER_USER@$SERVER_HOST" \
+              "bash -c \"\$(printf %s '$remote_script' | base64 -d)\" bash '$GITHUB_SHA' '$APP_URL'"
+      - name: Verify the public site and both subdomains
+        run: bash deploy/smoke.sh "$GITHUB_SHA"

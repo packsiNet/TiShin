@@ -1,0 +1,14 @@
+t-shin.ir, admin.t-shin.ir, panel.t-shin.ir {
+	encode zstd gzip
+
+	@fonts path *.woff *.woff2 *.ttf *.otf
+	header @fonts Access-Control-Allow-Origin "*"
+
+	@private host admin.t-shin.ir panel.t-shin.ir
+	header @private >Cache-Control "private, no-store"
+
+	@release path /.well-known/tishin-release
+	header @release >Cache-Control "no-store"
+
+	reverse_proxy wordpress:80
+}

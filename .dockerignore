@@ -1,0 +1,11 @@
+*
+!wp-content/
+!wp-content/**
+!deploy/
+deploy/*
+!deploy/Dockerfile
+!deploy/wordpress.conf
+!deploy/wordpress.htaccess
+!deploy/initialize.sh
+!deploy/provision.php
+!deploy/php.ini

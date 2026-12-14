@@ -1,0 +1,117 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+x-wordpress-env: &wordpress-env
+  APP_URL: ${APP_URL:?}
+  HOME: /tmp
+  WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:?}
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?}
+  WORDPRESS_AUTH_KEY: ${WORDPRESS_AUTH_KEY:?}
+  WORDPRESS_SECURE_AUTH_KEY: ${WORDPRESS_SECURE_AUTH_KEY:?}
+  WORDPRESS_LOGGED_IN_KEY: ${WORDPRESS_LOGGED_IN_KEY:?}
+  WORDPRESS_NONCE_KEY: ${WORDPRESS_NONCE_KEY:?}
+  WORDPRESS_AUTH_SALT: ${WORDPRESS_AUTH_SALT:?}
+  WORDPRESS_SECURE_AUTH_SALT: ${WORDPRESS_SECURE_AUTH_SALT:?}
+  WORDPRESS_LOGGED_IN_SALT: ${WORDPRESS_LOGGED_IN_SALT:?}
+  WORDPRESS_NONCE_SALT: ${WORDPRESS_NONCE_SALT:?}
+  WORDPRESS_CONFIG_EXTRA: |
+    define( 'WP_HOME', getenv( 'APP_URL' ) );
+    define( 'WP_SITEURL', getenv( 'APP_URL' ) );
+    define( 'WP_ENVIRONMENT_TYPE', 'production' );
+    define( 'FORCE_SSL_ADMIN', true );
+    define( 'COOKIE_DOMAIN', 't-shin.ir' );
+    define( 'LUXE_SITE_DOMAINS', true );
+    define( 'DISABLE_WP_CRON', true );
+    define( 'DISALLOW_FILE_MODS', true );
+    define( 'AUTOMATIC_UPDATER_DISABLED', true );
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?}
+    volumes:
+      - db:/var/lib/mysql
+    networks: [db]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  wordpress:
+    image: tishin-wordpress:${RELEASE_SHA:?}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        RELEASE_SHA: ${RELEASE_SHA:?}
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *wordpress-env
+    volumes:
+      - uploads:/srv/wordpress/wp-content/uploads
+    networks: [web, db]
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1/.well-known/tishin-release]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  cron:
+    image: tishin-wordpress:${RELEASE_SHA:?}
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    environment: *wordpress-env
+    volumes:
+      - uploads:/srv/wordpress/wp-content/uploads
+    networks: [db, web]
+    user: www-data
+    entrypoint: [/bin/sh, -c]
+    command: ["while :; do wp cron event run --due-now --url=\"$$APP_URL\" --quiet; sleep 60; done"]
+
+  caddy:
+    profiles: [caddy]
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    networks: [web]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+networks:
+  db:
+    internal: true
+  web:
+
+volumes:
+  db:
+  uploads:
+  caddy-data:
+  caddy-config:
