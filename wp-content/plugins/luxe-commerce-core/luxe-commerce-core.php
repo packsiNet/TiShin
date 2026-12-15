@@ -52,9 +52,11 @@ Commerce\Payments::register();
 require_once __DIR__ . '/src/Catalog/Filters.php';
 require_once __DIR__ . '/src/Catalog/PublicProducts.php';
 require_once __DIR__ . '/src/Catalog/ProductDetails.php';
+require_once __DIR__ . '/src/Catalog/SampleProducts.php';
 Catalog\Filters::register();
 Catalog\PublicProducts::register();
 Catalog\ProductDetails::register();
+Catalog\SampleProducts::register();
 
 require_once __DIR__ . '/src/Infrastructure/StoreLock.php';
 require_once __DIR__ . '/src/Account/PersianDate.php';

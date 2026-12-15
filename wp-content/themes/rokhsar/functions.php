@@ -34,6 +34,14 @@ add_action('wp_enqueue_scripts', static function () {
     }
 });
 
+add_action('elementor/frontend/widget/before_render', static function ($widget) {
+    if (is_front_page() && function_exists('wc_get_page_permalink')
+        && (int) get_queried_object_id() === (int) get_option('tishin_rokhsar_installed')
+        && '802c5d9' === $widget->get_id() && 'dakhl-square-showcase' === $widget->get_name()) {
+        get_template_part('template-parts/home-products');
+    }
+});
+
 // 2. Initialize Theme Core
 new \Dakhl\Core\ThemeSetup();
 new \Dakhl\Core\ThemeBuilder();
