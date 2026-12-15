@@ -28,7 +28,8 @@ final class ShippingMethod extends \WC_Shipping_Method {
 
 	public function calculate_shipping( $package = array() ): void {
 		$providers = apply_filters( 'luxe_shipping_providers', array( 'post' => new ConfiguredShipping( false ), 'courier' => new ConfiguredShipping( true ) ), $this->instance_id );
-		$provider = $providers[ $this->get_option( 'provider', 'post' ) ] ?? null;
+		$provider_id = $this->get_option( 'provider', 'post' );
+		$provider = $providers[ $provider_id ] ?? null;
 		if ( ! $provider instanceof ShippingProvider ) {
 			return;
 		}
@@ -47,9 +48,14 @@ final class ShippingMethod extends \WC_Shipping_Method {
 				return;
 			}
 		}
+		$rate_metadata = array( '_luxe_delivery_provider' => $provider_id );
+		if ( $quote->estimate ) {
+			$rate_metadata['_luxe_delivery_estimate'] = $quote->estimate;
+		}
+
 		$this->add_rate( array(
 			'id' => $this->get_rate_id(), 'label' => $quote->estimate ? $this->title . ' · ' . $quote->estimate : $this->title,
-			'cost' => $quote->amount, 'package' => $package, 'meta_data' => $quote->estimate ? array( '_luxe_delivery_estimate' => $quote->estimate ) : array(),
+			'cost' => $quote->amount, 'package' => $package, 'meta_data' => $rate_metadata,
 		) );
 	}
 }

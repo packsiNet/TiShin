@@ -16,10 +16,13 @@ get_header( 'shop' );
     <?php
     $elementor_single_product_id = \Dakhl\Core\Helper::get_option('elementor_single_product_id', '');
     
-    if (!empty($elementor_single_product_id) && class_exists('\Elementor\Plugin')) {
+    $product_content = $elementor_single_product_id && class_exists('\Elementor\Plugin')
+        ? \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($elementor_single_product_id, true)
+        : '';
+    if (trim($product_content) !== '') {
         // Output the Elementor Template designed for Single Product
         echo '<div class="dakhl-elementor-single-product-wrapper">';
-        echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($elementor_single_product_id, true);
+        echo $product_content;
         echo '</div>';
     } else {
         // Fallback Classic WooCommerce Single Product Layout

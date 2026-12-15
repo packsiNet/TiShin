@@ -137,9 +137,7 @@ $icon_search_outline = '<svg xmlns="http://www.w3.org/2000/svg" width="18" heigh
                             'walker'         => new \Dakhl\Core\MenuWalker(),
                         ]);
                     } else {
-                        echo '<ul class="dakhl-main-menu-list dakhl-menu-list-luxury">';
-                        echo '<li><a href="' . esc_url(admin_url('nav-menus.php')) . '" style="color:#f43f5e;">+ تنظیم منوی اصلی هدر</a></li>';
-                        echo '</ul>';
+                        Helper::storefront_menu('dakhl-main-menu-list dakhl-menu-list-luxury');
                     }
                     ?>
                 </nav>

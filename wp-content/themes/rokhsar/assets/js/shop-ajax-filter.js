@@ -54,39 +54,8 @@
 
   // 2. Helper: Compute Next Page URL
   function getNextPageUrl(page) {
-    var $nextLink = $('.woocommerce-pagination a[href*="page/' + page + '"], .woocommerce-pagination a[href*="paged=' + page + '"]');
-    if ($nextLink.length && $nextLink.attr('href')) {
-      return $nextLink.attr('href');
-    }
-
-    var $genericNext = $('.woocommerce-pagination a.next, .dakhl-pagination a.next');
-    if ($genericNext.length && $genericNext.attr('href') && page === dakhlShopState.currentPage + 1) {
-      return $genericNext.attr('href');
-    }
-
-    try {
-      var currentUrl = new URL(window.location.href);
-      var pathname = currentUrl.pathname;
-      if (/\/page\/\d+\/?/.test(pathname)) {
-        currentUrl.pathname = pathname.replace(/\/page\/\d+\/?/, '/page/' + page + '/');
-      } else {
-        if (!pathname.endsWith('/')) {
-          pathname += '/';
-        }
-        currentUrl.pathname = pathname + 'page/' + page + '/';
-      }
-      currentUrl.searchParams.delete('paged');
-      currentUrl.searchParams.delete('product-page');
-      currentUrl.searchParams.delete('dakhl_ajax_products');
-      return currentUrl.toString();
-    } catch (e) {
-      var raw = window.location.href;
-      if (raw.indexOf('?') > -1) {
-        var parts = raw.split('?');
-        return parts[0].replace(/\/$/, '') + '/page/' + page + '/?' + parts[1];
-      }
-      return raw.replace(/\/$/, '') + '/page/' + page + '/';
-    }
+    var template = $('.dakhl-shop-products-wrapper').attr('data-page-url');
+    return template && template.replace('999999999', String(page));
   }
 
   // 3. Infinite Scroll / Load More Initialization Engine
@@ -225,10 +194,10 @@
   // 4. Load Next Page Products via Fast Partial AJAX
   function loadNextProductsPage() {
     if (dakhlShopState.isInfiniteLoading || dakhlShopState.isFilterRunning || dakhlShopState.currentPage >= dakhlShopState.maxPages) return;
-    dakhlShopState.isInfiniteLoading = true;
-
     var nextPage = dakhlShopState.currentPage + 1;
     var nextUrl = getNextPageUrl(nextPage);
+    if (!nextUrl) return;
+    dakhlShopState.isInfiniteLoading = true;
     var $productsList = $('.dakhl-shop-products-wrapper ul.products');
     var $loadMoreBtn = $('.dakhl-load-more-btn');
     var $retryBtn = $('.dakhl-infinite-retry-btn');
@@ -822,15 +791,9 @@
 
     // 5. Sorting Options
     $(document).on('click', '.dakhl-sort-option', function(e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      var sortValue = $(this).data('sort');
-      if (sortValue) {
-        var currentUrl = new URL(window.location.href);
-        currentUrl.searchParams.set('orderby', sortValue);
-        currentUrl.searchParams.delete('paged');
-        currentUrl.searchParams.delete('dakhl_ajax_products');
-        performShopAjaxFilter(currentUrl.toString());
-      }
+      performShopAjaxFilter(this.href);
     });
 
     // 6. Handle Browser Back / Forward buttons

@@ -447,7 +447,7 @@ html.dakhl-preloader-active body {
 
         // Ignore admin, cart actions, modals, image triggers, and filters
         if (href.indexOf('/wp-admin') !== -1 || href.indexOf('/wp-login') !== -1 || href.indexOf('add-to-cart') !== -1 || href.indexOf('logout') !== -1 || href.indexOf('remove_item') !== -1) return;
-        if (link.closest('.dakhl-modal, .dakhl-unified-modal-overlay, .dakhl-gallery-modal, .dakhl-custom-sort-dropdown, .woocommerce-MyAccount-navigation, .dakhl-shop-sidebar, .dakhl-active-filters-area, .widget, .woocommerce-pagination, .page-numbers, .dakhl-mobile-filter-bar, .dakhl-buyer-img-trigger, .dakhl-buyer-images-list, [data-full-img], [data-modal-target]')) return;
+        if (link.closest('.dakhl-modal, .dakhl-unified-modal-overlay, .dakhl-gallery-modal, .dakhl-custom-sort-dropdown, .woocommerce-MyAccount-navigation, .dakhl-shop-sidebar, .dakhl-sort-option, .dakhl-active-filters-area, .widget, .woocommerce-pagination, .page-numbers, .dakhl-mobile-filter-bar, .dakhl-buyer-img-trigger, .dakhl-buyer-images-list, [data-full-img], [data-modal-target]')) return;
 
         e.preventDefault();
         hasHidden = false;

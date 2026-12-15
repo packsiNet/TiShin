@@ -7,12 +7,28 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit;
 }
 
-if ( get_option( 'tishin_rokhsar_installed' ) ) {
-	return;
+if ( 'rokhsar' !== get_stylesheet() || ! defined( 'ELEMENTOR_VERSION' ) || ! class_exists( 'WooCommerce' ) ) {
+	WP_CLI::error( 'Activate Rokhsar, Elementor and WooCommerce before installing the storefront.' );
 }
 
-if ( 'rokhsar' !== get_stylesheet() || ! defined( 'ELEMENTOR_VERSION' ) || ! class_exists( 'WooCommerce' ) ) {
-	WP_CLI::error( 'Activate Rokhsar, Elementor and WooCommerce before installing the homepage.' );
+if ( home_url( '/?dakhl_tracking=1' ) === \Dakhl\Core\PostTracking::get_tracking_page_url() ) {
+	$tracking_page_id = wp_insert_post(
+		array(
+			'post_type'     => 'page',
+			'post_status'   => 'publish',
+			'post_title'    => 'رهگیری مرسوله',
+			'post_name'     => 'tracking',
+			'page_template' => 'page-tracking.php',
+		),
+		true
+	);
+	if ( is_wp_error( $tracking_page_id ) || ! $tracking_page_id ) {
+		WP_CLI::error( 'Could not create the shipment tracking page.' );
+	}
+}
+
+if ( get_option( 'tishin_rokhsar_installed' ) ) {
+	return;
 }
 
 $layout = json_decode( file_get_contents( __DIR__ . '/demos/tishin-home.json' ), true );
@@ -74,8 +90,8 @@ $defaults = $style + array(
 	'mobile_header_services_items'   => wp_json_encode( array(
 		array( 'title' => 'خانه', 'link' => '[home]', 'icon' => 'home' ),
 		array( 'title' => 'فروشگاه', 'link' => '[shop]', 'icon' => 'fi-sr-shop', 'is_primary' => '1' ),
-		array( 'title' => 'سبد خرید', 'link' => wc_get_cart_url(), 'icon' => 'buy' ),
-		array( 'title' => 'حساب کاربری', 'link' => wc_get_page_permalink( 'myaccount' ), 'icon' => 'profile' ),
+		array( 'title' => 'سبد خرید', 'link' => '[cart]', 'icon' => 'buy' ),
+		array( 'title' => 'حساب کاربری', 'link' => '[account]', 'icon' => 'profile' ),
 	), JSON_UNESCAPED_UNICODE ),
 	'mobile_search_popular_tags'     => wp_json_encode( array(
 		array( 'title' => 'لباس راحتی', 'link' => add_query_arg( array( 's' => 'لباس راحتی', 'post_type' => 'product' ), home_url( '/' ) ) ),

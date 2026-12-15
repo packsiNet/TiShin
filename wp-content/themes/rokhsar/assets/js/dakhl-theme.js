@@ -3798,7 +3798,10 @@
               $btn = $('.dakhl-custom-add-to-cart-btn, .dakhl-sticky-add-btn').first();
           }
           
-          if ($btn.length === 0 || $btn.hasClass('product_type_external') || $btn.closest('.product_type_external').length || $btn.hasClass('out-of-stock') || $btn.is(':disabled')) {
+          if ($form.hasClass('grouped_form') || $form.closest('.product-type-external').length) {
+              return;
+          }
+          if ($btn.length === 0 || $btn.hasClass('out-of-stock') || $btn.is(':disabled') || $btn.hasClass('wc-variation-is-unavailable')) {
               e.preventDefault();
               return false;
           }

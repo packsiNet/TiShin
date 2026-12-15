@@ -516,7 +516,7 @@ jQuery(document).ready(function($) {
                     }
                     
                     // Update Stock Status, Buttons, and Nudge Ticker based on variation in-stock status
-                    var isInStock = Boolean(variation && variation.is_in_stock);
+                    var isInStock = Boolean(variation && variation.is_in_stock && variation.is_purchasable && variation.variation_is_visible);
                     var $desktopBtn = $('.dakhl-buy-box .dakhl-custom-add-to-cart-btn');
                     var $stickyBtn  = $('.dakhl-mobile-sticky-cart .dakhl-sticky-add-btn');
                     var $sidebarStickyBtn = $('.dakhl-sticky-buy-box .dakhl-sticky-add-btn');
@@ -868,8 +868,8 @@ jQuery(document).ready(function($) {
         $form.find('.variations select').each(function() {
             var name = $(this).attr('name');
             var val = $(this).val();
-            if (name && val !== undefined && val !== null && String(val) !== '') {
-                var strVal = String(val);
+            if (name) {
+                var strVal = val == null ? '' : String(val);
                 var clean = String(name).replace(/^attribute_/, '');
                 chosen[name] = strVal;
                 chosen[clean] = strVal;
@@ -1102,6 +1102,10 @@ jQuery(document).ready(function($) {
             return '';
         }
 
+        if ($form.data('product_variations') === false) {
+            return $form.find('input[name="variation_id"]').val();
+        }
+
         var chosen = getChosenAttributes($form);
         var matched = findMatchingVariation($form, chosen);
 
@@ -1253,20 +1257,12 @@ jQuery(document).ready(function($) {
                 return false;
             }
 
-            var chosen = getChosenAttributes(form);
-            var matchedVar = findMatchingVariation(form, chosen);
-
-            if (!matchedVar || !matchedVar.is_in_stock || !matchedVar.is_purchasable) {
-                $('.dakhl-custom-add-to-cart-btn, .dakhl-sticky-add-btn')
-                    .removeClass('dakhl-ajax-loading')
-                    .addClass('out-of-stock')
-                    .prop('disabled', true)
-                    .find('.dakhl-btn-text, span:not(.dakhl-spinner)').first().text('ناموجود');
-                alert('متغیر انتخاب شده در حال حاضر موجود نمی‌باشد.');
+            var variationId = ensureVariationIdSelected(form);
+            if (!variationId || variationId === '0' || form.find('.single_add_to_cart_button').hasClass('wc-variation-is-unavailable')) {
+                alert('ترکیب انتخاب‌شده برای خرید در دسترس نیست.');
                 return false;
             }
 
-            form.find('input[name="variation_id"]').val(matchedVar.variation_id);
             form.removeClass('variation-error-highlight shake-anim');
             form.find('.variations, tr, .variable-items-wrapper').removeClass('variation-error-highlight shake-anim');
         }

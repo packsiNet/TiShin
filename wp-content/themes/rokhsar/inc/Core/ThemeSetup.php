@@ -1049,7 +1049,7 @@ html, body { margin: 0; padding: 0; }
             wp_enqueue_script(
                 'dakhl-swatches',
                 get_template_directory_uri() . $swatches_js,
-                ['jquery', 'dakhl-theme-script'],
+                ['jquery', 'wc-add-to-cart-variation', 'dakhl-theme-script'],
                 $swatches_ver,
                 true
             );
@@ -1084,7 +1084,7 @@ html, body { margin: 0; padding: 0; }
                 'dakhl-shop-ajax-filter',
                 get_template_directory_uri() . $filter_js,
                 ['jquery', 'jquery-ui-slider', 'dakhl-theme-script'],
-                $ver,
+                $ver . '.' . filemtime(get_template_directory() . $filter_js),
                 true
             );
         }

@@ -29,9 +29,7 @@ use Dakhl\Core\Helper;
                     'fallback_cb'    => '__return_false',
                 ]);
             } else {
-                echo '<ul class="dakhl-mobile-menu-list">';
-                echo '<li><a href="' . esc_url(admin_url('nav-menus.php')) . '" style="color:#f43f5e;">+ تنظیم منوی موبایل</a></li>';
-                echo '</ul>';
+                Helper::storefront_menu('dakhl-mobile-menu-list');
             }
             ?>
         </nav>

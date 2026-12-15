@@ -233,18 +233,16 @@
                     <?php endforeach; ?>
                 </div>
                 <?php else : ?>
-                <div class="dk-footer-widgets columns-3">
-                    <!-- Default placeholders if no widgets are active -->
-                    <?php for ($i = 1; $i <= 3; $i++) : ?>
-                        <div class="dk-footer-widget-col">
-                            <h4 class="footer-widget-title">ستون فوتر <?php echo $i; ?></h4>
-                            <ul>
-                                <li><a href="#">لینک نمونه ۱</a></li>
-                                <li><a href="#">لینک نمونه ۲</a></li>
-                                <li><a href="#">لینک نمونه ۳</a></li>
-                            </ul>
-                        </div>
-                    <?php endfor; ?>
+                <div class="dk-footer-widgets columns-1">
+                    <nav class="dk-footer-widget-col" aria-label="<?php esc_attr_e('پیوندهای فروشگاه', 'dakhl'); ?>">
+                        <?php wp_nav_menu([
+                            'theme_location' => 'footer_menu',
+                            'container'      => false,
+                            'fallback_cb'    => static function () {
+                                \Dakhl\Core\Helper::storefront_menu();
+                            },
+                        ]); ?>
+                    </nav>
                 </div>
                 <?php endif; ?>
                 

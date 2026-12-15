@@ -183,10 +183,6 @@ class WooCommerceCustomizations {
         // Force Comma as Thousand Separator
         add_filter('wc_get_price_thousand_separator', [$this, 'dakhl_price_comma']);
         
-        // Only show base price for variable products (remove range)
-        add_filter('woocommerce_variable_sale_price_html', [$this, 'dakhl_variable_price_format'], 10, 2);
-        add_filter('woocommerce_variable_price_html', [$this, 'dakhl_variable_price_format'], 10, 2);
-
         // Default WooCommerce rating is restored for desktop (hidden on mobile via CSS)
         remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10);
         
@@ -1749,19 +1745,6 @@ class WooCommerceCustomizations {
 
     public function dakhl_price_comma($separator) {
         return ',';
-    }
-
-    public function dakhl_variable_price_format( $price, $product ) {
-        $min_price_regular = $product->get_variation_regular_price( 'min', true );
-        $min_price_sale    = $product->get_variation_sale_price( 'min', true );
-        
-        if ( $min_price_sale == $min_price_regular ) {
-            $price = wc_price( $min_price_regular );
-        } else {
-            $price = wc_format_sale_price( wc_price( $min_price_regular ), wc_price( $min_price_sale ) );
-        }
-        
-        return $price;
     }
 
     public function handle_product_like() {
@@ -4541,91 +4524,8 @@ class WooCommerceCustomizations {
             return '<span class="price dakhl-call-for-price-price-val"><span class="dakhl-call-for-price-badge">' . esc_html($price_text) . '</span></span>';
         }
 
-        $regular_price = null;
-        $sale_price    = null;
-        $is_on_sale    = false;
-        $final_price   = null;
-
-        if ( $product->is_type('variable') ) {
-            $children = $product->get_children();
-            $min_var = null;
-            $min_price = null;
-
-            if ( ! empty( $children ) ) {
-                foreach ( $children as $child_id ) {
-                    $child = wc_get_product( $child_id );
-                    if ( $child && $child->is_purchasable() ) {
-                        $c_price = (float) $child->get_price();
-                        if ( $min_price === null || $c_price < $min_price ) {
-                            $min_price = $c_price;
-                            $min_var = $child;
-                        }
-                    }
-                }
-            }
-
-            if ( ! $min_var && ! empty( $children ) ) {
-                $min_var = wc_get_product( $children[0] );
-            }
-
-            if ( $min_var ) {
-                $regular_price = (float) $min_var->get_regular_price();
-                $sale_price    = (float) $min_var->get_sale_price();
-                $is_on_sale    = $min_var->is_on_sale() && $regular_price > $sale_price && $sale_price > 0;
-                $final_price   = $min_var->get_price();
-            } else {
-                $final_price = $product->get_variation_price( 'min', true );
-            }
-
-            // Fallback: Check parent product regular and sale prices if variation has no sale price
-            if ( ! $is_on_sale ) {
-                $p_reg = (float) get_post_meta( $product->get_id(), '_regular_price', true );
-                $p_sal = (float) get_post_meta( $product->get_id(), '_sale_price', true );
-                if ( $p_reg > $p_sal && $p_sal > 0 ) {
-                    $regular_price = $p_reg;
-                    $sale_price    = $p_sal;
-                    $is_on_sale    = true;
-                    $final_price   = $p_sal;
-                }
-            }
-        } else {
-            $regular_price = (float) $product->get_regular_price();
-            $sale_price    = (float) $product->get_sale_price();
-            $is_on_sale    = $product->is_on_sale() && $regular_price > $sale_price && $sale_price > 0;
-            $final_price   = $product->get_price();
-
-            // Fallback: Check postmeta if not caught by WC getters
-            if ( ! $is_on_sale ) {
-                $p_reg = (float) get_post_meta( $product->get_id(), '_regular_price', true );
-                $p_sal = (float) get_post_meta( $product->get_id(), '_sale_price', true );
-                if ( $p_reg > $p_sal && $p_sal > 0 ) {
-                    $regular_price = $p_reg;
-                    $sale_price    = $p_sal;
-                    $is_on_sale    = true;
-                    $final_price   = $p_sal;
-                }
-            }
-        }
-
-        if ( $is_on_sale && $regular_price > 0 ) {
-            $percent = round( ( ( $regular_price - $sale_price ) / $regular_price ) * 100 );
-            $percent_fa = class_exists('\Dakhl\Core\Helper') ? \Dakhl\Core\Helper::to_persian_num($percent) : $percent;
-            $reg_formatted = class_exists('\Dakhl\Core\Helper') ? \Dakhl\Core\Helper::to_persian_num(number_format($regular_price)) : number_format($regular_price);
-            
-            ob_start();
-            ?>
-            <span class="price">
-                <div class="dakhl-price-old-row">
-                    <del><span class="woocommerce-Price-amount amount"><bdi><?php echo esc_html($reg_formatted); ?></bdi></span></del>
-                    <span class="dakhl-discount-badge">٪<?php echo esc_html($percent_fa); ?></span>
-                </div>
-                <ins><?php echo wc_price( $sale_price ); ?></ins>
-            </span>
-            <?php
-            return ob_get_clean();
-        } else {
-            return '<span class="price">' . wc_price( $final_price ) . '</span>';
-        }
+        $price = $product->get_price_html();
+        return '' !== $price ? '<span class="price">' . $price . '</span>' : '';
     }
 
     public function dakhl_left_buy_box() {
@@ -5216,21 +5116,13 @@ class WooCommerceCustomizations {
             }
         }
 
-        $reg = (float) $variation->get_regular_price();
-        $sal = (float) $variation->get_sale_price();
-        if ( $variation->is_on_sale() && $reg > $sal && $sal > 0 ) {
-            $data['dakhl_discount_percent'] = round( ( ( $reg - $sal ) / $reg ) * 100 );
-        } else {
-            $p_reg = (float) get_post_meta( $product->get_id(), '_regular_price', true );
-            $p_sal = (float) get_post_meta( $product->get_id(), '_sale_price', true );
-            if ( $p_reg > $p_sal && $p_sal > 0 ) {
-                $data['display_regular_price']  = $p_reg;
-                $data['display_price']          = $p_sal;
-                $data['price_html']             = wc_format_sale_price( $p_reg, $p_sal );
-                $data['dakhl_discount_percent'] = round( ( ( $p_reg - $p_sal ) / $p_reg ) * 100 );
-            } else {
-                $data['dakhl_discount_percent'] = 0;
-            }
+        $regular_price = (float) $data['display_regular_price'];
+        $sale_price = (float) $data['display_price'];
+        $data['dakhl_discount_percent'] = $variation->is_on_sale() && $regular_price > $sale_price
+            ? round( ( ( $regular_price - $sale_price ) / $regular_price ) * 100 )
+            : 0;
+        if ( empty( $data['price_html'] ) ) {
+            $data['price_html'] = $variation->get_price_html();
         }
 
         return $data;
@@ -5805,7 +5697,7 @@ class WooCommerceCustomizations {
                 }
 
                 $variation_obj = wc_get_product($variation_id);
-                if (!$variation_obj || (int) $variation_obj->get_parent_id() !== (int) $product_id) {
+                if (!($variation_obj instanceof \WC_Product_Variation) || (int) $variation_obj->get_parent_id() !== (int) $product_id) {
                     ob_end_clean();
                     wp_send_json_error(['message' => 'متغیر انتخابی برای این محصول نامعتبر است.']);
                 }
@@ -5815,26 +5707,22 @@ class WooCommerceCustomizations {
                     wp_send_json_error(['message' => 'متغیر انتخاب شده در حال حاضر موجود نمی‌باشد.']);
                 }
 
-                // Collect any custom attributes passed for variation
-                foreach ($_POST as $key => $value) {
-                    if (strpos($key, 'attribute_') === 0) {
-                        $variations[sanitize_title($key)] = wp_unslash($value);
+                foreach ( $product->get_attributes() as $attribute ) {
+                    if ( ! $attribute->get_variation() ) {
+                        continue;
                     }
-                }
 
-                // Verify that no required attributes are missing
-                $product_attributes = $product->get_variation_attributes();
-                if (!empty($product_attributes)) {
-                    foreach ($product_attributes as $attr_name => $options) {
-                        $sanitized_attr = 'attribute_' . sanitize_title($attr_name);
-                        if (!isset($variations[$sanitized_attr]) || $variations[$sanitized_attr] === '') {
-                            $var_attr_val = $variation_obj->get_attribute($attr_name);
-                            if (empty($var_attr_val)) {
-                                ob_end_clean();
-                                wp_send_json_error(['message' => 'لطفاً تمام ویژگی‌ها و متغیرهای محصول را انتخاب نمایید.']);
-                            }
-                        }
+                    $key = wc_variation_attribute_name( $attribute->get_name() );
+                    $value = $_POST[$key] ?? '';
+                    if ( ! is_string( $value ) || '' === $value ) {
+                        ob_end_clean();
+                        wp_send_json_error(['message' => 'لطفاً تمام گزینه‌های محصول را انتخاب کنید.']);
                     }
+
+                    $value = wp_unslash( $value );
+                    $variations[$key] = $attribute->is_taxonomy()
+                        ? sanitize_title( $value )
+                        : html_entity_decode( wc_clean( $value ), ENT_QUOTES, get_bloginfo( 'charset' ) );
                 }
 
                 $passed_validation = apply_filters('woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id, $variations);

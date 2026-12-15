@@ -18,17 +18,6 @@ $product_id = $product->get_id();
 $link       = $product->get_permalink();
 $title      = $product->get_title();
 
-// Image
-$image_id = $product->get_image_id();
-if ( $image_id ) {
-    $img_url = wp_get_attachment_image_url( $image_id, 'woocommerce_thumbnail' );
-    if ( ! $img_url ) {
-        $img_url = wp_get_attachment_image_url( $image_id, 'medium' );
-    }
-} else {
-    $img_url = wc_placeholder_img_src();
-}
-
 // Brand (Cached & Optimized for large stores)
 $brand_name = '';
 static $dakhl_active_brand_tax = null;
@@ -50,36 +39,15 @@ if ( $dakhl_active_brand_tax ) {
     }
 }
 
-// Prices & Discount
-$reg_price  = $product->get_regular_price();
-$sale_price = $product->get_price();
-if ( $product->is_type( 'variable' ) ) {
-    $reg_price  = $product->get_variation_regular_price( 'min', true );
-    $sale_price = $product->get_variation_sale_price( 'min', true );
-}
-
 $is_in_stock = $product->is_in_stock();
-
-$discount_percent = 0;
-if ( $is_in_stock && $product->is_on_sale() && floatval( $reg_price ) > 0 && floatval( $sale_price ) < floatval( $reg_price ) ) {
-    $discount_percent = round( ( ( floatval( $reg_price ) - floatval( $sale_price ) ) / floatval( $reg_price ) ) * 100 );
-}
-
-$to_persian = function( $num ) {
-    if ( class_exists( '\\Dakhl\\Core\\Helper' ) ) {
-        return \Dakhl\Core\Helper::to_persian_num( $num );
-    }
-    $persian = [ '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ];
-    $english = [ '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
-    return str_replace( $english, $persian, (string) $num );
-};
+$price_html  = $product->get_price_html();
 ?>
 <li <?php wc_product_class( 'dakhl-loop-product-card' . ( ! $is_in_stock ? ' is-out-of-stock' : '' ), $product ); ?>>
     <a href="<?php echo esc_url( $link ); ?>" class="dakhl-loop-product-link">
         
         <!-- 1. Top Section: Image (Edge-to-Edge) -->
         <div class="dakhl-card-image">
-            <img src="<?php echo esc_url( $img_url ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy">
+            <?php echo $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ); ?>
             <?php if ( ! $is_in_stock ) : ?>
                 <span class="dakhl-out-of-stock-tag">ناموجود</span>
             <?php endif; ?>
@@ -106,24 +74,15 @@ $to_persian = function( $num ) {
                     <div class="dakhl-card-price-bottom">
                         <span class="dakhl-card-call-price-lbl"><?php echo esc_html( $cfp_price_lbl ); ?></span>
                     </div>
-                <?php elseif ( ! $is_in_stock ) : ?>
-                    <div class="dakhl-out-of-stock-price-lbl">ناموجود</div>
-                <?php elseif ( $discount_percent > 0 ) : ?>
-                    <div class="dakhl-card-price-top">
-                        <span class="dakhl-card-discount"><?php echo $to_persian( $discount_percent ); ?>٪</span>
-                        <del class="dakhl-card-reg-price"><?php echo $to_persian( number_format( floatval( $reg_price ) ) ); ?></del>
-                    </div>
-                    <div class="dakhl-card-price-bottom">
-                        <span class="dakhl-card-final-num"><?php echo $to_persian( number_format( floatval( $sale_price ) ) ); ?></span>
-                        <span class="dakhl-card-toman-unit"><?php echo dakhl_toman_svg(); ?></span>
-                    </div>
                 <?php else : ?>
-                    <div class="dakhl-card-price-top">
-                        <span class="dakhl-card-price-empty"></span>
-                    </div>
                     <div class="dakhl-card-price-bottom">
-                        <span class="dakhl-card-final-num"><?php echo $to_persian( number_format( floatval( $sale_price ) ) ); ?></span>
-                        <span class="dakhl-card-toman-unit"><?php echo dakhl_toman_svg(); ?></span>
+                        <span class="dakhl-card-final-num price">
+                            <?php if ( '' !== $price_html ) : ?>
+                                <?php echo $price_html; // WooCommerce price markup, including the theme currency icon. ?>
+                            <?php else : ?>
+                                <?php esc_html_e( 'قیمت ثبت نشده', 'dakhl' ); ?>
+                            <?php endif; ?>
+                        </span>
                     </div>
                 <?php endif; ?>
             </div>

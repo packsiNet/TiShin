@@ -266,7 +266,7 @@
       return;
     }
 
-    if ($orderPhoneInput.length && !phone) {
+    if ($orderPhoneInput.prop('required') && !phone) {
       showAlert($orderAlertBox, strings.error_empty_phone || 'لطفاً شماره موبایل ثبت‌شده در سفارش را وارد نمایید.', 'error');
       $orderPhoneInput.focus();
       return;

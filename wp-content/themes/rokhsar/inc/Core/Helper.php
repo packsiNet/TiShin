@@ -43,6 +43,22 @@ class Helper {
         return isset($defaults[$key]) ? $defaults[$key] : $default;
     }
 
+    public static function storefront_menu($menu_class = '') {
+        $links = [__('خانه', 'dakhl') => home_url('/')];
+        if (function_exists('wc_get_page_permalink')) {
+            $links[__('فروشگاه', 'dakhl')] = wc_get_page_permalink('shop');
+            $links[__('سبد خرید', 'dakhl')] = wc_get_cart_url();
+            $links[__('حساب کاربری', 'dakhl')] = wc_get_page_permalink('myaccount');
+            $links[__('رهگیری مرسوله', 'dakhl')] = PostTracking::get_tracking_page_url();
+        }
+
+        echo '<ul class="' . esc_attr($menu_class) . '">';
+        foreach ($links as $label => $url) {
+            echo '<li class="menu-item"><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
+        }
+        echo '</ul>';
+    }
+
     /**
      * Fix corrupted newlines (e.g. nn or rnrn) caused by stripslashes on JSON strings
      * and normalize literal escaped newlines.

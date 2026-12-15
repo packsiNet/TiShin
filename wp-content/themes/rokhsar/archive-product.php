@@ -17,16 +17,15 @@ if ( ! empty( $_GET['dakhl_ajax_products'] ) || ( ! empty( $_SERVER['HTTP_X_DAKH
     }
 
     global $wp_query;
-    $loop_current     = wc_get_loop_prop( 'current_page' );
-    $loop_total_pages = wc_get_loop_prop( 'total_pages' );
-    $current_page     = $loop_current ? (int) $loop_current : max( 1, (int) get_query_var( 'paged' ) );
-    $max_pages        = $loop_total_pages ? (int) $loop_total_pages : ( isset( $wp_query->max_num_pages ) ? max( 1, (int) $wp_query->max_num_pages ) : 1 );
+    $current_page = max( 1, (int) get_query_var( 'paged' ) );
+    $max_pages    = max( 1, (int) $wp_query->max_num_pages );
 
     echo '<div class="dakhl-ajax-meta" data-current-page="' . esc_attr( $current_page ) . '" data-max-pages="' . esc_attr( $max_pages ) . '" style="display:none;"></div>';
 
     if ( have_posts() ) {
         while ( have_posts() ) {
             the_post();
+            do_action( 'woocommerce_shop_loop' );
             wc_get_template_part( 'content', 'product' );
         }
     }
@@ -40,10 +39,13 @@ get_header( 'shop' );
     <?php
     $elementor_shop_archive_id = \Dakhl\Core\Helper::get_option('elementor_shop_archive_id', '');
     
-    if (!empty($elementor_shop_archive_id) && class_exists('\Elementor\Plugin')) {
+    $archive_content = $elementor_shop_archive_id && class_exists('\Elementor\Plugin')
+        ? \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($elementor_shop_archive_id)
+        : '';
+    if (trim($archive_content) !== '') {
         // Output the Elementor Template designed for Shop Archive
         echo '<div class="dakhl-elementor-shop-archive-wrapper">';
-        echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display($elementor_shop_archive_id);
+        echo $archive_content;
         echo '</div>';
     } else {
         // Custom Shop Layout
@@ -87,7 +89,7 @@ get_header( 'shop' );
                                         'parent'     => $cat->term_id, 
                                         'hide_empty' => true
                                     ]);
-                                    $has_subs = !empty($subcats);
+                                    $has_subs = !is_wp_error($subcats) && !empty($subcats);
                                     $thumbnail_id = get_term_meta($cat->term_id, 'thumbnail_id', true); 
                                     $image_url = $thumbnail_id ? wp_get_attachment_image_url($thumbnail_id, 'thumbnail') : wc_placeholder_img_src();
                                 ?>
@@ -319,11 +321,19 @@ get_header( 'shop' );
                         <div class="dakhl-sidebar-header">
                             <h3><?php esc_html_e('فیلترها', 'dakhl'); ?></h3>
                         </div>
-                        <?php if (is_active_sidebar('shop-sidebar')) : ?>
-                            <?php dynamic_sidebar('shop-sidebar'); ?>
-                        <?php else : ?>
-                            <p class="dakhl-no-widgets"><?php esc_html_e('ابزارک‌های فیلتر را به این ناحیه اضافه کنید.', 'dakhl'); ?></p>
-                        <?php endif; ?>
+                        <nav class="widget" aria-label="<?php esc_attr_e('دسته‌بندی محصولات', 'dakhl'); ?>">
+                            <h3><?php esc_html_e('دسته‌بندی محصولات', 'dakhl'); ?></h3>
+                            <ul class="product-categories">
+                                <li><a href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>"><?php esc_html_e('همه محصولات', 'dakhl'); ?></a></li>
+                                <?php wp_list_categories([
+                                    'taxonomy'         => 'product_cat',
+                                    'title_li'         => '',
+                                    'hide_empty'       => true,
+                                    'show_option_none' => '',
+                                ]); ?>
+                            </ul>
+                        </nav>
+                        <?php dynamic_sidebar('shop-sidebar'); ?>
                     </div>
                     <div class="dakhl-sidebar-footer-mobile">
                         <button class="dakhl-apply-filters-btn"><?php esc_html_e('مشاهده کالاها', 'dakhl'); ?></button>
@@ -331,7 +341,7 @@ get_header( 'shop' );
                 </aside>
 
                 <?php
-                $pagination_type = \Dakhl\Core\Helper::get_option('shop_pagination_type', 'infinite');
+                $pagination_type = \Dakhl\Core\Helper::get_option('shop_pagination_type', 'pagination');
                 ?>
                 <!-- Main Content -->
                 <div class="dakhl-shop-main dakhl-pagination-<?php echo esc_attr($pagination_type); ?>">
@@ -370,10 +380,15 @@ get_header( 'shop' );
                                         'price-desc' => __('گران‌ترین', 'dakhl'),
                                         'date'       => __('جدیدترین', 'dakhl'),
                                     ];
-                                    $current_sort = (isset($_GET['orderby']) && array_key_exists($_GET['orderby'], $sort_options)) ? $_GET['orderby'] : 'popularity';
+                                    $requested_sort = isset($_GET['orderby']) && is_string($_GET['orderby']) ? wc_clean(wp_unslash($_GET['orderby'])) : '';
+                                    $current_sort = array_key_exists($requested_sort, $sort_options)
+                                        ? $requested_sort
+                                        : (is_search() ? 'relevance' : get_option('woocommerce_default_catalog_orderby'));
+                                    $sort_base = remove_query_arg(['paged', 'product-page', 'dakhl_ajax_products'], get_pagenum_link(1, false));
                                     foreach ($sort_options as $key => $label) {
                                         $active_class = ($current_sort === $key) ? 'active' : '';
-                                        echo '<a href="#" class="dakhl-sort-option ' . esc_attr($active_class) . '" data-sort="' . esc_attr($key) . '">' . esc_html($label) . '</a>';
+                                        $sort_url = add_query_arg('orderby', $key, $sort_base);
+                                        echo '<a href="' . esc_url($sort_url) . '" class="dakhl-sort-option ' . esc_attr($active_class) . '">' . esc_html($label) . '</a>';
                                     }
                                     ?>
                                 </div>
@@ -406,7 +421,7 @@ get_header( 'shop' );
                     </div>
 
                     <?php
-                    if ( woocommerce_product_loop() ) {
+                    if ( have_posts() ) {
 
                         /**
                          * Hook: woocommerce_before_shop_loop.
@@ -419,8 +434,17 @@ get_header( 'shop' );
                         $current_page = $loop_current ? (int) $loop_current : max( 1, (int) get_query_var( 'paged' ) );
                         $max_pages = $loop_total_pages ? (int) $loop_total_pages : ( isset( $wp_query->max_num_pages ) ? max( 1, (int) $wp_query->max_num_pages ) : 1 );
 
-                        echo '<div class="dakhl-shop-products-wrapper" data-current-page="' . esc_attr( $current_page ) . '" data-max-pages="' . esc_attr( $max_pages ) . '">';
+                        $page_url = remove_query_arg(['product-page', 'dakhl_ajax_products'], get_pagenum_link(999999999, false));
+                        echo '<div class="dakhl-shop-products-wrapper" data-current-page="' . esc_attr( $current_page ) . '" data-max-pages="' . esc_attr( $max_pages ) . '" data-page-url="' . esc_url( $page_url ) . '">';
+                        // Category links are already available in the shop navigation.
+                        $subcategory_priority = has_filter('woocommerce_product_loop_start', 'woocommerce_maybe_show_product_subcategories');
+                        if (false !== $subcategory_priority) {
+                            remove_filter('woocommerce_product_loop_start', 'woocommerce_maybe_show_product_subcategories', $subcategory_priority);
+                        }
                         woocommerce_product_loop_start();
+                        if (false !== $subcategory_priority) {
+                            add_filter('woocommerce_product_loop_start', 'woocommerce_maybe_show_product_subcategories', $subcategory_priority);
+                        }
 
                         if ( wc_get_loop_prop( 'total' ) ) {
                             while ( have_posts() ) {
@@ -458,6 +482,7 @@ get_header( 'shop' );
                             </div>
                         </div>
 
+                        <noscript><style>.dakhl-shop-main .woocommerce-pagination { display: block !important; }</style></noscript>
                         <?php
                         echo '</div>'; // end dakhl-shop-products-wrapper
 
@@ -483,8 +508,9 @@ get_header( 'shop' );
                         }
                     } elseif (is_shop()) {
                         $shop_page_id = wc_get_page_id('shop');
-                        if ($shop_page_id) {
-                            $category_description = wc_format_content(get_post($shop_page_id)->post_content);
+                        $shop_page = $shop_page_id > 0 ? get_post($shop_page_id) : null;
+                        if ($shop_page) {
+                            $category_description = wc_format_content($shop_page->post_content);
                         }
                     }
 

@@ -84,20 +84,21 @@ class PostTracking {
         if (!empty($pages)) {
             $url = get_permalink($pages[0]->ID);
         } else {
-            // Check by slug
-            $page = get_page_by_path('tracking');
-            if (!$page) {
-                $page = get_page_by_path('post-tracking');
-            }
-            if ($page) {
-                $url = get_permalink($page->ID);
-            } else {
-                $url = home_url('/?dakhl_tracking=1');
+            $url = home_url('/?dakhl_tracking=1');
+            foreach (['tracking', 'post-tracking'] as $slug) {
+                $page = get_page_by_path($slug);
+                if ($page && 'publish' === $page->post_status && (
+                    has_shortcode($page->post_content, 'dakhl_post_tracking')
+                    || has_shortcode($page->post_content, 'rokhsar_post_tracking')
+                )) {
+                    $url = get_permalink($page);
+                    break;
+                }
             }
         }
 
         if (!empty($barcode)) {
-            $url = add_query_arg('barcode', urlencode($barcode), $url);
+            $url = add_query_arg('barcode', rawurlencode($barcode), $url);
         }
         if (!empty($tab)) {
             $url = add_query_arg('tab', urlencode($tab), $url);
@@ -114,6 +115,7 @@ class PostTracking {
             return '';
         }
         $meta_keys = [
+            '_luxe_tracking_number',
             '_post_tracking_code',
             '_tracking_number',
             '_dakhl_tracking_code',
@@ -137,7 +139,7 @@ class PostTracking {
      */
     public static function add_my_account_order_action($actions, $order) {
         $code = self::get_order_tracking_code($order);
-        if (!empty($code)) {
+        if (self::is_post_barcode($order, $code)) {
             $actions['dakhl_post_track'] = [
                 'url'  => self::get_tracking_page_url($code, 'post'),
                 'name' => __('رهگیری پستی', 'dakhl'),
@@ -149,6 +151,21 @@ class PostTracking {
             ];
         }
         return $actions;
+    }
+
+    private static function is_post_barcode($order, $code) {
+        if (!preg_match('/^(?:[0-9]{13,14}|[0-9]{24})$/D', self::normalize_numbers($code))) {
+            return false;
+        }
+
+        foreach ($order->get_shipping_methods() as $shipping) {
+            if ($shipping->get_method_id() === 'luxe_delivery') {
+                $provider = $shipping->get_meta('_luxe_delivery_provider');
+                return $provider ? 'post' === $provider : str_contains($shipping->get_method_title(), 'پست');
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -320,9 +337,9 @@ class PostTracking {
 
         wp_enqueue_script(
             'dakhl-post-tracking',
-            get_template_directory_uri() . '/assets/js/post-tracking.js',
+            get_theme_file_uri('assets/js/post-tracking.js'),
             ['jquery'],
-            DAKHL_VERSION,
+            (string) filemtime(get_theme_file_path('assets/js/post-tracking.js')),
             true
         );
 
@@ -695,7 +712,7 @@ class PostTracking {
         }
 
         // 4. Extract Tracking Results
-        $parsed = self::parse_tracking_html($html, $tracking_code);
+        $parsed = self::parse_tracking_html($html);
 
         if (!$parsed['found']) {
             $new_cap = self::refresh_session_captcha($token);
@@ -719,39 +736,28 @@ class PostTracking {
     /**
      * Parse HTML response from tracking.post.ir
      */
-    private static function parse_tracking_html($html, $tracking_code) {
+    private static function parse_tracking_html($html) {
         $result = [
             'found'    => false,
             'summary'  => [],
             'timeline' => [],
-            'raw_pnl'  => ''
         ];
 
-        // Isolate pnlResult container
-        if (preg_match('/<div[^>]*id=["\']pnlResult["\'][^>]*>(.*?)<\/div>\s*<div[^>]*id=["\']pnlCheckNumber["\']/s', $html, $matches)) {
-            $pnl_content = $matches[1];
-        } elseif (preg_match('/<div[^>]*id=["\']pnlResult["\'][^>]*>(.*?)<\/div>\s*<\/div>/s', $html, $matches)) {
-            $pnl_content = $matches[1];
-        } else {
-            $pnl_content = $html;
-        }
+        $dom = new \DOMDocument('1.0', 'UTF-8');
+        $previous_error_mode = libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous_error_mode);
 
-        $result['raw_pnl'] = $pnl_content;
-
-        if (empty(trim(strip_tags($pnl_content)))) {
+        $panel = $dom->getElementById('pnlResult');
+        if (!$panel) {
             return $result;
         }
-
-        $dom = new \DOMDocument('1.0', 'UTF-8');
-        libxml_use_internal_errors(true);
-        $dom->loadHTML('<?xml encoding="utf-8" ?>' . $pnl_content);
-        libxml_clear_errors();
-
         $xpath = new \DOMXPath($dom);
 
         // 1. Extract Summary pairs
         $summary_items = [];
-        $header_nodes = $xpath->query("//*[contains(@class, 'newcolheader') or contains(@class, 'colheader')]");
+        $header_nodes = $xpath->query(".//*[contains(@class, 'newcolheader') or contains(@class, 'colheader')]", $panel);
         if ($header_nodes && $header_nodes->length > 0) {
             foreach ($header_nodes as $hn) {
                 $label = trim($hn->textContent);
@@ -770,7 +776,7 @@ class PostTracking {
 
         // 2. Extract Table rows
         $timeline = [];
-        $tables = $dom->getElementsByTagName('table');
+        $tables = $panel->getElementsByTagName('table');
         foreach ($tables as $tbl) {
             $rows = $tbl->getElementsByTagName('tr');
             $headers = [];
@@ -791,7 +797,7 @@ class PostTracking {
                         $key = isset($headers[$colIndex]) ? $headers[$colIndex] : "col_{$colIndex}";
                         $row_data[$key] = trim(preg_replace('/\s+/', ' ', $td->textContent));
                     }
-                    if (!empty($row_data)) {
+                    if (array_filter($row_data, static fn ($value) => '' !== $value)) {
                         $timeline[] = $row_data;
                     }
                 }
@@ -802,8 +808,6 @@ class PostTracking {
             $result['found'] = true;
             $result['summary'] = $summary_items;
             $result['timeline'] = $timeline;
-        } elseif (strpos($pnl_content, 'table') !== false || strlen(strip_tags($pnl_content)) > 40) {
-            $result['found'] = true;
         }
 
         return $result;
@@ -815,21 +819,6 @@ class PostTracking {
     public static function render_result_markup($data, $tracking_code) {
         $summary = $data['summary'];
         $timeline = $data['timeline'];
-
-        $is_delivered = false;
-        $last_step_text = __('در حال انتقال', 'dakhl');
-
-        if (!empty($timeline)) {
-            $last_event = end($timeline);
-            foreach ($last_event as $k => $v) {
-                if (mb_strpos($v, 'تحویل') !== false || mb_strpos($v, 'توزیع شد') !== false) {
-                    $is_delivered = true;
-                }
-                if (mb_strpos($k, 'وضعیت') !== false || mb_strpos($k, 'رویداد') !== false) {
-                    $last_step_text = $v;
-                }
-            }
-        }
 
         ob_start();
         ?>
@@ -845,10 +834,6 @@ class PostTracking {
                         </button>
                     </div>
 
-                    <div class="dakhl-trk-status-pill <?php echo $is_delivered ? 'status-delivered' : 'status-in-transit'; ?>">
-                        <span class="status-dot"></span>
-                        <span class="status-text"><?php echo $is_delivered ? esc_html__('تحویل داده شد', 'dakhl') : esc_html__('در حال انتقال و سیر پستی', 'dakhl'); ?></span>
-                    </div>
                 </div>
 
                 <?php if (!empty($summary)) : ?>
@@ -872,11 +857,7 @@ class PostTracking {
                     </h3>
 
                     <div class="dakhl-trk-timeline">
-                        <?php
-                        $total_steps = count($timeline);
-                        foreach ($timeline as $idx => $step) :
-                            $is_latest = ($idx === $total_steps - 1);
-
+                        <?php foreach ($timeline as $step) :
                             $date = '';
                             $time = '';
                             $point = '';
@@ -896,7 +877,7 @@ class PostTracking {
                                 $desc = isset($vals[4]) ? $vals[4] : (isset($vals[3]) ? $vals[3] : '');
                             }
                         ?>
-                            <div class="dakhl-trk-step <?php echo $is_latest ? 'is-latest' : ''; ?>">
+                            <div class="dakhl-trk-step">
                                 <div class="dakhl-trk-marker">
                                     <span class="marker-circle"></span>
                                     <span class="marker-line"></span>
@@ -962,13 +943,11 @@ class PostTracking {
         check_ajax_referer('dakhl_post_tracking_nonce', 'nonce');
 
         $order_id = isset($_POST['order_id']) ? sanitize_text_field($_POST['order_id']) : '';
-        $phone    = isset($_POST['phone']) ? sanitize_text_field($_POST['phone']) : '';
+        $phone    = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
 
         $order_id = self::normalize_numbers($order_id);
         $order_id = preg_replace('/[^0-9]/', '', $order_id);
 
-        $phone = self::normalize_numbers($phone);
-        $phone = preg_replace('/[^0-9]/', '', $phone);
 
         if (empty($order_id)) {
             wp_send_json_error([
@@ -983,62 +962,31 @@ class PostTracking {
         }
 
         $order = wc_get_order((int) $order_id);
-        if (!$order) {
+        $owns_order = $order instanceof \WC_Order && is_user_logged_in()
+            && (int) $order->get_customer_id() === get_current_user_id();
+        $require_phone = Helper::get_option('tracking_require_phone', '1') === '1' || !$owns_order;
+        $phone = self::normalize_tracking_phone($phone);
+        $order_phone = $order instanceof \WC_Order ? self::normalize_tracking_phone($order->get_billing_phone()) : '';
+        if (!($order instanceof \WC_Order) || ($require_phone && ('' === $phone || !hash_equals($order_phone, $phone)))) {
             wp_send_json_error([
-                'message' => __('سفارشی با این شماره در سیستم یافت نشد. لطفاً از صحت شماره سفارش یا فاکتور اطمینان حاصل فرمایید.', 'dakhl')
+                'message' => __('شماره سفارش و شماره همراه ثبت‌شده را بررسی کنید.', 'dakhl'),
             ]);
-        }
-
-        // Verify Phone if required
-        $require_phone = Helper::get_option('tracking_require_phone', '1') === '1';
-        if ($require_phone) {
-            if (empty($phone)) {
-                wp_send_json_error([
-                    'message' => __('جهت حفظ امنیت سفارش، وارد کردن شماره همراه ثبت‌شده الزامی است.', 'dakhl')
-                ]);
-            }
-
-            $order_phone = $order->get_billing_phone();
-            $order_phone_clean = self::normalize_numbers($order_phone);
-            $order_phone_clean = preg_replace('/[^0-9]/', '', $order_phone_clean);
-
-            $p1 = substr($phone, -7);
-            $p2 = substr($order_phone_clean, -7);
-
-            if (empty($order_phone_clean) || $p1 !== $p2) {
-                wp_send_json_error([
-                    'message' => __('شماره همراه وارد شده با اطلاعات ثبت‌شده برای این سفارش مطابقت ندارد.', 'dakhl')
-                ]);
-            }
         }
 
         $tracking_code = self::get_order_tracking_code($order);
         $status_slug = $order->get_status();
         $status_name = wc_get_order_status_name($status_slug);
 
-        // Progress step calculation
-        $active_step = 3;
-        $status_type = 'processing';
-
-        if (in_array($status_slug, ['completed'], true)) {
-            $active_step = 5;
-            $status_type = 'completed';
-        } elseif (in_array($status_slug, ['shipped', 'shipping'], true)) {
-            $active_step = 4;
-            $status_type = 'shipped';
-        } elseif (in_array($status_slug, ['processing'], true)) {
-            $active_step = (!empty($tracking_code)) ? 4 : 3;
-            $status_type = (!empty($tracking_code)) ? 'shipped' : 'processing';
-        } elseif (in_array($status_slug, ['on-hold'], true)) {
-            $active_step = 2;
-            $status_type = 'on-hold';
-        } elseif (in_array($status_slug, ['pending'], true)) {
-            $active_step = 1;
-            $status_type = 'pending';
-        } elseif (in_array($status_slug, ['cancelled', 'refunded', 'failed'], true)) {
-            $active_step = 0;
-            $status_type = 'cancelled';
-        }
+        $dispatched_at = (int) $order->get_meta('_luxe_shipped_at');
+        [$active_step, $status_type] = match ($status_slug) {
+            'completed' => [5, 'completed'],
+            'shipped', 'shipping' => [4, 'shipped'],
+            'processing' => $dispatched_at > 0 ? [4, 'shipped'] : [3, 'processing'],
+            'on-hold' => [2, 'on-hold'],
+            'pending' => [1, 'pending'],
+            'cancelled', 'refunded', 'failed' => [0, 'cancelled'],
+            default => [0, $status_slug],
+        };
 
         // Collect Items
         $items_data = [];
@@ -1052,16 +1000,20 @@ class PostTracking {
             $items_data[] = [
                 'name'  => $item->get_name(),
                 'qty'   => $item->get_quantity(),
-                'total' => wc_price($item->get_total(), ['currency' => $order->get_currency()]),
+                'total' => wc_price($order->get_line_total($item, $order->get_prices_include_tax()), ['currency' => $order->get_currency()]),
+                'meta'  => wc_display_item_meta($item, ['echo' => false]),
                 'image' => $img_url ?: wc_placeholder_img_src()
             ];
         }
 
-        $date_created = $order->get_date_created() ? date_i18n('Y/m/d - H:i', $order->get_date_created()->getTimestamp()) : '';
-        $shipping_method = $order->get_shipping_method() ?: __('روش ارسال استاندارد', 'dakhl');
-        $customer_name = trim($order->get_formatted_billing_full_name());
+        $date_created = $order->get_date_created() ? wp_date('Y/m/d - H:i', $order->get_date_created()->getTimestamp()) : '';
+        $shipping_method = $order->get_shipping_method() ?: __('ثبت نشده', 'dakhl');
+        $customer_name = trim($order->get_formatted_shipping_full_name()) ?: trim($order->get_formatted_billing_full_name());
         $city = $order->get_shipping_city() ?: $order->get_billing_city();
         $state = $order->get_shipping_state() ?: $order->get_billing_state();
+        $country = $order->get_shipping_country() ?: $order->get_billing_country();
+        $states = WC()->countries->get_states($country);
+        $state = $states[$state] ?? $state;
         $total_formatted = $order->get_formatted_order_total();
 
         $rendered_html = self::render_order_result_markup([
@@ -1071,6 +1023,8 @@ class PostTracking {
             'status_type'     => $status_type,
             'active_step'     => $active_step,
             'tracking_code'   => $tracking_code,
+            'postal_barcode'  => self::is_post_barcode($order, $tracking_code),
+            'dispatched_at'   => $dispatched_at,
             'date_created'    => $date_created,
             'shipping_method' => $shipping_method,
             'customer_name'   => $customer_name,
@@ -1104,10 +1058,10 @@ class PostTracking {
 
         $steps = [
             1 => ['title' => __('ثبت سفارش', 'dakhl'), 'icon' => 'check'],
-            2 => ['title' => __('تأیید مالی', 'dakhl'), 'icon' => 'credit-card'],
-            3 => ['title' => __('بسته‌بندی در انبار', 'dakhl'), 'icon' => 'package'],
+            2 => ['title' => __('در انتظار بررسی پرداخت', 'dakhl'), 'icon' => 'credit-card'],
+            3 => ['title' => __('در حال پردازش', 'dakhl'), 'icon' => 'package'],
             4 => ['title' => __('تحویل به پست / پیک', 'dakhl'), 'icon' => 'truck'],
-            5 => ['title' => __('تحویل به خریدار', 'dakhl'), 'icon' => 'home']
+            5 => ['title' => __('تکمیل سفارش', 'dakhl'), 'icon' => 'home']
         ];
 
         ob_start();
@@ -1172,30 +1126,33 @@ class PostTracking {
                             </svg>
                         </div>
                         <div class="dakhl-spotlight-content">
-                            <span class="dakhl-spotlight-tag"><?php esc_html_e('مرسوله تحویل شرکت پست شد', 'dakhl'); ?></span>
-                            <h3 class="dakhl-spotlight-title"><?php esc_html_e('کد رهگیری مرسوله پستی سفارش شما صادر شد', 'dakhl'); ?></h3>
+                            <?php if ($data['dispatched_at'] > 0) : ?>
+                                <span class="dakhl-spotlight-tag"><?php esc_html_e('تحویل به حمل‌کننده ثبت شده است', 'dakhl'); ?></span>
+                            <?php endif; ?>
+                            <h3 class="dakhl-spotlight-title"><?php esc_html_e('کد رهگیری مرسوله', 'dakhl'); ?></h3>
                             <div class="dakhl-spotlight-code-row">
-                                <span class="code-label"><?php esc_html_e('بارکد ۲۴ رقمی:', 'dakhl'); ?></span>
+                                <span class="code-label"><?php esc_html_e('کد رهگیری:', 'dakhl'); ?></span>
                                 <code class="code-value"><?php echo esc_html($tracking_code); ?></code>
                                 <button type="button" class="dakhl-trk-copy-btn" data-code="<?php echo esc_attr($tracking_code); ?>" title="<?php esc_attr_e('کپی کد', 'dakhl'); ?>">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 </button>
                             </div>
                         </div>
+                        <?php if ($data['postal_barcode']) : ?>
                         <div class="dakhl-spotlight-action">
                             <button type="button" class="dakhl-btn-switch-to-post" data-barcode="<?php echo esc_attr($tracking_code); ?>">
                                 <span><?php esc_html_e('مشاهده سیر لحظه‌ای در سامانه پست', 'dakhl'); ?></span>
                                 <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
                             </button>
                         </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php else : ?>
                 <div class="dakhl-trk-card dakhl-post-pending-card">
                     <div class="dakhl-pending-icon">📦</div>
                     <div class="dakhl-pending-content">
-                        <h4><?php esc_html_e('سفارش در حال آماده‌سازی و بسته‌بندی در انبار است', 'dakhl'); ?></h4>
-                        <p><?php esc_html_e('به محض تحویل بسته به واحد ارسال شرکت ملی پست، بارکد اختصاصی ۲۴ رقمی در این قسمت قرار خواهد گرفت.', 'dakhl'); ?></p>
+                        <h4><?php esc_html_e('کد رهگیری برای این سفارش ثبت نشده است.', 'dakhl'); ?></h4>
                     </div>
                 </div>
             <?php endif; ?>
@@ -1221,6 +1178,12 @@ class PostTracking {
                     <span class="dakhl-trk-meta-val"><?php echo esc_html($shipping_method); ?></span>
                 </div>
 
+                <?php if ($data['dispatched_at'] > 0) : ?>
+                    <div class="dakhl-trk-meta-item">
+                        <span class="dakhl-trk-meta-label"><?php esc_html_e('زمان تحویل به حمل‌کننده:', 'dakhl'); ?></span>
+                        <span class="dakhl-trk-meta-val"><?php echo esc_html(wp_date('Y/m/d - H:i', $data['dispatched_at'])); ?></span>
+                    </div>
+                <?php endif; ?>
                 <div class="dakhl-trk-meta-item">
                     <span class="dakhl-trk-meta-label"><?php esc_html_e('مبلغ کل فاکتور:', 'dakhl'); ?></span>
                     <span class="dakhl-trk-meta-val dakhl-total-price"><?php echo wp_kses_post($total_formatted); ?></span>
@@ -1240,6 +1203,7 @@ class PostTracking {
                                 <img src="<?php echo esc_url($itm['image']); ?>" alt="<?php echo esc_attr($itm['name']); ?>" class="dakhl-item-thumb" />
                                 <div class="dakhl-item-info">
                                     <h4 class="dakhl-item-name"><?php echo esc_html($itm['name']); ?></h4>
+                                    <?php echo wp_kses_post($itm['meta']); ?>
                                     <span class="dakhl-item-qty"><?php echo sprintf(esc_html__('تعداد: %s عدد', 'dakhl'), $itm['qty']); ?></span>
                                 </div>
                                 <div class="dakhl-item-price">
@@ -1265,6 +1229,11 @@ class PostTracking {
         </div>
         <?php
         return ob_get_clean();
+    }
+
+    private static function normalize_tracking_phone($phone) {
+        $digits = preg_replace('/[^0-9]/', '', self::normalize_numbers($phone));
+        return preg_replace('/^(?:0098|98|0)?(9[0-9]{9})$/D', '0$1', $digits);
     }
 
     /**
@@ -1346,7 +1315,7 @@ class PostTracking {
         $subtitle           = Helper::fix_newlines(Helper::get_option('tracking_page_subtitle', 'با وارد کردن شماره سفارش یا بارکد پستی، از آخرین وضعیت پردازش و جابجایی بسته خود مطلع شوید.'));
         $enable_order_tab   = Helper::get_option('tracking_enable_order_tab', '1') === '1';
         $enable_post_tab    = Helper::get_option('tracking_enable_post_tab', '1') === '1';
-        $require_phone      = Helper::get_option('tracking_require_phone', '1') === '1';
+        $require_phone      = Helper::get_option('tracking_require_phone', '1') === '1' || !is_user_logged_in();
         $order_title        = Helper::get_option('tracking_order_title', 'پیگیری با شماره فاکتور');
         $order_desc         = Helper::fix_newlines(Helper::get_option('tracking_order_desc', 'شماره سفارش (فاکتور) و شماره همراه ثبت‌شده هنگام خرید را وارد فرمایید.'));
         $post_title         = Helper::get_option('tracking_post_title', 'رهگیری مستقیم بارکد پستی');
@@ -1420,7 +1389,7 @@ class PostTracking {
                             <?php endif; ?>
                         </div>
                         <form id="dakhl-order-form" class="dakhl-form" onsubmit="return false;">
-                            <div class="dakhl-trk-form-grid <?php echo $require_phone ? 'two-cols' : 'one-col'; ?>">
+                            <div class="dakhl-trk-form-grid two-cols">
                                 <div class="dakhl-trk-field-group">
                                     <label for="dakhl-order-id" class="dakhl-trk-label">
                                         <?php esc_html_e('شماره سفارش یا فاکتور', 'dakhl'); ?>
@@ -1443,28 +1412,26 @@ class PostTracking {
                                     </div>
                                 </div>
 
-                                <?php if ($require_phone) : ?>
-                                    <div class="dakhl-trk-field-group">
-                                        <label for="dakhl-order-phone" class="dakhl-trk-label">
-                                            <?php esc_html_e('شماره همراه ثبت‌شده', 'dakhl'); ?>
-                                            <span class="required">*</span>
-                                        </label>
-                                        <div class="dakhl-trk-input-wrap">
-                                            <input 
-                                                type="tel" 
-                                                id="dakhl-order-phone" 
-                                                class="dakhl-trk-input ltr-input" 
-                                                placeholder="مثال: 09121234567" 
-                                                autocomplete="tel"
-                                                dir="ltr"
-                                                required
-                                            />
-                                            <span class="dakhl-trk-input-icon">
-                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                                            </span>
-                                        </div>
+                                <div class="dakhl-trk-field-group">
+                                    <label for="dakhl-order-phone" class="dakhl-trk-label">
+                                        <?php esc_html_e('شماره همراه ثبت‌شده', 'dakhl'); ?>
+                                        <?php if ($require_phone) : ?><span class="required">*</span><?php endif; ?>
+                                    </label>
+                                    <div class="dakhl-trk-input-wrap">
+                                        <input
+                                            type="tel"
+                                            id="dakhl-order-phone"
+                                            class="dakhl-trk-input ltr-input"
+                                            placeholder="مثال: 09121234567"
+                                            autocomplete="tel"
+                                            dir="ltr"
+                                            <?php if ($require_phone) echo 'required'; ?>
+                                        />
+                                        <span class="dakhl-trk-input-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                        </span>
                                     </div>
-                                <?php endif; ?>
+                                </div>
                             </div>
 
                             <div id="dakhl-order-alert" class="dakhl-trk-alert" style="display:none;"></div>
