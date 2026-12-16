@@ -24,6 +24,7 @@ final class StoreOperations {
 			match ( $view ) {
 				'products' => self::products( $id, $submit ),
 				'categories' => self::categories( $id, $submit ),
+				'product-options' => self::product_options( $submit ),
 				'orders' => self::orders( $id, $submit ),
 				'coupons' => self::coupons( $id, $submit ),
 				'customers' => self::customers( $id ),
@@ -164,7 +165,7 @@ final class StoreOperations {
 				self::checkbox( 'برداشتن تصویر محصول', 'remove_image', false );
 			}
 			self::field( 'تصویر محصول', 'image', '', 'file', 'accept="image/jpeg,image/png,image/webp,image/avif"' );
-			if ( $product->is_type( 'variable' ) ) {
+			if ( $product->is_type( array( 'simple', 'variable' ) ) ) {
 				self::variation_attributes( $product );
 			}
 			self::submit( 'ذخیرهٔ محصول' );
@@ -219,13 +220,7 @@ final class StoreOperations {
 	private static function set_product_prices( \WC_Product $product, bool $has_price ): void {
 		$product->set_sku( self::value( 'sku' ) );
 		if ( $has_price ) {
-			$regular = self::decimal( 'regular_price' );
-			$sale = self::decimal( 'sale_price' );
-			if ( '' !== $sale && ( '' === $regular || (float) $sale >= (float) $regular ) ) {
-				self::invalid( 'قیمت تخفیف باید از قیمت عادی کمتر باشد.' );
-			}
-			$product->set_regular_price( $regular );
-			$product->set_sale_price( $sale );
+			$product->set_props( self::price_values() );
 		}
 		$stock = Money::ascii_digits( self::value( 'stock' ) );
 		if ( '' !== $stock && ! ctype_digit( $stock ) ) {
@@ -240,6 +235,15 @@ final class StoreOperations {
 			self::invalid( 'وضعیت موجودی معتبر نیست.' );
 		}
 		$product->set_stock_status( $status );
+	}
+
+	private static function price_values(): array {
+		$regular = self::decimal( 'regular_price' );
+		$sale = self::decimal( 'sale_price' );
+		if ( '' !== $sale && ( '' === $regular || (float) $sale >= (float) $regular ) ) {
+			self::invalid( 'قیمت تخفیف باید از قیمت عادی کمتر باشد.' );
+		}
+		return array( 'regular_price' => $regular, 'sale_price' => $sale );
 	}
 
 	private static function decimal( string $key ): string {
@@ -268,8 +272,11 @@ final class StoreOperations {
 		if ( '' === $name || ! in_array( $status, array( 'draft', 'publish', 'pending', 'private' ), true ) ) {
 			self::invalid( 'نام و وضعیت معتبر برای محصول وارد کنید.' );
 		}
-		if ( ! $product->get_id() && 'variable' === self::value( 'product_type' ) ) {
-			$product = new \WC_Product_Variable();
+		$id = $product->get_id();
+		$has_size_or_color = self::selected_terms( 'pa_size' ) || self::selected_terms( 'pa_color' );
+		$convert = $product->is_type( 'simple' ) && ( $has_size_or_color || ( ! $id && 'variable' === self::value( 'product_type' ) ) );
+		if ( $convert ) {
+			$product = new \WC_Product_Variable( $id );
 		}
 		$product->set_name( $name );
 		$product->set_status( $status );
@@ -283,6 +290,16 @@ final class StoreOperations {
 			self::set_variation_attributes( $product );
 		}
 
+		$variation_prices = array();
+		if ( $convert && $product->get_attributes() ) {
+			$prices = self::price_values();
+			if ( '' !== $prices['regular_price'] ) {
+				$variation_prices = $prices;
+			} elseif ( $id ) {
+				self::invalid( 'برای تبدیل محصول ساده به محصول متغیر، قیمت عادی را وارد کنید.' );
+			}
+		}
+
 		$image = StorePortal::image_upload( 'image', $product->get_id() );
 		if ( is_wp_error( $image ) ) {
 			self::invalid( $image->get_error_message() );
@@ -290,14 +307,30 @@ final class StoreOperations {
 		if ( $image || ! empty( $_POST['remove_image'] ) ) {
 			$product->set_image_id( $image );
 		}
+		if ( $variation_prices ) {
+			$variation_defaults = $variation_prices + array(
+				'virtual'      => $product->get_virtual(),
+				'stock_status' => $product->get_stock_status( 'edit' ),
+			);
+			// Publish the variable product after its first variations are saved.
+			$product->set_status( 'draft' );
+			$product->save();
+			$product->get_data_store()->create_all_product_variations( $product, -1, $variation_defaults );
+			$product = \WC_Product_Variable::sync( $product->get_id() );
+			$product->set_status( $status );
+		}
 		self::done( 'products', $product->save() );
 	}
 
 	private static function variation_attributes( \WC_Product $product ): void {
 		$used = (bool) $product->get_children();
-		echo '<fieldset><legend>ویژگی‌های محصول متغیر</legend>';
+		echo '<fieldset><legend>سایز، رنگ و سایر ویژگی‌ها</legend>';
+		printf( '<p><a href="%s">تعریف سایز یا رنگ تازه</a></p>', esc_url( StorePortal::url( 'product-options' ) ) );
+		if ( $product->is_type( 'simple' ) ) {
+			echo '<p>با انتخاب سایز یا رنگ، محصول متغیر می‌شود. اگر قیمت عادی را وارد کنید، ترکیب‌های انتخاب‌شده با همین قیمت ساخته می‌شوند.</p>';
+		}
 		if ( $used ) {
-			echo '<p>پس از ایجاد تنوع، مقادیر فعلی حفظ می‌شوند و می‌توانید مقدار تازه اضافه کنید.</p>';
+			echo '<p>پس از ذخیرهٔ گزینه‌های تازه، از بخش «تنوع‌های محصول» برای ثبت قیمت و موجودی هر ترکیب استفاده کنید.</p>';
 		}
 		$attributes = $product->get_attributes();
 		foreach ( wc_get_attribute_taxonomies() as $taxonomy ) {
@@ -317,18 +350,24 @@ final class StoreOperations {
 		echo '</fieldset>';
 	}
 
+	private static function selected_terms( string $taxonomy ): array {
+		$attributes = (array) ( $_POST['attributes'] ?? array() );
+		$ids = array();
+		foreach ( (array) ( $attributes[ $taxonomy ] ?? array() ) as $value ) {
+			$id = is_string( $value ) ? absint( $value ) : 0;
+			if ( $id && term_exists( $id, $taxonomy ) ) {
+				$ids[] = $id;
+			}
+		}
+		return array_unique( $ids );
+	}
+
 	private static function set_variation_attributes( \WC_Product $product ): void {
 		$used = (bool) $product->get_children();
 		$attributes = $product->get_attributes();
 		foreach ( wc_get_attribute_taxonomies() as $taxonomy ) {
 			$name = wc_attribute_taxonomy_name( $taxonomy->attribute_name );
-			$term_ids = array();
-			foreach ( (array) ( $_POST['attributes'][ $name ] ?? array() ) as $value ) {
-				$id = absint( $value );
-				if ( $id && term_exists( $id, $name ) ) {
-					$term_ids[] = $id;
-				}
-			}
+			$term_ids = self::selected_terms( $name );
 			if ( $used && isset( $attributes[ $name ] ) && $attributes[ $name ]->get_variation() ) {
 				$term_ids = array_merge( $term_ids, $attributes[ $name ]->get_options() );
 			}
@@ -417,6 +456,80 @@ final class StoreOperations {
 		$variation->save();
 		\WC_Product_Variable::sync( $product );
 		self::done( 'products', $product->get_id() );
+	}
+
+	private static function product_options( bool $submit ): void {
+		$forms = array(
+			'numeric' => array( 'size', 'سایز عددی', 'مثلاً 85 یا 90' ),
+			'letter'  => array( 'size', 'سایز حروفی', 'مثلاً S، L، XL یا XXK' ),
+			'color'   => array( 'color', 'رنگ محصول', 'مثلاً مشکی یا زرشکی' ),
+		);
+		if ( $submit ) {
+			$kind = self::value( 'kind' );
+			$name = self::value( 'name' );
+			if ( ! isset( $forms[ $kind ] ) || '' === $name || mb_strlen( $name ) > 50 ) {
+				self::invalid( 'نوع و نام گزینه را بررسی کنید.' );
+			}
+			if ( 'numeric' === $kind ) {
+				$name = ltrim( Money::ascii_digits( $name ), '0' );
+				if ( ! preg_match( '/^[0-9]{1,6}$/D', $name ) ) {
+					self::invalid( 'سایز عددی را مانند ۸۵ یا ۹۰ وارد کنید.' );
+				}
+			} elseif ( 'letter' === $kind ) {
+				$name = strtoupper( $name );
+				if ( ! preg_match( '/^[A-Z]{1,8}$/D', $name ) ) {
+					self::invalid( 'سایز حروفی را مانند S، L، XL یا XXK وارد کنید.' );
+				}
+			}
+
+			$slug = $forms[ $kind ][0];
+			$taxonomy = wc_attribute_taxonomy_name( $slug );
+			if ( ! wc_attribute_taxonomy_id_by_name( $slug ) ) {
+				$result = wc_create_attribute( array(
+					'name' => 'size' === $slug ? 'سایز' : 'رنگ',
+					'slug' => $slug,
+					'type' => 'select',
+				) );
+				if ( is_wp_error( $result ) ) {
+					self::invalid( $result->get_error_message() );
+				}
+			}
+			if ( ! taxonomy_exists( $taxonomy ) ) {
+				// WooCommerce registers the new attribute on subsequent requests.
+				register_taxonomy( $taxonomy, 'product', array( 'public' => false ) );
+			}
+			if ( ! get_term_by( 'name', $name, $taxonomy ) ) {
+				$result = wp_insert_term( $name, $taxonomy );
+				if ( is_wp_error( $result ) && 'term_exists' !== $result->get_error_code() ) {
+					self::invalid( $result->get_error_message() );
+				}
+			}
+			self::done( 'product-options' );
+		}
+
+		echo '<p>گزینه‌های ثبت‌شده در فرم محصول قابل انتخاب هستند.</p>';
+		foreach ( $forms as $kind => [ $slug, $label, $hint ] ) {
+			printf( '<h2>%s</h2>', esc_html( $label ) );
+			StorePortal::form( 'product-options' );
+			printf( '<input type="hidden" name="kind" value="%s"><p>%s</p>', esc_attr( $kind ), esc_html( $hint ) );
+			self::field( $label, 'name', '', 'text', 'numeric' === $kind ? 'required inputmode="numeric" maxlength="6"' : 'required maxlength="50"' );
+			self::submit( 'افزودن' );
+
+			$terms = get_terms( array( 'taxonomy' => wc_attribute_taxonomy_name( $slug ), 'hide_empty' => false ) );
+			if ( is_wp_error( $terms ) ) {
+				continue;
+			}
+			$labels = array();
+			foreach ( $terms as $term ) {
+				$is_numeric = ctype_digit( Money::ascii_digits( $term->name ) );
+				if ( 'color' === $kind || $is_numeric === ( 'numeric' === $kind ) ) {
+					$labels[] = $term->name;
+				}
+			}
+			if ( $labels ) {
+				printf( '<p>%s</p>', esc_html( implode( '، ', $labels ) ) );
+			}
+		}
 	}
 
 	private static function categories( int $id, bool $submit ): void {

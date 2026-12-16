@@ -16,6 +16,7 @@ final class StorePortal {
 		'articles'   => 'نوشته‌ها',
 		'products'   => 'محصولات',
 		'categories' => 'دسته‌بندی‌ها',
+		'product-options' => 'سایزها و رنگ‌ها',
 		'orders'     => 'سفارش‌ها',
 		'coupons'    => 'کدهای تخفیف',
 		'customers'  => 'مشتریان',
